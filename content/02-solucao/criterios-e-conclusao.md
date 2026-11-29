@@ -36,7 +36,7 @@ Medidos no piloto: **2 semanas**, uma equipe de 5 a 6 pessoas.
 | Produtividade | Tempo mediano por tarefa no máximo 20% acima do da ferramenta atual | Não existia | Inviável |
 | Espera na fila | ≤ 2 minutos em 90% | ≤ 30 s em 95% | Inviável após ajuste de perfil |
 | Disponibilidade | ≥ 98% do horário comercial do piloto, pelo monitoramento | ≥ 98% | Inviável se persistir após correção |
-| Segurança | Nenhum incidente e nenhum código enviado para fora | Nenhum incidente | Inviável |
+| Segurança | Nenhum incidente e nenhum código enviado para fora a partir das estações do Hub (no piloto) e de todas as estações (após a aprovação) | Nenhum incidente | Inviável |
 | Custo | Mensal, com investimento em 12 meses, < R$ 10.000 | < R$ 10.000 | Inviável |
 | Auditoria | Falso positivo ≤ 5% **e** detecção ≥ 70% | Não existia | Não elimina; a auditoria não bloqueia |
 
@@ -57,7 +57,7 @@ Depois de ajustar o perfil, basta um destes:
 - qualidade ou produtividade abaixo da meta;
 - menos de 2 sessões de 32 mil tokens estáveis;
 - espera ou disponibilidade fora da meta;
-- incidente de segurança, ou impossibilidade de impedir o envio de código para fora;
+- incidente de segurança, ou impossibilidade de impedir o envio de código para fora a partir das estações do Hub;
 - custo mensal, com investimento em 12 meses, de R$ 10.000 ou mais;
 - necessidade de manter ferramentas externas para o trabalho.
 

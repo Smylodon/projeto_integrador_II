@@ -43,12 +43,13 @@ Conta completa em [[03-escolhas-tecnicas/memoria-e-limites|Memória e limites]].
 
 Parte do servidor entregue pela [[06-equipe/atividade-1-servidor-padrao|Atividade 1]].
 
+0. **Testar o maior risco primeiro** ([[02-solucao/requisitos|R-12]]), em GPU provisória de 24 GB, enquanto o servidor é preparado. O resultado decide se a escolha se mantém.
 1. **Conferir o servidor:** GPU, memória, disco e rede.
 2. **Baixar o modelo** para `/srv/ia/modelos` e registrar o SHA-256.
 3. **Subir o `llama-server`** em contêiner, com versão fixada.
 4. **Instalar o gateway**, com uma chave por usuário e fila.
 5. **Configurar o agente** nas estações, apontando só para o gateway, e aplicar a blindagem.
-6. **Testar** antes de liberar: [[02-solucao/requisitos|R-12]].
+6. **Conferir na máquina da empresa** antes de liberar: memória, sessões e tempo de resposta.
 
 ### Configuração de referência do servidor
 

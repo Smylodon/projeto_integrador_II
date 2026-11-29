@@ -141,7 +141,7 @@ Há clientes como bancos e universidades, com código possivelmente confidencial
 
 ## Critério do piloto
 
-**Nenhum incidente de segurança e nenhum código enviado para fora**. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].
+**Nenhum incidente de segurança e nenhum código enviado para fora a partir das estações do Hub**, durante o piloto; após a aprovação, de todas as estações. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].
 
 ## Anexo
 
