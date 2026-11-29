@@ -34,7 +34,7 @@ tags:
 | Dentro | Fora (nesta etapa) |
 | --- | --- |
 | Agente no VS Code | Autocompletar durante a digitação |
-| Execução 100% local | Ferramentas externas (o híbrido é só comparação) |
+| Execução 100% local, substituindo as ferramentas externas | Substituição parcial e híbrido (descartados como resultado) |
 | Fila e controle de acesso | Treinar ou ajustar um modelo |
 | Auditoria de uso por categoria | Indexar o acervo de 20 anos |
 | Teste de viabilidade no piloto | Compra de GPU |

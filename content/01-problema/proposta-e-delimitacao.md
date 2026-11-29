@@ -39,11 +39,12 @@ Substitui o foco da primeira versão (perguntas e sugestões em uma interface de
 
 ### O que o projeto não promete
 
-A substituição completa de todas as ferramentas atuais **não** é uma promessa. A conclusão pode apontar:
+A substituição das ferramentas atuais **não** é uma promessa: é o que precisa ser demonstrado. A conclusão será uma destas:
 
-- substituição parcial;
-- uso do Hub junto com ferramentas externas remanescentes (o roteamento híbrido dentro do Hub é só comparação);
-- ou até a inviabilidade da configuração testada.
+- **substituição total** das ferramentas externas de IA pelo Hub; ou
+- **inviabilidade** da configuração testada.
+
+Substituição parcial e cenário híbrido foram **descartados como resultado**, para manter o código dentro da empresa.
 
 > [!important] Compromisso do grupo
 > Avaliar a solução com **critérios claros**, sem garantir de antemão uma economia que ainda não foi demonstrada. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].

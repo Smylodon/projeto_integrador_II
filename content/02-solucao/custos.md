@@ -27,51 +27,33 @@ tags:
 
 Investimento: implantação-base de R$ 6.000 (40 h) **mais** o desenvolvimento a R$ 150/h. Assume-se que não há sobreposição entre os dois. As horas **não foram derivadas** dos story points do [[04-planejamento/index|planejamento]].
 
-| Desenvolvimento | Investimento | Substituição parcial (economia R$ 2.141,60) | Substituição total (economia R$ 6.141,60) |
+A solução só é aprovável com **substituição total** das ferramentas externas: economia mensal de R$ 6.141,60.
+
+| Desenvolvimento | Investimento | Retorno | Mensal com investimento em 12 meses |
 | --- | --- | --- | --- |
-| 160 h | R$ 30.000 | 14,0 meses | 4,9 meses |
-| 240 h | R$ 42.000 | 19,6 meses | 6,8 meses |
-| 320 h | R$ 54.000 | 25,2 meses | 8,8 meses |
+| 160 h | R$ 30.000 | 4,9 meses | R$ 6.358,40 |
+| 240 h | R$ 42.000 | 6,8 meses | R$ 7.358,40 |
+| 320 h | R$ 54.000 | 8,8 meses | R$ 8.358,40 |
 
-- **Parcial:** parte do trabalho continua em ferramentas externas, usadas fora do Hub, ao custo assumido de R$ 4.000 por mês. A Descrição do Cliente pede **reduzir a dependência**, e não eliminá-la.
-- **Total:** todas as ferramentas externas são canceladas.
+Os três cenários ficam abaixo dos R$ 10.000 atuais já no primeiro ano. O **horizonte de 12 meses** é uma proposta; a decisão é do cliente.
 
-## Custo mensal com o investimento diluído
-
-### Em 24 meses (horizonte do critério)
-
-| Desenvolvimento | Parcial | Total |
-| --- | --- | --- |
-| 160 h | R$ 9.108,40 | R$ 5.108,40 |
-| 240 h | R$ 9.608,40 | R$ 5.608,40 |
-| 320 h | R$ 10.108,40 | R$ 6.108,40 |
-
-### Em 12 meses
-
-| Desenvolvimento | Parcial | Total |
-| --- | --- | --- |
-| 160 h | R$ 10.358,40 | R$ 6.358,40 |
-| 240 h | R$ 11.358,40 | R$ 7.358,40 |
-| 320 h | R$ 12.358,40 | R$ 8.358,40 |
-
-> [!warning] Escolha do horizonte
-> O critério usa **24 meses**, período em que se espera aproveitar o investimento no mesmo equipamento. A escolha foi feita **depois** de conhecidos os cenários: em **12 meses**, nenhum cenário parcial fica abaixo de R$ 10.000. É uma proposta a validar com quem decide.
+> [!note] Por que a substituição parcial foi descartada
+> Manter R$ 4.000 por mês em ferramentas externas levaria o custo em 12 meses a R$ 10.358,40, R$ 11.358,40 e R$ 12.358,40 nos três cenários, acima do atual. Além disso, código continuaria saindo da empresa.
 
 ## Pontos de equilíbrio
 
-| Limite | Parcial | Total |
+| Limite | Servidor ligado 220 h por mês | Servidor ligado 720 h por mês |
 | --- | --- | --- |
-| Horas de desenvolvimento, em 12 meses | cerca de 131 h | cerca de 451 h |
-| Horas de desenvolvimento, em 24 meses | cerca de 302 h | cerca de 942 h |
-| Suporte mensal, sem investimento | cerca de 34 h | cerca de 60 h |
-| Suporte mensal, com 240 h diluídas em 24 meses | cerca de 22 h | cerca de 49 h |
+| Horas de desenvolvimento, em 12 meses | cerca de 451 h | cerca de 422 h |
+| Suporte mensal, sem investimento | cerca de 60 h | cerca de 58 h |
+| Suporte mensal, com 240 h de desenvolvimento em 12 meses | cerca de 37 h | cerca de 35 h |
 
 ## O que pode inverter o resultado
 
 | Fator | Efeito |
 | --- | --- |
 | Suporte acima dos pontos de equilíbrio | A solução fica mais cara que a situação atual |
-| Agente não substituir as ferramentas | Vale a coluna parcial, ou não há economia |
+| Agente não substituir as ferramentas | A solução é considerada inviável |
 | Período de piloto | Paga-se o atual e o local ao mesmo tempo: cerca de R$ 13.858 por mês |
 | Compra de nobreak, disco ou GPU | **Não incluídos** |
 

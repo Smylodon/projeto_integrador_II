@@ -16,11 +16,12 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 ### R-12: Testar memória e reprocessamento
 > Como **líder**, quero testar cedo o maior risco, para não construir sobre uma base que não funciona.
 
-Usa um **ambiente provisório** (sem o checklist completo do servidor), o servidor de modelo e o agente em **configuração mínima**, só com código de exemplo. Limites propostos:
+Usa um **ambiente provisório**: uma GPU equivalente de 24 GB, alugada ou emprestada (custo não incluído), enquanto a máquina da empresa é preparada. Os limites só valem para GPU equivalente. Nesse ambiente rodam o servidor de modelo e o agente em **configuração mínima**, só com código de exemplo. Limites propostos:
 
 - pelo menos **2 sessões** de 32 mil tokens estáveis, sem falta de memória (3 é o alvo);
 - da segunda mensagem em diante, a resposta **começa em até 30 s** com 16 mil tokens de histórico, sem reprocessamento completo;
 - o agente consome **no máximo 8 mil tokens** antes de ler o primeiro arquivo;
+- os 30 s são medidos com **2 sessões** ativas ao mesmo tempo; os 8 mil tokens correspondem a um quarto de 32 mil;
 - decisão escrita: manter se os três limites forem atendidos; caso contrário, mudar de perfil ou trocar a escolha.
 
 ### R-01: Servidor com GPU pronto
@@ -69,7 +70,9 @@ Usa um **ambiente provisório** (sem o checklist completo do servidor), o servid
 
 - Piloto de 2 semanas com uma equipe de 5 a 6 pessoas.
 - 10 tarefas definidas **antes** do teste, a partir de trabalhos reais sem dados de clientes.
-- Avaliador que não executou a tarefa julga: concluída ou não.
+- Avaliador que não executou a tarefa, **sem saber qual ferramenta produziu o resultado**, julga: concluída ou não.
+- Tempo por tarefa registrado nas duas ferramentas; o tempo mediano no Hub fica no máximo 20% acima.
+- **Carga simulada** com o volume de 15 a 18 pessoas, além do piloto.
 - As mesmas tarefas são feitas com a ferramenta externa atual.
 - Aprovação: pelo menos 7 de 10 **e** no máximo 1 a menos que a ferramenta atual.
 - Espera e disponibilidade medidas pelo monitoramento durante o piloto.
@@ -86,13 +89,14 @@ Usa um **ambiente provisório** (sem o checklist completo do servidor), o servid
 - Falso positivo (trabalho marcado como "fora") de no máximo **5%**.
 - Detecção (uso alheio marcado como "fora") de pelo menos **70%**.
 - "Duvidoso" não conta como detecção nem como falso positivo.
+- O conjunto equilibrado não reflete a frequência real; o falso positivo é acompanhado também em operação.
 - Tempo adicional por pedido medido.
 
 ### R-15: Implantar a auditoria
 > Como **líder**, quero identificar uso fora do trabalho, para coibir o uso indevido.
 
-- Começa apenas **avisando**; o bloqueio só é ligado se o R-08 atingir as duas metas.
-- Se não atingir, opera somente com registro por usuário, e a limitação é informada a quem pediu o controle.
+- Se o R-08 atingir **as duas metas**: começa apenas **avisando** e, após revisão, liga o bloqueio.
+- Se não atingir: **não avisa nem bloqueia**; opera somente com registro por usuário, e a limitação é informada a quem pediu o controle.
 - Política comunicada aos funcionários antes da ativação, com prazo de retenção definido.
 - Há canal de contestação e revisão por uma pessoa.
 
@@ -123,9 +127,10 @@ Usa um **ambiente provisório** (sem o checklist completo do servidor), o servid
 | N-06 | Segurança | Nenhum incidente no piloto; comandos só com aprovação | R-13 |
 | N-07 | Privacidade | Texto dos pedidos não armazenado em disco | R-04 |
 | N-08 | Auditoria | Falso positivo ≤ 5% e detecção ≥ 70% | R-08 |
-| N-09 | Custo | Custo mensal total, com investimento diluído em 24 meses, abaixo de R$ 10.000 | [[02-solucao/custos]] |
+| N-09 | Custo | Custo mensal total, com investimento diluído em 12 meses, abaixo de R$ 10.000 | [[02-solucao/custos]] |
 | N-10 | Licença | Componentes com licença que permita uso comercial | R-02 |
 | N-11 | Manutenção | Versões fixadas e instalação documentada | R-02, R-14 |
+| N-12 | Produtividade | Tempo mediano por tarefa no máximo 20% acima do da ferramenta atual | R-07 |
 
 ## Rastreabilidade
 

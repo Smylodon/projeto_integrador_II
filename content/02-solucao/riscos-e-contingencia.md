@@ -16,7 +16,7 @@ tags:
 | Servidor reprocessa o pedido a cada passo | Agente lento demais | Testar primeiro; versão, cache ou troca | R-12 |
 | Cabem só 2 sessões | Fila maior | Usar o plano de 2 sessões | R-12 |
 | 32 mil tokens insuficientes | Tarefas não concluídas | Cache em 8 bits com 64 mil; tarefas menores | R-12, R-07 |
-| Qualidade abaixo da meta | Solução não substitui as atuais | Critério de inviabilidade | R-07 |
+| Qualidade ou produtividade abaixo da meta | Solução não substitui as atuais | Critério de inviabilidade | R-07 |
 | Agente apontado para provedor externo | Código sai da empresa | Provedor fixado e saída bloqueada | R-13 |
 | Comando perigoso ou instrução escondida em arquivo | Dano ou vazamento | Aprovação obrigatória, Git e privilégio mínimo | R-13 |
 | Falso positivo na auditoria | Bloqueio injusto | Começar só com aviso; revisão humana | R-08, R-15 |

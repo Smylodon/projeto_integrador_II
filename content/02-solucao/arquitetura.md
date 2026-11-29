@@ -44,6 +44,10 @@ Sem esses controles, **"100% local" não está garantido**.
 
 ## Cenário híbrido (apenas comparação)
 
+> [!note]
+> Descartado como resultado; mantido para registrar o que foi comparado.
+
+
 ```mermaid
 flowchart TB
   D["Desenvolvedor<br>VS Code + agente"] --> G["Gateway"]

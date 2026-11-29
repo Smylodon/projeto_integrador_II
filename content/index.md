@@ -57,6 +57,6 @@ flowchart LR
 | Gasto atual com IA | ≈ R$ 10.000/mês (1% do faturamento mensal) |
 | Modelo | Qwen3.8-27B, 4 bits (15,4 GiB) |
 | Planejamento | 15 itens; cenário local com 82 pontos em 5 sprints |
-| Custos | R$ 3.858,40 por mês de operação; retorno de 5 a 9 meses na substituição total e de 14 a 25 na parcial ([[02-solucao/custos\|cenários]]) |
+| Custos | R$ 3.858,40 por mês de operação; com substituição total, retorno de 5 a 9 meses ([[02-solucao/custos\|cenários]]) |
 
 **Slides:** <a href="https://smylodon.github.io/projeto_integrador_II/static/slides.html">abrir a apresentação</a>

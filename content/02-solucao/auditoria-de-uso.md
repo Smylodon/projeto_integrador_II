@@ -32,6 +32,8 @@ flowchart TB
 
 ## Reação proposta
 
+Só vale se o classificador atingir **as duas metas**; caso contrário há apenas registro.
+
 | Ocorrência | Ação |
 | --- | --- |
 | Primeira | Aviso ao usuário |
@@ -40,7 +42,7 @@ flowchart TB
 
 ## Meta e ativação
 
-Antes de bloquear alguém, o classificador precisa errar em no máximo **5%** dos pedidos de trabalho **e** detectar pelo menos **70%** do uso alheio ([[02-solucao/requisitos|R-08]]). A operação começa **somente com aviso**. O modelo classificador ainda não foi escolhido, e o grupo não mediu se o uso indevido ocorre na empresa: o controle atende a um requisito recebido.
+Antes de bloquear alguém, o classificador precisa errar em no máximo **5%** dos pedidos de trabalho **e** detectar pelo menos **70%** do uso alheio ([[02-solucao/requisitos|R-08]]). Atingidas as metas, a operação começa **somente com aviso**. O modelo classificador ainda não foi escolhido, e o grupo não mediu se o uso indevido ocorre na empresa: o controle atende a um requisito recebido.
 
 "Não guardar o texto" vale também para logs e para o cache de pedidos do servidor. A base legal, a retenção e a proporcionalidade do monitoramento devem ser definidas com o jurídico.
 

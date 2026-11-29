@@ -24,10 +24,10 @@ Descrições completas e critérios de aceitação em [[02-solucao/requisitos|Re
 | R-12 | Risco | Testar memória e reprocessamento | Must | 400 | 5 | 80 | 1 | 1 |
 | R-01 | Plataforma | Servidor com GPU pronto | Must | 400 | 8 | 50 | 1 | 1 |
 | R-02 | Modelo | Modelo em execução | Must | 400 | 5 | 80 | 2 | 2 |
+| R-03 | Acesso | Chave por usuário | Must | 300 | 5 | 60 | 2 | 2 |
+| R-04 | Registro | Registro sem conteúdo | Must | 200 | 3 | 67 | 2 | 2 |
 | R-05 | Agente | Agente no VS Code | Must | 400 | 5 | 80 | 2 | 2 |
-| R-13 | Blindagem | Blindagem do agente | Must | 400 | 8 | 50 | 2 | 2 |
-| R-03 | Acesso | Chave por usuário | Must | 300 | 5 | 60 | 3 | 3 |
-| R-04 | Registro | Registro sem conteúdo | Must | 200 | 3 | 67 | 3 | 3 |
+| R-13 | Blindagem | Blindagem do agente | Must | 400 | 8 | 50 | 3 | 3 |
 | R-06 | Fila | Fila e limite de sessões | Must | 300 | 8 | 38 | 3 | 3 |
 | R-14 | Contingência | Contingência e backup | Must | 200 | 3 | 67 | 3 | 3 |
 | R-07 | Validação | Validação de carga e qualidade | Must | 300 | 8 | 38 | 4 | 4 |
