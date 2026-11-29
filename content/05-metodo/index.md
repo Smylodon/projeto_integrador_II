@@ -13,9 +13,9 @@ tags:
 
 ```mermaid
 flowchart LR
-  C["Contexto<br>empresa e problema"] --> B["1. BMAD<br>técnica e conteúdo"]
-  B --> V["2. Visão do Produto"]
-  V --> R["3. Requisitos<br>Backlog"]
+  C["Contexto<br>empresa e problema"] --> B["1 · BMAD<br>técnica e conteúdo"]
+  B --> V["2 · Visão do Produto"]
+  V --> R["3 · Requisitos<br>Backlog"]
   B -. fontes e estudos .-> AT["Atividades 1 a 5"]
   AT -. evidências .-> V
   AT -. histórias .-> R
