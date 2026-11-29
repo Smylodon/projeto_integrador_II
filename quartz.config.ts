@@ -16,7 +16,7 @@ const config: QuartzConfig = {
       provider: "plausible",
     },
     locale: "pt-BR",
-    baseUrl: "dvd2112.github.io/projeto_integrador_II",
+    baseUrl: "smylodon.github.io/projeto_integrador_II",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {

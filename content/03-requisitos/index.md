@@ -6,6 +6,9 @@ tags:
   - backlog
 ---
 
+> [!caution] Primeira versão
+> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!abstract] O que esta seção responde
 > **O que o sistema deve fazer** e **com que qualidade**, em forma de requisitos iniciais verificáveis.
 

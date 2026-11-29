@@ -6,6 +6,9 @@ tags:
   - infraestrutura
 ---
 
+> [!caution] Primeira versão
+> O roteiro do servidor continua valendo; o servidor do modelo passa a ser o `llama-server`. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 **Responsável:** Félix · **Atualizado em:** 05/10/2026 · **Documento:** v1.1 (17 páginas)
 
 > [!success] Entrega concluída

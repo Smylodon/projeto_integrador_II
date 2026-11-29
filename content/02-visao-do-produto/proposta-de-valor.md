@@ -7,6 +7,9 @@ tags:
   - seguranca
 ---
 
+> [!caution] Primeira versão
+> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Detalha [[02-visao-do-produto/index]]. Segurança aprofundada em [[atividades/atividade-5-seguranca]]; comparação completa em [[atividades/atividade-3-infraestrutura-e-distribuicao#Diferenciais|Diferenciais da Atividade 3]].
 

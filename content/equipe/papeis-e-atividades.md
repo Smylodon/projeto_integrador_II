@@ -38,7 +38,7 @@ Os cargos são **papéis de responsabilidade**: cada integrante responde por uma
 | 2ª | **Custo e instalação da LLM**: custos e procedimentos de instalação | José | [[atividades/atividade-2-custos-e-instalacao-llm]] | Entregue |
 | 3ª | **Infraestrutura e diferencial (distribuição)** | Félix e Vitória | [[atividades/atividade-3-infraestrutura-e-distribuicao]] | Entregue (doc. v1.0) |
 | 4ª | **Apresentação do produto** | David | [[atividades/atividade-4-apresentacao-do-produto]] | Material-base pronto (pré-pitch); apresentação a montar |
-| 5ª | **Segurança**: proteção de dados, controle de acesso, boas práticas | Matheus e Thiago | [[atividades/atividade-5-seguranca]] | Documento ainda não recebido |
+| 5ª | **Segurança**: proteção de dados, controle de acesso, boas práticas | Matheus e Thiago | [[atividades/atividade-5-seguranca]] | Entregue |
 
 ## Ordem lógica de dependência
 

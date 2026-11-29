@@ -6,6 +6,9 @@ tags:
   - arquitetura
 ---
 
+> [!caution] Primeira versão
+> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Detalha [[02-visao-do-produto/index]]. Origem: [[atividades/atividade-3-infraestrutura-e-distribuicao]] (arquitetura) e [[atividades/atividade-1-servidor-padrao]] (plataforma). Requisitos de acesso: [[03-requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]].
 

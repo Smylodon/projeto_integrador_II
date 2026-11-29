@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub de IA Local: solução revisada</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Source Sans Pro","Segoe UI",Arial,sans-serif;background:#161618;color:#2b2b2b}
+section{width:1280px;height:720px;background:#faf8f8;padding:52px 72px;position:relative;overflow:hidden;border-top:10px solid #284b63}
+h1{font-size:56px;color:#284b63;line-height:1.15;margin:110px 0 24px}
+h2{font-size:40px;color:#284b63;margin-bottom:28px}
+p,li{font-size:27px;line-height:1.45}
+ul{padding-left:30px}li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:23px}
+th,td{border:1px solid #ccc;padding:9px 12px;text-align:left}th{background:#284b63;color:#fff}
+.small table{font-size:19px}.small td,.small th{padding:5px 9px}
+.note{margin-top:24px;padding:14px 20px;border-left:6px solid #84a59d;background:#eef3f2;font-size:23px}
+.flow{display:flex;align-items:center;gap:12px;margin:14px 0 26px;flex-wrap:wrap}
+.flow b{border:2px solid #284b63;border-radius:10px;padding:14px 18px;font-size:23px;background:#fff;text-align:center}
+.flow span{font-size:30px;color:#284b63}
+.n{position:absolute;right:32px;bottom:20px;font-size:17px;color:#777}
+.cols{display:flex;gap:40px}.cols>div{flex:1}
+svg text{font-family:inherit;font-size:17px;fill:#2b2b2b}
+@media screen{section{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--s,1));display:none}section.on{display:block}}
+@media print{body{background:#fff}section{page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<section><h1>Hub de IA Local<br>Solução revisada</h1><p>Agente de código na máquina da empresa</p><p style="margin-top:90px;font-size:22px">Projeto Integrador II · Sistemas de Informação · UTFPR Francisco Beltrão<br>30/11/2026</p></section>
+
+<section><h2>O problema</h2><ul>
+<li>Fábrica de software: 3 equipes, 15 a 18 desenvolvedores</li>
+<li>Clientes como bancos e uma universidade</li>
+<li>≈ R$ 10 mil por mês em ferramentas de IA externas (1% do faturamento mensal)</li>
+<li>Código de clientes sai da rede da empresa</li>
+<li>Máquina disponível: RTX 4090 (24 GB) e 128 GB de RAM</li></ul></section>
+
+<section><h2>Retorno recebido e o que mudou</h2><table>
+<tr><th>Pedido</th><th>Antes</th><th>Agora</th></tr>
+<tr><td>Assistente que escreva o código</td><td>Chat no navegador</td><td>Agente no VS Code (Cline)</td></tr>
+<tr><td>Melhor que o Ollama</td><td>Ollama</td><td>llama-server (llama.cpp)</td></tr>
+<tr><td>Modelo melhor</td><td>Qwen2.5-Coder 14B</td><td>Qwen3.8-27B, 4 bits</td></tr>
+<tr><td>Controle do uso</td><td>Quem e quando</td><td>Auditoria por categoria</td></tr></table></section>
+
+<section><h2>Solução: 100% local</h2>
+<div class="flow"><b>VS Code<br>+ Cline</b><span>→</span><b>Gateway<br>chave por usuário</b><span>→</span><b>Fila</b><span>→</span><b>llama-server</b><span>→</span><b>Qwen3.8-27B<br>RTX 4090</b></div>
+<ul><li>O agente lê o projeto, altera arquivos e executa comandos <strong>com aprovação</strong> da pessoa</li><li>O código permanece na empresa</li><li>A auditoria acompanha o gateway</li></ul></section>
+
+<section><h2>Modelo</h2><div class="cols"><div><ul><li>Apache 2.0: uso comercial</li><li>Publicado em agosto de 2026</li><li>4 bits: 15,4 GiB, cabe na GPU</li></ul></div><div><table><tr><th>Teste</th><th>3.8-27B</th><th>3.6-27B</th></tr><tr><td>Terminal-Bench 2.1</td><td>73,0</td><td>63,4</td></tr><tr><td>SWE-bench Pro</td><td>61,7</td><td>53,5</td></tr></table></div></div>
+<div class="note">Números do fabricante, para o modelo sem compactação. O desempenho na nossa máquina ainda será medido.</div></section>
+
+<section><h2>O limite da máquina</h2><table>
+<tr><th>Perfil</th><th>Sessões</th><th>Contexto</th><th>O que se perde</th></tr>
+<tr><td>Qualidade</td><td>1</td><td>64 mil</td><td>Fila longa</td></tr>
+<tr><td><strong>Equilíbrio (adotado)</strong></td><td><strong>3</strong></td><td><strong>32 mil</strong></td><td><strong>Menos contexto por tarefa</strong></td></tr>
+<tr><td>Volume</td><td>5</td><td>16 mil</td><td>Agente pode não concluir tarefas</td></tr></table>
+<div class="note"><strong>Dá, com estas condições:</strong> 15 a 18 pessoas dividem 3 vagas. Se a tarefa ocupar a vaga por 5 minutos (hipótese), o máximo teórico é de 36 tarefas por hora. Memória estimada; velocidade não medida.</div></section>
+
+<section><h2>Auditoria de uso</h2>
+<div class="flow"><b>Pedido da pessoa</b><span>→</span><b>Classificador na CPU</b><span>→</span><b>trabalho · duvidoso · fora</b></div>
+<ul><li>Guarda usuário, horário e categoria, <strong>não o texto</strong></li><li>Aviso, depois bloqueio e, se recorrente, relatório à liderança</li><li>Política comunicada aos funcionários (LGPD)</li><li>Há falso positivo: um sistema de receitas pode ser trabalho</li></ul></section>
+
+<section class="small"><h2>Priorização MoSCoW</h2><table>
+<tr><th>Item</th><th>Descrição</th><th>MoSCoW</th></tr>
+<tr><td>R-01</td><td>Servidor com GPU pronto</td><td>Must</td></tr><tr><td>R-02</td><td>llama-server com o modelo</td><td>Must</td></tr><tr><td>R-03</td><td>Chave por usuário no gateway</td><td>Must</td></tr><tr><td>R-04</td><td>Registro de uso sem conteúdo</td><td>Must</td></tr><tr><td>R-05</td><td>Agente no VS Code</td><td>Must</td></tr><tr><td>R-06</td><td>Fila e limite de sessões</td><td>Must</td></tr><tr><td>R-07</td><td>Teste de carga e qualidade</td><td>Must</td></tr><tr><td>R-08</td><td>Auditoria de uso</td><td>Must</td></tr><tr><td>R-11</td><td>Painel de uso por equipe</td><td>Could</td></tr></table>
+<div class="note"><strong>Won't:</strong> autocompletar e treinar modelo próprio. Must = 87% dos pontos: pouca folga.</div></section>
+
+<section class="small"><h2>Estimativa e ordem (VN/SP)</h2><table>
+<tr><th>Item</th><th>Tema</th><th>Valor de negócio</th><th>Story points</th><th>VN/SP</th><th>Sprint</th></tr>
+<tr><td>R-01</td><td>Plataforma</td><td>400</td><td>8</td><td>50</td><td>1</td></tr><tr><td>R-02</td><td>Modelo</td><td>400</td><td>5</td><td>80</td><td>1</td></tr><tr><td>R-03</td><td>Acesso</td><td>300</td><td>5</td><td>60</td><td>1</td></tr><tr><td>R-04</td><td>Registro</td><td>200</td><td>3</td><td>67</td><td>1</td></tr><tr><td>R-05</td><td>Agente</td><td>400</td><td>5</td><td>80</td><td>2</td></tr><tr><td>R-06</td><td>Fila</td><td>300</td><td>8</td><td>38</td><td>2</td></tr><tr><td>R-07</td><td>Validação</td><td>300</td><td>8</td><td>38</td><td>2</td></tr><tr><td>R-08</td><td>Auditoria</td><td>300</td><td>13</td><td>23</td><td>3</td></tr><tr><td>R-11</td><td>Painel</td><td>100</td><td>8</td><td>13</td><td>3</td></tr></table>
+<div class="note">Ordem: dependências, depois MoSCoW e VN/SP. Estimativa preliminar, a confirmar em Planning Poker.</div></section>
+
+<section><h2>Sprints e Kanban</h2><table>
+<tr><th>Sprint (2 semanas)</th><th>Itens</th><th>Pontos</th><th>Meta</th></tr>
+<tr><td>1</td><td>R-01 a R-04</td><td>21</td><td>Modelo respondendo com acesso controlado</td></tr><tr><td>2</td><td>R-05 a R-07</td><td>21</td><td>Agente no VS Code, com fila e testado</td></tr><tr><td>3</td><td>R-08, R-11</td><td>21</td><td>Auditoria e painel</td></tr></table>
+<p style="margin:26px 0 10px"><strong>Quadro inicial</strong></p><table><tr><th>Backlog</th><th>Sprint 1: a fazer</th><th>Em andamento</th><th>Concluído</th></tr><tr><td>R-05 a R-08, R-11</td><td>R-01 a R-04</td><td>—</td><td>—</td></tr></table></section>
+
+<section><h2>Burn-down e burn-up (planejado)</h2>
+<div class="cols">
+<div><p>Trabalho <strong>restante</strong></p><svg viewBox="0 0 500 360" width="100%"><path d="M50 20V310H480" fill="none" stroke="#555"/><polyline points="60,40 200,130 340,220 470,310" fill="none" stroke="#284b63" stroke-width="4"/><text x="64" y="32">63</text><text x="205" y="122">42</text><text x="345" y="212">21</text><text x="466" y="298">0</text><text x="45" y="335">Início</text><text x="180" y="335">Sprint 1</text><text x="315" y="335">Sprint 2</text><text x="425" y="335">Sprint 3</text></svg></div>
+<div><p>Trabalho <strong>concluído</strong> e escopo</p><svg viewBox="0 0 500 360" width="100%"><path d="M50 20V310H480" fill="none" stroke="#555"/><path d="M60 40H470" stroke="#84a59d" stroke-width="4" stroke-dasharray="10 6"/><polyline points="60,310 200,220 340,130 470,40" fill="none" stroke="#284b63" stroke-width="4"/><text x="60" y="30">escopo: 63</text><text x="210" y="238">21</text><text x="350" y="148">42</text><text x="455" y="65">63</text><text x="45" y="335">Início</text><text x="180" y="335">Sprint 1</text><text x="315" y="335">Sprint 2</text><text x="425" y="335">Sprint 3</text></svg></div></div>
+<div class="note">Somente o planejado: nenhum sprint foi executado.</div></section>
+
+<section><h2>Próximos passos</h2><ul><li>Confirmar estimativas com a equipe</li><li>Sprint 1: servidor, modelo e acesso</li><li>Teste de aceite: 7 de 10 tarefas concluídas; espera de até 2 min em 90% dos pedidos; sem armazenar código</li><li>Se não atingir: mudar de perfil, limitar usuários ou ampliar o hardware</li><li>Recalcular os custos, incluindo o desenvolvimento</li></ul></section>
+
+<section><h2>Reserva: cenário híbrido</h2>
+<table><tr><th>Critério</th><th>Local</th><th>Híbrido</th></tr><tr><td>Código sigiloso</td><td>Fica na empresa</td><td>Fica, se a regra funcionar</td></tr><tr><td>Qualidade</td><td>Limitada pela máquina</td><td>Melhor nas tarefas liberadas</td></tr><tr><td>Fila</td><td>Maior</td><td>Menor</td></tr><tr><td>Custo mensal</td><td>Menor</td><td>Maior</td></tr><tr><td>Principal risco</td><td>Não dar conta</td><td>Enviar código sigiloso para fora</td></tr><tr><td>Planejamento</td><td>63 pontos, 3 sprints</td><td>81 pontos, 4 sprints</td></tr></table></section>
+
+<script>
+const s=[...document.querySelectorAll('section')];let i=Math.min(Math.max((+location.hash.slice(1)||1)-1,0),s.length-1);
+s.forEach((x,k)=>x.insertAdjacentHTML('beforeend',`<div class="n">${k+1} / ${s.length}</div>`));
+function show(k){i=Math.min(Math.max(k,0),s.length-1);s.forEach((x,j)=>x.classList.toggle('on',j===i));history.replaceState(null,'','#'+(i+1))}
+function fit(){document.body.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(s.length-1)});
+addEventListener('click',e=>show(i+(e.clientX<innerWidth/3?-1:1)));
+addEventListener('resize',fit);fit();show(i);
+</script>
+</body>
+</html>

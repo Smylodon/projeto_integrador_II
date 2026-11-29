@@ -7,6 +7,9 @@ tags:
   - fases
 ---
 
+> [!caution] Primeira versão
+> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Detalha [[02-visao-do-produto/index]]. As histórias de cada fase estão em [[03-requisitos/backlog-do-produto]]. O plano de implantação vem da [[atividades/atividade-3-infraestrutura-e-distribuicao|Atividade 3]].
 

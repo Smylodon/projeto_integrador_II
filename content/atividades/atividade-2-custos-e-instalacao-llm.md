@@ -7,6 +7,9 @@ tags:
   - llm
 ---
 
+> [!caution] Primeira versão
+> Modelo, servidor e custos desta atividade são da proposta anterior. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 **Responsável:** José · **Atualizado em:** 05/10/2026
 
 > [!success] Entrega concluída

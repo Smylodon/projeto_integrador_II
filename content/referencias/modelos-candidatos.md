@@ -6,6 +6,9 @@ tags:
   - modelos
 ---
 
+> [!caution] Primeira versão
+> A comparação abaixo é anterior; o modelo atual é o Qwen3.8-27B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!note] Como ler os tamanhos
 > Os tamanhos são dos **arquivos disponibilizados no Ollama**, nas versões indicadas. **Não representam o consumo total de memória em uso**: é preciso reservar memória para processar as conversas e as solicitações simultâneas.
 

@@ -7,6 +7,15 @@ tags:
 
 Documentos originais produzidos pelo grupo. As páginas do site resumem e organizam o conteúdo; estes arquivos são a **fonte**.
 
+## Solução revisada (versão atual)
+
+| Documento | Conteúdo | Página relacionada |
+| --- | --- | --- |
+| [[Anexos/Slides_Solucao_Revisada.pdf\|Slides da apresentação]] (13 p.) | Solução revisada, limites, auditoria e planejamento | [[04-solucao-revisada/index]] |
+
+> [!caution] Documentos da primeira versão
+> Os demais anexos antecedem a [[04-solucao-revisada/index|Solução revisada]]. O pré-pitch ainda traz a comparação "12% do faturamento anual"; o correto é **1%**.
+
 ## Parte 2: Visão do Produto
 
 | Documento | Conteúdo | Página relacionada |
@@ -32,6 +41,12 @@ Documentos originais produzidos pelo grupo. As páginas do site resumem e organi
 
 > [!note] Qual valor usar
 > Para custos prevalece a **proposta com fila de 29/09/2026**. O Word e os gráficos preservam estimativas anteriores.
+
+## Atividade 3: Infraestrutura e distribuição
+
+| Documento | Conteúdo | Página relacionada |
+| --- | --- | --- |
+| [[Anexos/Infraestrutura_e_Distribuicao_IA_v1.0.pdf\|Infraestrutura e Distribuição v1.0]] (6 p.) | Infraestrutura, capacidade, canais e diferenciais | [[atividades/atividade-3-infraestrutura-e-distribuicao]] |
 
 ## Atividade 5: Segurança
 

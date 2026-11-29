@@ -6,6 +6,9 @@ tags:
   - backlog
 ---
 
+> [!caution] Primeira versão
+> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Faz parte de [[03-requisitos/index]]. Nasce da [[02-visao-do-produto/index|Visão do Produto]]. Qualidade e restrições em [[03-requisitos/requisitos-nao-funcionais]]. Cadeia história → origem em [[03-requisitos/rastreabilidade]].
 

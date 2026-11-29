@@ -7,6 +7,9 @@ tags:
   - distribuicao
 ---
 
+> [!caution] Primeira versão
+> Canais, capacidade e custos desta atividade são da proposta anterior. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 **Responsáveis:** Vitória e Félix · **Atualizado em:** 05/10/2026 · **Documento:** v1.0 (6 páginas), revisado pela Vitória
 
 > [!success] Entrega concluída
@@ -145,4 +148,4 @@ Se o servidor parar, um alerta automático avisa a infraestrutura e os desenvolv
 
 ## Anexo
 
-*Infraestrutura e Distribuição da Solução de IA – v1.0 (6 páginas).* Arquivo a ser adicionado ao repositório.
+*Infraestrutura e Distribuição da Solução de IA – v1.0 (6 páginas).* Arquivo em [[Anexos/index|Anexos]] (`Infraestrutura_e_Distribuicao_IA_v1.0.pdf`).

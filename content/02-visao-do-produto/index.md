@@ -6,6 +6,9 @@ tags:
   - produto
 ---
 
+> [!caution] Primeira versão
+> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!abstract] O que esta seção responde
 > **Qual é a solução inicial proposta.** Aqui está a visão geral; os detalhes estão nas páginas ligadas abaixo.
 

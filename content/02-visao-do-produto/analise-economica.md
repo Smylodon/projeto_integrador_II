@@ -6,6 +6,9 @@ tags:
   - custos
 ---
 
+> [!caution] Primeira versão
+> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Detalha [[02-visao-do-produto/index]]. Fonte dos valores: [[atividades/atividade-2-custos-e-instalacao-llm]] (revisão de 29/09/2026). Usada na [[atividades/atividade-4-apresentacao-do-produto|apresentação]].
 

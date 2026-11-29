@@ -8,7 +8,10 @@ tags:
 # Projeto Integrador II
 ### Hub de IA Local: viabilidade de uma solução interna de Inteligência Artificial para apoio ao desenvolvimento de software
 
-**Graduação em Sistemas de Informação · Projeto Integrador II · Atualizado em 05/10/2026**
+**Graduação em Sistemas de Informação · Projeto Integrador II · Atualizado em 29/11/2026**
+
+> [!important] Solução revisada em 29/11/2026
+> Após o retorno do professor, a proposta passou a ser um **agente de código no VS Code**, atendido **somente pela máquina da empresa** (Qwen3.8-27B no `llama-server`), com **auditoria de uso**. Veja [[04-solucao-revisada/index|Solução revisada]] e [[05-planejamento/index|Planejamento]]. Os três pilares abaixo registram a primeira versão.
 
 ## Resumo do projeto
 
@@ -17,7 +20,7 @@ Uma fábrica de software com cerca de 20 anos de mercado, três equipes (15 a 18
 > [!question] Questão central
 > A infraestrutura existente permite oferecer uma solução de IA que atenda às necessidades das equipes, com qualidade e desempenho adequados, a um custo total inferior ao das ferramentas atualmente utilizadas?
 
-O trabalho propõe e avalia um **protótipo** baseado em um modelo já treinado (Qwen2.5-Coder 14B, via Ollama), com fila de atendimento, e **não promete** uma economia antes de demonstrá-la. O resultado pode ser substituição parcial, uso combinado ou inviabilidade ([[contexto/proposta-e-delimitacao]]).
+O trabalho propõe e avalia um **protótipo** baseado em um modelo já treinado, com fila de atendimento, e **não promete** resultado antes de demonstrá-lo ([[contexto/proposta-e-delimitacao]]).
 
 ## Mapa do projeto
 
@@ -49,7 +52,16 @@ flowchart TB
     A4["4 Apresentação"]
     A5["5 Segurança"]
   end
-  CTX --> P1 --> P2 --> P3
+  subgraph REV["4. Solução revisada"]
+    S1["Agente local"]
+    S2["Modelo e limites"]
+    S3["Auditoria de uso"]
+  end
+  subgraph PLA["5. Planejamento"]
+    L1["MoSCoW e VN/SP"]
+    L2["Sprints e Kanban"]
+  end
+  CTX --> P1 --> P2 --> P3 --> REV --> PLA
   AT -. evidências .-> P2
   AT -. histórias .-> P3
   P1 -. fontes .-> AT
@@ -134,17 +146,16 @@ Papéis e divisão de trabalho em [[equipe/papeis-e-atividades]].
 - **Conferir números:** [[02-visao-do-produto/analise-economica]].
 - **Seguir a lógica ponta a ponta:** problema → BMAD → visão → requisitos → atividades → critérios, nesta ordem.
 
-## Números-chave
+## Números-chave da solução atual
 
 | Indicador | Valor |
 | --- | --- |
 | Gasto atual com IA | ≈ R$ 10.000/mês (1% do faturamento mensal) |
-| Custo local estimado | R$ 3.858,40/mês |
-| Custo híbrido estimado | R$ 7.858,40/mês |
-| Economia potencial | R$ 6.141,60 (local) ou R$ 2.141,60 (híbrido) por mês |
-| Implantação-base | R$ 6.000 |
-| Modelo | Qwen2.5-Coder 14B (≈ 12,9 GiB de VRAM com 1 geração) |
+| Modelo | Qwen3.8-27B, 4 bits (15,4 GiB) |
+| Capacidade estimada | 3 sessões simultâneas de 32 mil tokens, com fila |
 | Usuários | 15 a 18 desenvolvedores, 3 equipes |
+| Planejamento | 11 itens, 63 pontos, 3 sprints |
+| Custos | A recalcular; os da [[02-visao-do-produto/analise-economica|versão anterior]] são referência |
 
 > [!warning] Estado do trabalho
-> Valores são **estimativas de planejamento**, e o desempenho real será medido no piloto. Os itens em aberto são tratados pelo grupo fora do site.
+> Memória e capacidade são **estimativas**; desempenho e qualidade serão medidos no piloto.

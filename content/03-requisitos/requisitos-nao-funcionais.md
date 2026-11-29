@@ -6,6 +6,9 @@ tags:
   - rnf
 ---
 
+> [!caution] Primeira versão
+> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Complementa o [[03-requisitos/backlog-do-produto|Backlog]]: as histórias dizem **o que** o sistema faz; estes requisitos dizem **com que qualidade**. Cada um aponta as histórias que o verificam.
 

@@ -6,6 +6,9 @@ tags:
   - rastreabilidade
 ---
 
+> [!caution] Primeira versão
+> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[04-solucao-revisada/index|Solução revisada]] (29/11/2026).
+
 > [!info] Conexões
 > Complementa [[03-requisitos/index]]. Mostra como a [[02-visao-do-produto/index|visão]] se desdobra em histórias e como cada uma será verificada.
 
