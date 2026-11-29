@@ -6,6 +6,9 @@ tags:
   - seguranca
 ---
 
+> [!important] Complemento para o agente
+> Este documento é anterior ao agente de código. Os riscos de um agente que altera arquivos e executa comandos estão em [[02-solucao/riscos-e-contingencia|Riscos e contingência]] e nos requisitos [[02-solucao/requisitos|R-13 a R-15]].
+
 **Responsáveis:** Matheus e Thiago · **Documento-base:** *Instruções de Segurança, Hub de IA Local para Fábrica de Software* (3 páginas), em [[Anexos/index|Anexos]]
 
 > [!info] Conexões

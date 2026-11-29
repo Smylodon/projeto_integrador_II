@@ -11,7 +11,7 @@ Documentos originais produzidos pelo grupo. As páginas do site resumem e organi
 
 | Documento | Conteúdo | Página relacionada |
 | --- | --- | --- |
-| [[Anexos/Slides_Solucao_Revisada.pdf\|Slides da apresentação]] (15 p.) | Solução revisada, limites, auditoria e planejamento | [[02-solucao/index\|Solução]] |
+| [[Anexos/Slides_Solucao_Revisada.pdf\|Slides da apresentação]] (19 p.) | Solução revisada, limites, auditoria e planejamento | [[02-solucao/index\|Solução]] |
 
 > [!caution] Documentos da primeira versão
 > Os demais anexos antecedem a [[02-solucao/index|Solução revisada]].

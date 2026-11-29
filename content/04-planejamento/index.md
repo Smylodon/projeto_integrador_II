@@ -7,7 +7,7 @@ tags:
 ---
 
 > [!info] Conexões
-> Planeja a [[02-solucao/index|Solução revisada]]. O [[90-historico/requisitos/backlog-do-produto|backlog de 44 histórias]] é o da versão anterior.
+> Planeja a [[02-solucao/index|Solução revisada]]. Os itens estão descritos em [[02-solucao/requisitos|Requisitos]].
 
 | Página | Conteúdo |
 | --- | --- |
@@ -16,7 +16,7 @@ tags:
 
 ```mermaid
 flowchart LR
-  B["Backlog revisado<br>11 itens"] --> P["Priorizar<br>MoSCoW"] --> E["Estimar<br>Planning Poker"] --> O["Ordenar<br>dependências e VN/SP"] --> S["Sprints"] --> A["Acompanhar<br>Kanban e gráficos"]
+  B["Backlog revisado<br>15 itens"] --> P["Priorizar<br>MoSCoW"] --> E["Estimar<br>Planning Poker"] --> O["Ordenar<br>dependências e VN/SP"] --> S["Sprints"] --> A["Acompanhar<br>Kanban e gráficos"]
 ```
 
 > [!warning] Estado atual

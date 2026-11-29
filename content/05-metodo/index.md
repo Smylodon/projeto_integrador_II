@@ -9,6 +9,9 @@ tags:
 > [!abstract] O que esta seção responde
 > **Como** o grupo chegou à solução e **com base em quê**. A técnica é o **BMAD**; o conteúdo é o conjunto de fontes, estudos e decisões que alimentaram cada etapa.
 
+> [!important] Revisão de 29/11/2026
+> O método foi reaplicado após o retorno recebido: ver [[05-metodo/aplicacao-no-projeto#Ciclo de revisão (29/11/2026)|ciclo de revisão e decisões D9 a D16]]. O restante desta página registra o primeiro ciclo.
+
 ## Como esta seção se liga ao resto
 
 ```mermaid
@@ -27,8 +30,8 @@ flowchart LR
 | Como cada fase do BMAD virou um documento do trabalho, e o registro de uso | [[05-metodo/aplicacao-no-projeto\|Aplicação do BMAD no projeto]] |
 | De onde veio o problema | [[01-problema/empresa-e-problema\|Caracterização da empresa e do problema]] |
 | O que foi decidido e delimitado | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
-| O produto resultante | [[90-historico/visao-do-produto/index\|Visão do Produto (primeira versão)]] |
-| O que o produto deve fazer | [[90-historico/requisitos/index\|Requisitos (primeira versão)]] |
+| O produto resultante | [[02-solucao/visao-do-produto\|Visão do Produto]] |
+| O que o produto deve fazer | [[02-solucao/requisitos\|Requisitos]] |
 
 ## A técnica em uma frase
 

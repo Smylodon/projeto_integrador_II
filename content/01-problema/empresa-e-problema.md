@@ -7,7 +7,7 @@ tags:
 ---
 
 > [!info] Onde esta página se encaixa
-> Ponto de partida de todo o trabalho. O problema descrito aqui alimenta a [[05-metodo/index|documentação BMAD]], que leva à [[90-historico/visao-do-produto/index|Visão do Produto]] e aos [[90-historico/requisitos/index|Requisitos]].
+> Ponto de partida de todo o trabalho. O problema descrito aqui alimenta a [[05-metodo/index|documentação BMAD]], que leva à [[02-solucao/visao-do-produto|Visão do Produto]] e aos [[02-solucao/requisitos|Requisitos]].
 
 ## A empresa
 
@@ -20,7 +20,7 @@ Fábrica de software com cerca de **20 anos de mercado**. Desenvolve sistemas so
 | Equipes de desenvolvimento | 3, com cerca de 5 a 6 profissionais cada (15 a 18 pessoas) |
 | Faturamento | Cerca de **R$ 1 milhão por mês** |
 | Gasto com IA | Cerca de **R$ 10 mil por mês** (ferramentas externas, em uso há aproximadamente 1 ano) |
-| Hardware já disponível | Máquina com GPU de alto desempenho (**RTX 4090, 24 GB de VRAM**) e **128 GB de RAM** (confirmado). **Nobreak** e **disco de dados** não estão garantidos: a compra será definida com o cliente |
+| Hardware informado (confirmar no levantamento) | Máquina com GPU de alto desempenho (**RTX 4090, 24 GB de VRAM**) e **128 GB de RAM**. **Nobreak** e **disco de dados** não estão garantidos: a compra será definida com o cliente |
 
 ## O cenário
 
@@ -35,14 +35,11 @@ O problema tem três dimensões, que reaparecem em todo o projeto:
 
 1. **Custo.** Há uma despesa recorrente com ferramentas externas e uma infraestrutura própria parcialmente ociosa.
 2. **Sigilo.** Os clientes incluem bancos. Trechos de código enviados a ferramentas externas saem da rede da empresa (ver [[06-equipe/atividade-5-seguranca|segurança]]).
-3. **Capacidade e qualidade.** Não se sabe se uma única GPU atende 15 a 18 pessoas com respostas boas o suficiente (ver [[90-historico/referencias/criterios-de-avaliacao|critérios de avaliação]]).
+3. **Capacidade e qualidade.** Não se sabe se uma única GPU atende 15 a 18 pessoas com respostas boas o suficiente (ver [[02-solucao/criterios-e-conclusao|critérios de viabilidade]]).
 
 ## Como dimensionar o gasto de forma honesta
 
 R$ 10 mil por mês correspondem a **1% do faturamento mensal** informado. Portanto o argumento do projeto **não** é que essa despesa ameace a empresa. O argumento é que existe uma **oportunidade de otimização** a investigar, com benefícios adicionais de sigilo e controle.
-
-> [!warning] Ponto de atenção para a apresentação
-> O material de pitch compara o gasto com "12% do faturamento anual (R$ 1 milhão)". Isso mistura período: R$ 1 milhão é o faturamento **mensal**. Em base anual, R$ 120 mil de gasto sobre R$ 12 milhões de faturamento também dá **1%**. A apresentação deve usar **1%**.
 
 ## Próximo passo
 

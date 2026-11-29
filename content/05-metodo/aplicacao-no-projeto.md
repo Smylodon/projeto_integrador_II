@@ -9,7 +9,41 @@ tags:
 > [!info] Conexões
 > Continua [[05-metodo/o-que-e-bmad|O que é o BMAD]]. Resume em [[05-metodo/index|Método (BMAD)]]. Alimenta [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]] e [[90-historico/requisitos/index|Requisitos (primeira versão)]].
 
+## Ciclo de revisão (29/11/2026)
+
+O retorno recebido sobre a primeira versão reabriu as fases do método.
+
+```mermaid
+flowchart LR
+  F["Retorno recebido"] --> A["Análise<br>modelos, servidores, riscos"] --> V["Visão atual"] --> D["Decisões<br>D9 a D16"] --> R["Requisitos<br>R-01 a R-15"] --> P["Plano de sprints"] --> T["Validação<br>no piloto"]
+```
+
+| Fase BMAD | Documento atual | Situação |
+| --- | --- | --- |
+| Análise | [[03-escolhas-tecnicas/index\|Escolhas técnicas]] | Feita, sem testes próprios |
+| Brief | [[02-solucao/visao-do-produto\|Visão do Produto]] | Feita |
+| Planejamento | [[02-solucao/requisitos\|Requisitos]] | A validar |
+| Solução | [[02-solucao/arquitetura\|Arquitetura]], [[02-solucao/custos\|Custos]] | Feita; custos em cenários |
+| Priorização | [[04-planejamento/index\|Planejamento]] | Estimativa preliminar |
+| Implementação e validação | [[02-solucao/criterios-e-conclusao\|Critérios e conclusão]] | Não iniciada |
+
+| # | Decisão | Motivo | Substitui |
+| --- | --- | --- | --- |
+| D9 | Agente de código no editor | Escrever e alterar código sem copiar e colar | D2 e o chat no navegador |
+| D10 | `llama-server` | Mais sessões que o vLLM na memória disponível | Ollama (D3, D5) |
+| D11 | Qwen3.8-27B em 4 bits | Cabe nos 24 GB | D3 |
+| D12 | Cenário principal 100% local | Código permanece na empresa | D7 |
+| D13 | Auditoria de uso por categoria | Coibir uso alheio ao trabalho | Registro só de metadados |
+| D14 | Critérios revistos para o agente | Tarefas mais longas e poucas vagas | Metas de D6 |
+| D15 | Blindagem do agente | Garantir que o uso seja de fato local | — |
+| D16 | Testar o maior risco no primeiro sprint | Evitar construir sobre base não comprovada | — |
+
+A revisão também foi feita com o **Claude** como assistente (pesquisa, cálculos e redação). As fontes estão citadas em [[03-escolhas-tecnicas/index|Escolhas técnicas]] e em [[02-solucao/referencias|Referências]].
+
 ## Mapa fase a fase
+
+> [!caution] Primeiro ciclo
+> O mapa, o exemplo e as decisões D1 a D8 abaixo são da primeira versão.
 
 | Fase BMAD | Papel | Pergunta | Documento do projeto | Situação |
 | --- | --- | --- | --- | --- |

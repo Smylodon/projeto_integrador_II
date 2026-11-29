@@ -17,33 +17,53 @@ tags:
 
 ## Backlog revisado
 
-| IBL | Tema | Descrição do item | MoSCoW | VN | SP | VN/SP | Sprint local | Sprint híbrido |
+Descrições completas e critérios de aceitação em [[02-solucao/requisitos|Requisitos]].
+
+| IBL | Tema | Item | MoSCoW | VN | SP | VN/SP | Sprint local | Sprint híbrido |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R-01 | Plataforma | Como administrador, quero o servidor com GPU pronto, para executar o modelo | Must | 400 | 8 | 50 | 1 | 1 |
-| R-02 | Modelo | Como administrador, quero o `llama-server` com o modelo de código, para responder aos pedidos | Must | 400 | 5 | 80 | 1 | 1 |
-| R-03 | Acesso | Como administrador, quero uma chave por usuário no gateway, para controlar quem usa | Must | 300 | 5 | 60 | 1 | 1 |
-| R-04 | Registro | Como líder, quero registrar o uso sem o conteúdo, para acompanhar | Must | 200 | 3 | 67 | 1 | 1 |
-| R-05 | Agente | Como desenvolvedor, quero o agente no VS Code, para ele escrever e alterar o código | Must | 400 | 5 | 80 | 2 | 2 |
-| R-06 | Fila | Como desenvolvedor, quero uma fila com limite de sessões, para o serviço não travar | Must | 300 | 8 | 38 | 2 | 2 |
-| R-07 | Validação | Como líder, quero testar carga e qualidade, para confirmar a viabilidade | Must | 300 | 8 | 38 | 2 | 2 |
-| R-08 | Auditoria | Como líder, quero identificar uso fora do trabalho, para coibir o uso indevido | Must | 300 | 13 | 23 | 3 | 3 |
-| R-09 | Sigilo (híbrido) | Como responsável por segurança, quero a regra de dado sensível por projeto, para nada sigiloso sair | Must | 300 | 5 | 60 | — | 3 |
-| R-10 | Rota (híbrido) | Como desenvolvedor, quero enviar projetos liberados a uma API externa, para ter mais qualidade | Should | 300 | 13 | 23 | — | 4 |
-| R-11 | Painel | Como líder, quero um painel de uso por equipe, para ter visibilidade | Could | 100 | 8 | 13 | 3 | 4 |
+| R-12 | Risco | Testar memória e reprocessamento | Must | 400 | 5 | 80 | 1 | 1 |
+| R-01 | Plataforma | Servidor com GPU pronto | Must | 400 | 8 | 50 | 1 | 1 |
+| R-02 | Modelo | Modelo em execução no llama-server | Must | 400 | 5 | 80 | 1 | 1 |
+| R-03 | Acesso | Chave por usuário no gateway | Must | 300 | 5 | 60 | 2 | 2 |
+| R-04 | Registro | Registro de uso sem conteúdo | Must | 200 | 3 | 67 | 2 | 2 |
+| R-05 | Agente | Agente no VS Code | Must | 400 | 5 | 80 | 2 | 2 |
+| R-13 | Blindagem | Agente travado no servidor interno | Must | 400 | 5 | 80 | 2 | 2 |
+| R-06 | Fila | Fila e limite de sessões | Must | 300 | 8 | 38 | 3 | 3 |
+| R-07 | Validação | Teste de carga e qualidade | Must | 300 | 8 | 38 | 3 | 3 |
+| R-14 | Contingência | Plano de parada e backup | Should | 200 | 3 | 67 | 3 | 3 |
+| R-08 | Classificador | Especificar e testar o classificador | Must | 200 | 8 | 25 | 4 | 4 |
+| R-15 | Auditoria | Implantar a auditoria de uso | Must | 300 | 8 | 38 | 4 | 4 |
+| R-09 | Sigilo (híbrido) | Regra de dado sensível por projeto | Must | 300 | 5 | 60 | — | 4 |
+| R-10 | Rota (híbrido) | Rota para API externa | Should | 300 | 13 | 23 | — | 5 |
+| R-11 | Painel | Painel de uso por equipe | Could | 100 | 8 | 13 | 5 | 5 |
 
 **Won't (nesta etapa):** autocompletar no editor; treinar ou ajustar um modelo próprio.
+
+## Escala de valor de negócio
+
+| VN | Critério |
+| --- | --- |
+| 400 | Sem o item não há solução, ou há risco crítico |
+| 300 | Atende diretamente um pedido recebido |
+| 200 | Sustenta a operação |
+| 100 | Conveniência |
 
 ## Quadro MoSCoW (cenário local)
 
 | Must | Should | Could | Won't |
 | --- | --- | --- | --- |
-| R-01 a R-08 | — | R-11 | Autocompletar; treino de modelo |
+| R-01 a R-08, R-12, R-13, R-15 | R-14 | R-11 | Autocompletar; treino de modelo |
 
 > [!warning] Concentração de Must
-> No cenário local, os itens *Must* somam **55 de 63 pontos (87%)**, acima da referência usual de cerca de 60% do esforço. Há pouca folga: se algo atrasar, quase não existe item que possa ser cortado.
+> Os itens *Must* somam **68 de 79 pontos (86%)**, acima da referência usual de cerca de 60% do esforço. Há pouca folga para cortes.
 
 ## Como a ordem foi definida
 
-1. **Dependências:** o agente (R-05) tem VN/SP alto, mas só funciona depois de servidor, modelo e acesso.
-2. **MoSCoW:** *Must* antes de *Should* e *Could*.
-3. **VN/SP:** desempata itens que podem ser feitos em qualquer ordem.
+1. **Risco:** o teste de memória e reprocessamento (R-12) vem primeiro.
+2. **Dependências:** o agente só funciona depois de servidor, modelo e acesso.
+3. **MoSCoW:** *Must* antes de *Should* e *Could*.
+4. **VN/SP:** desempata itens independentes.
+
+## Definição de pronto
+
+Um item está pronto quando seus critérios de aceitação foram verificados, a evidência foi registrada e a documentação atualizada. **Responsáveis por item:** a definir no planejamento de cada sprint.

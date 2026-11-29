@@ -7,7 +7,7 @@ tags:
 ---
 
 > [!info] Conexões
-> Vem de [[01-problema/empresa-e-problema|Empresa e problema]]. Dá origem à [[90-historico/visao-do-produto/index|Visão do Produto]] e define os limites dos [[90-historico/requisitos/index|Requisitos]].
+> Vem de [[01-problema/empresa-e-problema|Empresa e problema]]. Dá origem à [[02-solucao/visao-do-produto|Visão do Produto]] e define os limites dos [[02-solucao/requisitos|Requisitos]].
 
 ## Proposta
 
@@ -15,7 +15,7 @@ tags:
 
 ### Objetivo geral
 
-Desenvolver e avaliar um **protótipo** de solução interna de IA, usando a infraestrutura disponível na empresa, para verificar seu potencial de redução de custos e sua adequação às necessidades das equipes de desenvolvimento.
+**Projetar e avaliar** um protótipo de solução interna de IA, usando a infraestrutura disponível na empresa, para verificar seu potencial de redução de custos e sua adequação às necessidades das equipes de desenvolvimento.
 
 ### Questão central
 
@@ -29,26 +29,28 @@ Uma solução **administrada pela empresa, baseada em um modelo já treinado**. 
 
 ### Foco do protótipo
 
-Permitir que os desenvolvedores, por uma **interface interna**:
+Revisado em 29/11/2026: Um **agente de código no editor**, atendido somente pela máquina da empresa, que:
 
-- façam perguntas sobre programação;
-- solicitem explicações de código;
-- recebam sugestões de correção (e criação de testes, conforme o estudo de [[06-equipe/atividade-2-custos-e-instalacao-llm|custos e instalação]]).
+- lê o projeto e explica o código;
+- propõe e aplica alterações, correções e testes, **com aprovação** do desenvolvedor;
+- registra o uso e identifica pedidos alheios ao trabalho.
+
+Substitui o foco da primeira versão (perguntas e sugestões em uma interface de conversa). Nesta etapa o trabalho está em **projeto e planejamento**: nenhum protótipo foi executado.
 
 ### O que o projeto não promete
 
 A substituição completa de todas as ferramentas atuais **não** é uma promessa. A conclusão pode apontar:
 
 - substituição parcial;
-- uso combinado de ferramentas internas e externas (cenário híbrido);
+- uso combinado de ferramentas internas e externas;
 - ou até a inviabilidade da configuração testada.
 
 > [!important] Compromisso do grupo
-> Avaliar a solução com **critérios claros**, sem garantir de antemão uma economia que ainda não foi demonstrada. Os critérios estão em [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]].
+> Avaliar a solução com **critérios claros**, sem garantir de antemão uma economia que ainda não foi demonstrada. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].
 
 ## Como isso vira trabalho
 
-- A forma de pesquisar e decidir está em [[05-metodo/index|BMAD]].
-- O produto proposto está na [[90-historico/visao-do-produto/index|Visão do Produto]].
-- O que o sistema deve fazer está no [[90-historico/requisitos/index|Backlog]].
+- A forma de pesquisar e decidir está em [[05-metodo/index|Método (BMAD)]].
+- O produto proposto está na [[02-solucao/visao-do-produto|Visão do Produto]].
+- O que o sistema deve fazer está nos [[02-solucao/requisitos|Requisitos]].
 - Quem faz o quê está em [[06-equipe/papeis-e-atividades|Equipe e atividades]].

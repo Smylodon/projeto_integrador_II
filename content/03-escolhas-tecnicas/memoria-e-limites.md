@@ -26,6 +26,20 @@ Premissas do cálculo:
 | **32 mil** | **≈ 2,15 GiB** | **3** |
 | 64 mil | ≈ 4,15 GiB | 1 |
 
+Origem dos 0,15 GiB: 48 camadas lineares × 48 cabeças × 128 × 128 × 4 bytes = **144 MiB** por sessão, calculado da configuração publicada (estado do cálculo linear; pequenos estados auxiliares não incluídos).
+
+> [!danger] Cabe no limite
+> Três sessões de 32 mil usam cerca de **6,42 dos 6,57 GiB** livres: folga de apenas **0,15 GiB**. A reserva de 2 GiB é **assumida**; se o servidor precisar de 0,2 GiB a mais, cabem **2 sessões**. O perfil de 3 sessões de 64 mil com cache em 8 bits tem folga igualmente pequena.
+
+### Plano com 2 sessões
+
+| Se cada tarefa ocupar a vaga por | Tarefas por hora (máximo teórico) | Por pessoa (15) |
+| --- | --- | --- |
+| 5 minutos | 24 | 1,6 por hora |
+| 10 minutos | 12 | 0,8 por hora |
+
+Também falta medir quanto do contexto as instruções e ferramentas do próprio agente ocupam antes de ler o código.
+
 > [!warning] Estimativa de planejamento
 > Calculada a partir da configuração publicada do modelo. O consumo real depende do executor e precisa ser medido. A leitura de imagens, se ativada, usa memória adicional.
 
@@ -63,13 +77,4 @@ Perto do máximo teórico a fila cresce muito, então o uso confortável fica ab
 
 ## Critérios de aceite do piloto
 
-Definidos **antes** do teste (proposta a confirmar):
-
-| Critério | Meta |
-| --- | --- |
-| Tarefas concluídas pelo agente | Pelo menos **7 de 10** tarefas definidas previamente |
-| Espera na fila | Até **2 minutos** em 90% dos pedidos |
-| Memória | 3 sessões de 32 mil sem estourar os 24 GB |
-| Auditoria | Nenhum texto de código armazenado |
-
-Se não atingir, as saídas são: mudar de perfil, restringir o número de usuários ou ampliar o hardware.
+Os critérios e a definição de inviabilidade estão em [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].

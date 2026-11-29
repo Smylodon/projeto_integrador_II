@@ -31,6 +31,17 @@ flowchart LR
 > [!note] Cuidado com o agente
 > O agente **altera arquivos e executa comandos**. Cada alteração e cada comando devem passar pela aprovação do desenvolvedor, e o trabalho deve ficar versionado em Git. O risco de instruções escondidas em arquivos (prompt injection) aumenta em relação ao chat.
 
+## Como garantir que é local
+
+O agente roda na estação do desenvolvedor e pode, em princípio, ser configurado para outros provedores. O desenho exige ([[02-solucao/requisitos|R-13]]):
+
+- provedor fixado no gateway interno;
+- bloqueio de saída de rede para provedores externos de IA;
+- telemetria desativada e aprovação automática desligada;
+- lista de extensões permitidas.
+
+Sem esses controles, **"100% local" não está garantido**.
+
 ## Cenário híbrido (apenas comparação)
 
 ```mermaid

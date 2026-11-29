@@ -5,7 +5,7 @@ tags:
   - indice
 ---
 
-**Sistemas de Informação · Projeto Integrador II · Atualizado em 29/11/2026**
+**UTFPR Francisco Beltrão · Sistemas de Informação · Projeto Integrador II · Prof. Dr. Adair Rohling · Atualizado em 29/11/2026**
 
 ## Hub de IA Local
 
@@ -14,8 +14,20 @@ Um **agente de código no VS Code**, que lê o projeto e escreve o código, aten
 > [!question] Questão central
 > A infraestrutura existente permite oferecer uma solução de IA que atenda às necessidades das equipes, com qualidade e desempenho adequados, a um custo total inferior ao das ferramentas atualmente utilizadas?
 
-> [!warning] Dá, com estas condições
-> Cerca de **3 sessões simultâneas** de 32 mil tokens, com **fila**. Memória estimada; velocidade e qualidade ainda **não medidas**.
+> [!warning] Resposta atual: viável sob condições, ainda não comprovado
+> Cabem, **no limite** e por estimativa, **3 sessões simultâneas** de 32 mil tokens, com fila. Qualidade, desempenho e economia **não foram medidos**. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].
+
+## Guia de leitura da entrega
+
+| Ordem | Entrega | Onde está |
+| --- | --- | --- |
+| 1 | Problema e delimitação | [[01-problema/index\|1. Problema]] |
+| 2 | Técnica e conteúdo (BMAD) | [[05-metodo/index\|5. Método]] |
+| 3 | Visão do Produto | [[02-solucao/visao-do-produto\|Visão do Produto]] |
+| 4 | Documento de requisitos | [[02-solucao/requisitos\|Requisitos]] |
+| 5 | Escolhas técnicas e limites | [[03-escolhas-tecnicas/index\|3. Escolhas técnicas]] |
+| 6 | Priorização, estimativa e acompanhamento | [[04-planejamento/index\|4. Planejamento]] |
+| 7 | Custos, riscos e conclusão | [[02-solucao/custos\|Custos]], [[02-solucao/riscos-e-contingencia\|Riscos]], [[02-solucao/criterios-e-conclusao\|Conclusão]] |
 
 ## Percurso
 
@@ -42,7 +54,7 @@ flowchart LR
 | Usuários | 15 a 18 desenvolvedores, 3 equipes |
 | Gasto atual com IA | ≈ R$ 10.000/mês (1% do faturamento mensal) |
 | Modelo | Qwen3.8-27B, 4 bits (15,4 GiB) |
-| Planejamento | 11 itens; cenário local com 63 pontos em 3 sprints |
-| Custos | A recalcular; os da [[90-historico/visao-do-produto/analise-economica\|primeira versão]] são referência |
+| Planejamento | 15 itens; cenário local com 79 pontos em 5 sprints |
+| Custos | R$ 3.858,40 por mês de operação; retorno de 5 a 25 meses conforme o [[02-solucao/custos\|cenário]] |
 
 **Slides:** <a href="https://smylodon.github.io/projeto_integrador_II/static/slides.html">abrir a apresentação</a>

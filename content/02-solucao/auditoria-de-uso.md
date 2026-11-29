@@ -38,6 +38,12 @@ flowchart LR
 | Repetida | Pedido bloqueado |
 | Recorrente | Relatório à liderança |
 
+## Meta e ativação
+
+Antes de bloquear alguém, o classificador precisa errar em no máximo **5%** dos pedidos de trabalho ([[02-solucao/requisitos|R-08]]). A operação começa **somente com aviso**. O modelo classificador ainda não foi escolhido, e o grupo não mediu se o uso indevido ocorre na empresa: o controle atende a um requisito recebido.
+
+"Não guardar o texto" vale também para logs e para o cache de pedidos do servidor. A base legal, a retenção e a proporcionalidade do monitoramento devem ser definidas com o jurídico.
+
 ## Cuidados
 
 - **Falso positivo:** um sistema de receitas pode ser um projeto legítimo. O classificador considera o projeto e o usuário pode contestar.
