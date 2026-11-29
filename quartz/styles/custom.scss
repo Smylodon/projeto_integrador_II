@@ -1,3 +1,13 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// Visual "técnico escuro"
+:root { color-scheme: dark; }
+.page-title { font-size: 1.3rem; border-bottom: 2px solid var(--secondary); padding-bottom: .5rem; }
+article h1, article h2 { letter-spacing: -0.02em; }
+article h2 { border-bottom: 1px solid var(--lightgray); padding-bottom: .35rem; }
+article h2::before { content: "› "; color: var(--secondary); }
+article table th { background: var(--highlight); color: var(--secondary); border-bottom: 2px solid var(--secondary); }
+article table tr:hover td { background: var(--highlight); }
+article blockquote.callout { border-radius: 8px; }
