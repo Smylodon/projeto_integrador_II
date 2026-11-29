@@ -23,16 +23,16 @@ flowchart LR
 
 | Quero saber... | Vá para |
 | --- | --- |
-| O que é o BMAD e por que serve a este projeto | [[05-metodo/o-que-e-bmad]] |
-| Como cada fase do BMAD virou um documento do trabalho, e o registro de uso | [[05-metodo/aplicacao-no-projeto]] |
-| De onde veio o problema | [[01-problema/empresa-e-problema]] |
-| O que foi decidido e delimitado | [[01-problema/proposta-e-delimitacao]] |
-| O produto resultante | [[90-historico/visao-do-produto/index]] |
-| O que o produto deve fazer | [[90-historico/requisitos/index]] |
+| O que é o BMAD e por que serve a este projeto | [[05-metodo/o-que-e-bmad\|O que é o BMAD]] |
+| Como cada fase do BMAD virou um documento do trabalho, e o registro de uso | [[05-metodo/aplicacao-no-projeto\|Aplicação do BMAD no projeto]] |
+| De onde veio o problema | [[01-problema/empresa-e-problema\|Caracterização da empresa e do problema]] |
+| O que foi decidido e delimitado | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| O produto resultante | [[90-historico/visao-do-produto/index\|Visão do Produto (primeira versão)]] |
+| O que o produto deve fazer | [[90-historico/requisitos/index\|Requisitos (primeira versão)]] |
 
 ## A técnica em uma frase
 
-O BMAD organiza o desenvolvimento assistido por IA em **papéis especializados** (analista, gerente de produto, arquiteto, desenvolvedor, testes) e em **fases** que produzem documentos encadeados, da análise do problema até a implementação. Cada documento alimenta o seguinte, o que dá **rastreabilidade** do problema à solução. Detalhes em [[05-metodo/o-que-e-bmad]].
+O BMAD organiza o desenvolvimento assistido por IA em **papéis especializados** (analista, gerente de produto, arquiteto, desenvolvedor, testes) e em **fases** que produzem documentos encadeados, da análise do problema até a implementação. Cada documento alimenta o seguinte, o que dá **rastreabilidade** do problema à solução. Detalhes em [[05-metodo/o-que-e-bmad|O que é o BMAD]].
 
 ## O conteúdo usado para buscar a solução
 
@@ -40,29 +40,29 @@ Fontes e estudos que sustentam as decisões, e onde aparecem:
 
 | Conteúdo | Para que serviu | Onde aparece |
 | --- | --- | --- |
-| Descrição do caso (empresa, equipes, faturamento, gasto, hardware) | Definir o problema e o cliente | [[01-problema/empresa-e-problema]] |
-| Delimitação do projeto ("IA própria", foco do protótipo) | Manter o escopo viável | [[01-problema/proposta-e-delimitacao]] |
-| Modelos locais candidatos (tamanhos no Ollama, usos) | Escolher o modelo | [[90-historico/referencias/modelos-candidatos]] |
-| Estudo de memória e simulador de custos (20 cenários de memória, 66 verificações de cálculo) | Provar que o modelo cabe na GPU e estimar custo | [[06-equipe/atividade-2-custos-e-instalacao-llm]] |
-| Roteiro de preparação do servidor (9 etapas, testes de 24 h) | Garantir a plataforma | [[06-equipe/atividade-1-servidor-padrao]] |
-| Estudo de infraestrutura, capacidade, fila e diferenciais | Dimensionar e distribuir a solução | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
-| Critérios de avaliação do resultado | Definir como julgar a viabilidade | [[90-historico/referencias/criterios-de-avaliacao]] |
-| Licenças do Ollama (MIT) e do Qwen2.5-Coder (Apache 2.0) | Garantir uso comercial | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
+| Descrição do caso (empresa, equipes, faturamento, gasto, hardware) | Definir o problema e o cliente | [[01-problema/empresa-e-problema\|Caracterização da empresa e do problema]] |
+| Delimitação do projeto ("IA própria", foco do protótipo) | Manter o escopo viável | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| Modelos locais candidatos (tamanhos no Ollama, usos) | Escolher o modelo | [[90-historico/referencias/modelos-candidatos\|Modelos de IA locais candidatos]] |
+| Estudo de memória e simulador de custos (20 cenários de memória, 66 verificações de cálculo) | Provar que o modelo cabe na GPU e estimar custo | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] |
+| Roteiro de preparação do servidor (9 etapas, testes de 24 h) | Garantir a plataforma | [[06-equipe/atividade-1-servidor-padrao\|Atividade 1: Servidor padrão]] |
+| Estudo de infraestrutura, capacidade, fila e diferenciais | Dimensionar e distribuir a solução | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
+| Critérios de avaliação do resultado | Definir como julgar a viabilidade | [[90-historico/referencias/criterios-de-avaliacao\|Critérios de avaliação do resultado]] |
+| Licenças do Ollama (MIT) e do Qwen2.5-Coder (Apache 2.0) | Garantir uso comercial | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
 
 ## Trilha de decisões (resumo)
 
 | # | Decisão | Alternativa descartada | Registro |
 | --- | --- | --- | --- |
-| D1 | "IA própria" = modelo já treinado, administrado pela empresa | Treinar uma IA do zero | [[01-problema/proposta-e-delimitacao]] |
-| D2 | Foco: perguntas, explicações de código e correções | Substituir todas as ferramentas atuais | [[01-problema/proposta-e-delimitacao]] |
-| D3 | Ollama + Qwen2.5-Coder 14B | Modelos maiores (18 a 19 GB) | [[06-equipe/atividade-2-custos-e-instalacao-llm]] |
-| D4 | Uma geração por vez, com fila e estados visíveis | Atendimento totalmente paralelo desde o início | [[06-equipe/atividade-2-custos-e-instalacao-llm]] |
-| D5 | Gateway autenticado; Ollama só em `127.0.0.1` | Expor a API do Ollama na rede | [[06-equipe/atividade-1-servidor-padrao]] |
-| D6 | Implantação em fases (piloto → três equipes → IDE) | Implantação única | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
-| D7 | Ferramentas externas mantidas como contingência | Desligar as ferramentas externas | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
-| D8 | Requisitos em **Backlog de histórias** | Requisitos tradicionais | [[90-historico/requisitos/index]] |
+| D1 | "IA própria" = modelo já treinado, administrado pela empresa | Treinar uma IA do zero | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| D2 | Foco: perguntas, explicações de código e correções | Substituir todas as ferramentas atuais | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| D3 | Ollama + Qwen2.5-Coder 14B | Modelos maiores (18 a 19 GB) | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] |
+| D4 | Uma geração por vez, com fila e estados visíveis | Atendimento totalmente paralelo desde o início | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] |
+| D5 | Gateway autenticado; Ollama só em `127.0.0.1` | Expor a API do Ollama na rede | [[06-equipe/atividade-1-servidor-padrao\|Atividade 1: Servidor padrão]] |
+| D6 | Implantação em fases (piloto → três equipes → IDE) | Implantação única | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
+| D7 | Ferramentas externas mantidas como contingência | Desligar as ferramentas externas | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
+| D8 | Requisitos em **Backlog de histórias** | Requisitos tradicionais | [[90-historico/requisitos/index\|Requisitos (primeira versão)]] |
 
-O registro completo, com o mapeamento fase a fase, está em [[05-metodo/aplicacao-no-projeto]].
+O registro completo, com o mapeamento fase a fase, está em [[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]].
 
 > [!warning] Sobre o uso real do BMAD
 > A técnica foi aplicada **principalmente com o Claude**, e **não há registro dos prompts**. Esta seção mostra **onde cada fase se reflete nos documentos** e como o resultado foi **verificado** (cálculos, fontes e revisão). Ver [[05-metodo/aplicacao-no-projeto#Como a IA foi usada|Como a IA foi usada]].

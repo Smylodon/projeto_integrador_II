@@ -44,10 +44,10 @@ A escolha foi pelo **equilíbrio entre qualidade e tamanho**. No teste público 
 | DeepSeek Coder V2 Lite | 36,8% |
 
 > [!warning] Leitura correta do resultado
-> Os números são dos **modelos originais**, e não da versão Q4 usada no projeto, que pode ter resultado diferente. Fonte: Qwen2.5-Coder Technical Report (2024), tabela 16. Isso **não** mede a qualidade no servidor da empresa: o piloto é que fará essa medição ([[90-historico/referencias/criterios-de-avaliacao]]).
+> Os números são dos **modelos originais**, e não da versão Q4 usada no projeto, que pode ter resultado diferente. Fonte: Qwen2.5-Coder Technical Report (2024), tabela 16. Isso **não** mede a qualidade no servidor da empresa: o piloto é que fará essa medição ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
 
 Complementam a justificativa: a licença **Apache 2.0**, compatível com uso comercial, e o consumo de VRAM que deixa margem dentro dos 24 GB.
 
 ## Critérios sugeridos para a comparação
 
-Alinhados a [[90-historico/referencias/criterios-de-avaliacao]]: qualidade em tarefas de programação, consumo de VRAM (margem para paralelismo), tempo de resposta, licença para uso comercial e facilidade de operação.
+Alinhados a [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]: qualidade em tarefas de programação, consumo de VRAM (margem para paralelismo), tempo de resposta, licença para uso comercial e facilidade de operação.

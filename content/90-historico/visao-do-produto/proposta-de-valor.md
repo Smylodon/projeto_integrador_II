@@ -11,7 +11,7 @@ tags:
 > Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index]]. Segurança aprofundada em [[06-equipe/atividade-5-seguranca]]; comparação completa em [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Diferenciais|Diferenciais da Atividade 3]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Segurança aprofundada em [[06-equipe/atividade-5-seguranca|Atividade 5: Segurança]]; comparação completa em [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Diferenciais|Diferenciais da Atividade 3]].
 
 ## Para quem é
 
@@ -25,7 +25,7 @@ tags:
 ## Benefícios
 
 1. **Sigilo.** Nenhum código enviado a servidores de terceiros no cenário local.
-2. **Custo previsível.** R$ 3.858,40/mês (local) ou R$ 7.858,40/mês (híbrido), contra ≈ R$ 10.000/mês variável ([[90-historico/visao-do-produto/analise-economica]]).
+2. **Custo previsível.** R$ 3.858,40/mês (local) ou R$ 7.858,40/mês (híbrido), contra ≈ R$ 10.000/mês variável ([[90-historico/visao-do-produto/analise-economica|Análise econômica]]).
 3. **Sem cota por pedido.** Não há cobrança por usuário nem por uso.
 4. **Controle.** A empresa escolhe modelo, versão e configuração, e o fornecedor não muda termos.
 5. **Aproveitamento.** Usa hardware que a empresa já tem.

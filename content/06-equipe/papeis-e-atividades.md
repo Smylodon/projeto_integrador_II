@@ -34,11 +34,11 @@ Os cargos são **papéis de responsabilidade**: cada integrante responde por uma
 
 | Nº | Atividade | Responsável | Página | Situação |
 | --- | --- | --- | --- | --- |
-| 1ª | **Servidor padrão**: configuração e preparação do servidor | Félix | [[06-equipe/atividade-1-servidor-padrao]] | Entregue (doc. v1.1) |
-| 2ª | **Custo e instalação da LLM**: custos e procedimentos de instalação | José | [[06-equipe/atividade-2-custos-e-instalacao-llm]] | Entregue |
-| 3ª | **Infraestrutura e diferencial (distribuição)** | Félix e Vitória | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] | Entregue (doc. v1.0) |
-| 4ª | **Apresentação do produto** | Félix | [[06-equipe/atividade-4-apresentacao-do-produto]] | Slides prontos |
-| 5ª | **Segurança**: proteção de dados, controle de acesso, boas práticas | Matheus e Thiago | [[06-equipe/atividade-5-seguranca]] | Entregue |
+| 1ª | **Servidor padrão**: configuração e preparação do servidor | Félix | [[06-equipe/atividade-1-servidor-padrao\|Atividade 1: Servidor padrão]] | Entregue (doc. v1.1) |
+| 2ª | **Custo e instalação da LLM**: custos e procedimentos de instalação | José | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] | Entregue |
+| 3ª | **Infraestrutura e diferencial (distribuição)** | Félix e Vitória | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] | Entregue (doc. v1.0) |
+| 4ª | **Apresentação do produto** | Félix | [[06-equipe/atividade-4-apresentacao-do-produto\|Atividade 4: Apresentação do produto]] | Slides prontos |
+| 5ª | **Segurança**: proteção de dados, controle de acesso, boas práticas | Matheus e Thiago | [[06-equipe/atividade-5-seguranca\|Atividade 5: Segurança]] | Entregue |
 
 ## Ordem lógica de dependência
 

@@ -19,7 +19,7 @@ tags:
 
 O enunciado permite **Backlog do Produto (histórias)** ou **Requisitos Tradicionais**. A escolha foi o **Backlog**, pelos motivos:
 
-1. O **BMAD** é um método ágil que produz épicos e histórias, e o backlog se encaixa direto no fluxo ([[05-metodo/aplicacao-no-projeto]]).
+1. O **BMAD** é um método ágil que produz épicos e histórias, e o backlog se encaixa direto no fluxo ([[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]]).
 2. O produto será entregue **em fases** (piloto, três equipes, IDE). O backlog permite priorizar e cortar por fase, o que requisitos tradicionais fazem com menos clareza.
 3. As histórias carregam **critérios de aceitação**, que viram os testes do piloto.
 4. Para não perder o que o backlog costuma deixar de lado, as qualidades do sistema (desempenho, segurança, disponibilidade, custo) foram registradas à parte, como **requisitos não funcionais**.
@@ -28,9 +28,9 @@ O enunciado permite **Backlog do Produto (histórias)** ou **Requisitos Tradicio
 
 | Página | O que traz |
 | --- | --- |
-| [[90-historico/requisitos/backlog-do-produto]] | 44 histórias em 8 épicos, com prioridade, fase, origem e critérios de aceitação |
-| [[90-historico/requisitos/requisitos-nao-funcionais]] | 21 requisitos de qualidade com meta e verificação |
-| [[90-historico/requisitos/rastreabilidade]] | Matrizes: épico → origem → critério; histórias por fase |
+| [[90-historico/requisitos/backlog-do-produto\|Backlog do Produto (histórias de usuário)]] | 44 histórias em 8 épicos, com prioridade, fase, origem e critérios de aceitação |
+| [[90-historico/requisitos/requisitos-nao-funcionais\|Requisitos não funcionais]] | 21 requisitos de qualidade com meta e verificação |
+| [[90-historico/requisitos/rastreabilidade\|Rastreabilidade]] | Matrizes: épico → origem → critério; histórias por fase |
 
 ## Visão rápida dos épicos
 
@@ -59,7 +59,7 @@ flowchart TB
 
 ## Como o backlog foi construído
 
-1. Partiu-se da **questão central** e do **foco do protótipo** ([[01-problema/proposta-e-delimitacao]]).
+1. Partiu-se da **questão central** e do **foco do protótipo** ([[01-problema/proposta-e-delimitacao|Proposta e delimitação]]).
 2. Cada **atividade entregue** foi lida em busca de comportamentos, regras e metas, que viraram histórias e requisitos.
 3. As metas numéricas do piloto (30 s, 70%, 98%) viraram **critérios de aceitação**.
 4. O que só aparece como ideia de evolução ficou como **Could**, em fases posteriores.

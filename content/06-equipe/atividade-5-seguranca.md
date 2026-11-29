@@ -46,7 +46,7 @@ flowchart LR
   O --> M["Modelo"]
 ```
 
-Os controles ficam **antes do modelo**, e nenhum usuário acessa direto o serviço de inferência. É a mesma ideia do gateway com fila descrito em [[90-historico/visao-do-produto/arquitetura-da-solucao]].
+Os controles ficam **antes do modelo**, e nenhum usuário acessa direto o serviço de inferência. É a mesma ideia do gateway com fila descrito em [[90-historico/visao-do-produto/arquitetura-da-solucao|Arquitetura da solução]].
 
 ## 4. Proteção de prompts, código e histórico
 
@@ -152,4 +152,4 @@ As histórias completas, com critérios de aceitação, estão no [[90-historico
 
 ## Critério do piloto
 
-**Nenhum incidente de segurança** é um dos critérios para avançar de fase ([[90-historico/referencias/criterios-de-avaliacao]]).
+**Nenhum incidente de segurança** é um dos critérios para avançar de fase ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).

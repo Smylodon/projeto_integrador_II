@@ -20,7 +20,7 @@ tags:
 
 | Bloco | Conteúdo | Página de apoio |
 | --- | --- | --- |
-| 1. Contexto | Empresa, problema e retorno recebido | [[01-problema/empresa-e-problema]] |
+| 1. Contexto | Empresa, problema e retorno recebido | [[01-problema/empresa-e-problema\|Caracterização da empresa e do problema]] |
 | 2. Solução | Agente, modelo e arquitetura | [[02-solucao/arquitetura\|Arquitetura revisada]] |
 | 3. Limites | Memória, perfis e fila | [[03-escolhas-tecnicas/memoria-e-limites\|Memória e limites]] |
 | 4. Controle | Auditoria de uso | [[02-solucao/auditoria-de-uso\|Auditoria de uso]] |

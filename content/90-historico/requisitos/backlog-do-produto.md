@@ -10,7 +10,7 @@ tags:
 > Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Faz parte de [[90-historico/requisitos/index]]. Nasce da [[90-historico/visao-do-produto/index|Visão do Produto]]. Qualidade e restrições em [[90-historico/requisitos/requisitos-nao-funcionais]]. Cadeia história → origem em [[90-historico/requisitos/rastreabilidade]].
+> Faz parte de [[90-historico/requisitos/index|Requisitos (primeira versão)]]. Nasce da [[90-historico/visao-do-produto/index|Visão do Produto]]. Qualidade e restrições em [[90-historico/requisitos/requisitos-nao-funcionais|Requisitos não funcionais]]. Cadeia história → origem em [[90-historico/requisitos/rastreabilidade|Rastreabilidade]].
 
 ## Como ler
 
@@ -96,7 +96,7 @@ tags:
 > Como **desenvolvedor**, quero ver trechos de código formatados e poder copiá-los, para reaproveitar a resposta sem retrabalho.
 
 - **Critérios:** blocos de código têm fonte monoespaçada e realce; há botão de copiar; respostas longas rolam sem quebrar o layout.
-- **Prioridade:** Should · **Fase:** 1 · **Origem:** papel de frontend em [[06-equipe/papeis-e-atividades]]
+- **Prioridade:** Should · **Fase:** 1 · **Origem:** papel de frontend em [[06-equipe/papeis-e-atividades|Equipe, papéis e atividades]]
 
 #### US-09: Avaliar se a resposta foi útil
 > Como **avaliador**, quero que o desenvolvedor marque cada resposta como útil ou não útil, para medir a qualidade com dados.
@@ -130,7 +130,7 @@ tags:
 > Como **desenvolvedor**, quero uma mensagem compreensível quando a IA estiver indisponível ou o pedido falhar, para saber o que fazer.
 
 - **Critérios:** há **prazo máximo** de espera e de geração, com aviso de falha ou indisponibilidade; erros de conexão, tempo esgotado e indisponibilidade têm mensagens distintas; a mensagem indica a alternativa (tentar de novo ou usar a ferramenta externa de contingência); o pedido falho libera a vaga do usuário.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** papéis de backend e frontend em [[06-equipe/papeis-e-atividades]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** papéis de backend e frontend em [[06-equipe/papeis-e-atividades|Equipe, papéis e atividades]]
 
 #### US-44: Cancelar um pedido enquanto aguarda na fila
 > Como **desenvolvedor**, quero cancelar meu pedido enquanto ele está na fila, para liberar minha vaga se eu não precisar mais da resposta.
@@ -180,7 +180,7 @@ tags:
 > Como **responsável por segurança**, quero que gateway e aplicação não gravem o corpo das requisições, para que o código dos clientes não fique armazenado.
 
 - **Critérios:** inspeção dos logs mostra metadados, mas nenhum trecho de código ou resposta; vale também para os votos de utilidade (US-09).
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]; política final em [[06-equipe/atividade-5-seguranca]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]; política final em [[06-equipe/atividade-5-seguranca|Atividade 5: Segurança]]
 
 #### US-20: Registrar quem pediu, quando e quanto tempo levou
 > Como **líder**, quero um registro de uso sem conteúdo, para medir o desempenho e acompanhar o piloto.
@@ -290,7 +290,7 @@ tags:
 > Como **avaliador**, quero um conjunto fixo de tarefas de programação avaliadas, para comprovar se as respostas ajudam.
 
 - **Critérios:** conjunto de tarefas definido antes do teste; sugestões de código executadas e o resultado registrado; ≥ 70% de respostas úteis; lacunas em relação às ferramentas atuais listadas.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/referencias/criterios-de-avaliacao]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]
 
 #### US-29: Medir a disponibilidade
 > Como **líder**, quero acompanhar quanto tempo o serviço fica no ar, para decidir com segurança.
@@ -302,7 +302,7 @@ tags:
 > Como **líder**, quero o custo real da operação comparado ao gasto atual, para decidir com números.
 
 - **Critérios:** relatório de uso e custo com energia, manutenção, administração e ferramentas externas remanescentes; recomendação entre local, híbrido e inviável; sem prometer economia não demonstrada.
-- **Prioridade:** Must · **Fase:** 3 · **Origem:** [[90-historico/visao-do-produto/analise-economica]]
+- **Prioridade:** Must · **Fase:** 3 · **Origem:** [[90-historico/visao-do-produto/analise-economica|Análise econômica]]
 
 ---
 

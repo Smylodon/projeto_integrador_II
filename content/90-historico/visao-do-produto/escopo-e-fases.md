@@ -11,7 +11,7 @@ tags:
 > Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index]]. As histórias de cada fase estão em [[90-historico/requisitos/backlog-do-produto]]. O plano de implantação vem da [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. As histórias de cada fase estão em [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário)]]. O plano de implantação vem da [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]].
 
 ## Dentro e fora do escopo
 

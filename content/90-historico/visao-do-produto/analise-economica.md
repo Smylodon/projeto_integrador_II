@@ -10,7 +10,7 @@ tags:
 > Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index]]. Fonte dos valores: [[06-equipe/atividade-2-custos-e-instalacao-llm]] (revisão de 29/09/2026). Usada na [[06-equipe/atividade-4-apresentacao-do-produto|apresentação]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Fonte dos valores: [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2: Custo e instalação da LLM]] (revisão de 29/09/2026). Usada na [[06-equipe/atividade-4-apresentacao-do-produto|apresentação]].
 
 > [!warning] Estimativas de planejamento
 > Os valores são estimativas, **a confirmar no piloto**. Gasto atual e faturamento foram informados pela empresa.

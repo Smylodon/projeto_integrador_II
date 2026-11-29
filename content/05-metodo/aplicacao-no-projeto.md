@@ -7,24 +7,24 @@ tags:
 ---
 
 > [!info] Conexões
-> Continua [[05-metodo/o-que-e-bmad]]. Resume em [[05-metodo/index]]. Alimenta [[90-historico/visao-do-produto/index]] e [[90-historico/requisitos/index]].
+> Continua [[05-metodo/o-que-e-bmad|O que é o BMAD]]. Resume em [[05-metodo/index|Método (BMAD)]]. Alimenta [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]] e [[90-historico/requisitos/index|Requisitos (primeira versão)]].
 
 ## Mapa fase a fase
 
 | Fase BMAD | Papel | Pergunta | Documento do projeto | Situação |
 | --- | --- | --- | --- | --- |
-| **Análise** | Analista | Qual é o problema e o contexto? | [[01-problema/empresa-e-problema]] | Pronto |
-| **Análise** | Analista | O que será e o que não será feito? | [[01-problema/proposta-e-delimitacao]] | Pronto |
-| **Análise** | Analista | Que alternativas técnicas existem? | [[90-historico/referencias/modelos-candidatos]] | Pronto; modelo adotado justificado ([[90-historico/referencias/modelos-candidatos#Justificativa da escolha\|ver]]) |
-| **Análise → Brief** | Analista | Qual é a visão resumida? | [[90-historico/visao-do-produto/index]] | Pronto |
-| **Planejamento** | PM | O que o produto deve fazer? | [[90-historico/requisitos/backlog-do-produto]] | Pronto (rascunho a validar) |
-| **Planejamento** | PM | Com que qualidade? | [[90-historico/requisitos/requisitos-nao-funcionais]] | Pronto (rascunho a validar) |
-| **Solução** | Arquiteto | Como será construído? | [[90-historico/visao-do-produto/arquitetura-da-solucao]], [[06-equipe/atividade-1-servidor-padrao]], [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] | Pronto |
-| **Solução** | PO/SM | Em que ordem e com que critérios? | [[90-historico/requisitos/backlog-do-produto]] (prioridades e fases) | Pronto |
-| **Solução** | Arquiteto | Quanto custa? | [[06-equipe/atividade-2-custos-e-instalacao-llm]], [[90-historico/visao-do-produto/analise-economica]] | Pronto |
+| **Análise** | Analista | Qual é o problema e o contexto? | [[01-problema/empresa-e-problema\|Caracterização da empresa e do problema]] | Pronto |
+| **Análise** | Analista | O que será e o que não será feito? | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] | Pronto |
+| **Análise** | Analista | Que alternativas técnicas existem? | [[90-historico/referencias/modelos-candidatos\|Modelos de IA locais candidatos]] | Pronto; modelo adotado justificado ([[90-historico/referencias/modelos-candidatos#Justificativa da escolha\|ver]]) |
+| **Análise → Brief** | Analista | Qual é a visão resumida? | [[90-historico/visao-do-produto/index\|Visão do Produto (primeira versão)]] | Pronto |
+| **Planejamento** | PM | O que o produto deve fazer? | [[90-historico/requisitos/backlog-do-produto\|Backlog do Produto (histórias de usuário)]] | Pronto (rascunho a validar) |
+| **Planejamento** | PM | Com que qualidade? | [[90-historico/requisitos/requisitos-nao-funcionais\|Requisitos não funcionais]] | Pronto (rascunho a validar) |
+| **Solução** | Arquiteto | Como será construído? | [[90-historico/visao-do-produto/arquitetura-da-solucao\|Arquitetura da solução]], [[06-equipe/atividade-1-servidor-padrao\|Atividade 1: Servidor padrão]], [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] | Pronto |
+| **Solução** | PO/SM | Em que ordem e com que critérios? | [[90-historico/requisitos/backlog-do-produto\|Backlog do Produto (histórias de usuário)]] (prioridades e fases) | Pronto |
+| **Solução** | Arquiteto | Quanto custa? | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]], [[90-historico/visao-do-produto/analise-economica\|Análise econômica]] | Pronto |
 | **Implementação** | Dev | Servidor e modelo instalados | Atividades 1 e 2 (roteiros) | Roteiros entregues; execução pendente |
 | **Implementação** | Dev | Interface, fila, gateway | Histórias E2, E3, E1 | Protótipo ainda sem registro |
-| **Validação** | QA | A solução funciona e compensa? | [[90-historico/requisitos/backlog-do-produto#Épico E7: Medição e validação do piloto\|Épico E7]] e [[90-historico/referencias/criterios-de-avaliacao]] | Depende do piloto |
+| **Validação** | QA | A solução funciona e compensa? | [[90-historico/requisitos/backlog-do-produto#Épico E7: Medição e validação do piloto\|Épico E7]] e [[90-historico/referencias/criterios-de-avaliacao\|Critérios de avaliação do resultado]] | Depende do piloto |
 
 ## Rastreabilidade: do problema à história
 
@@ -43,14 +43,14 @@ flowchart LR
 
 | # | Decisão | Motivo | Alternativas | Fonte |
 | --- | --- | --- | --- | --- |
-| D1 | IA própria = modelo pré-treinado | Treinar do zero é inviável para o prazo e o hardware | Treino próprio | [[01-problema/proposta-e-delimitacao]] |
-| D2 | Foco em perguntas, explicação e correção | Manter viável; não prometer substituição total | Cobertura completa | [[01-problema/proposta-e-delimitacao]] |
-| D3 | Qwen2.5-Coder 14B via Ollama | Cabe na GPU de 24 GB com margem (≈ 12,9 GiB), licença Apache 2.0 e qualidade próxima à do 32B (48,4% contra 49,6% no BigCodeBench) | Modelos de 15 a 19 GB | [[06-equipe/atividade-2-custos-e-instalacao-llm]] |
-| D4 | Fila com uma geração por vez | Atende 15 usuários com previsibilidade | Paralelismo imediato | [[06-equipe/atividade-2-custos-e-instalacao-llm]] |
-| D5 | Gateway autenticado + Ollama em `127.0.0.1` | A API do Ollama não exige senha | Expor a API | [[06-equipe/atividade-1-servidor-padrao]] |
-| D6 | Fases: piloto → 3 equipes → IDE | Reduzir risco e medir antes de ampliar | Implantação única | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
-| D7 | Externas mantidas como contingência | Servidor único precisa de plano B | Desligar as externas | [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] |
-| D8 | Backlog de histórias | Combina com BMAD e permite priorizar por fase | Requisitos tradicionais | [[90-historico/requisitos/index]] |
+| D1 | IA própria = modelo pré-treinado | Treinar do zero é inviável para o prazo e o hardware | Treino próprio | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| D2 | Foco em perguntas, explicação e correção | Manter viável; não prometer substituição total | Cobertura completa | [[01-problema/proposta-e-delimitacao\|Proposta e delimitação]] |
+| D3 | Qwen2.5-Coder 14B via Ollama | Cabe na GPU de 24 GB com margem (≈ 12,9 GiB), licença Apache 2.0 e qualidade próxima à do 32B (48,4% contra 49,6% no BigCodeBench) | Modelos de 15 a 19 GB | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] |
+| D4 | Fila com uma geração por vez | Atende 15 usuários com previsibilidade | Paralelismo imediato | [[06-equipe/atividade-2-custos-e-instalacao-llm\|Atividade 2: Custo e instalação da LLM]] |
+| D5 | Gateway autenticado + Ollama em `127.0.0.1` | A API do Ollama não exige senha | Expor a API | [[06-equipe/atividade-1-servidor-padrao\|Atividade 1: Servidor padrão]] |
+| D6 | Fases: piloto → 3 equipes → IDE | Reduzir risco e medir antes de ampliar | Implantação única | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
+| D7 | Externas mantidas como contingência | Servidor único precisa de plano B | Desligar as externas | [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|Atividade 3: Infraestrutura e distribuição]] |
+| D8 | Backlog de histórias | Combina com BMAD e permite priorizar por fase | Requisitos tradicionais | [[90-historico/requisitos/index\|Requisitos (primeira versão)]] |
 
 ## Como a IA foi usada
 
@@ -69,7 +69,7 @@ A saída da IA não foi aceita sem conferência. As evidências estão nos próp
 | Fontes citadas | Relatório técnico do Qwen2.5-Coder, documentação do Ollama e da NVIDIA ([[90-historico/referencias/modelos-candidatos#Justificativa da escolha\|justificativa do modelo]]) |
 | Revisão humana | A Atividade 3 foi revisada por Vitória; a Atividade 1 teve nova versão (v1.1) com correções |
 | Correção de erros da IA | Um rascunho dizia "12% do faturamento anual", mas o faturamento de R$ 1 milhão é mensal e o gasto é **1%**; o texto do site já usa o valor correto |
-| Fronteira do que foi medido | Os números de desempenho só valem após o piloto ([[90-historico/referencias/criterios-de-avaliacao]]) |
+| Fronteira do que foi medido | Os números de desempenho só valem após o piloto ([[90-historico/referencias/criterios-de-avaliacao\|Critérios de avaliação do resultado]]) |
 
 ### Boa prática para as próximas etapas
 

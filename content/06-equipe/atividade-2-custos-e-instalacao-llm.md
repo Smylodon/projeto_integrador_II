@@ -66,7 +66,7 @@ Detalhes de cálculo: suporte = 20 h × R$ 150 = R$ 3.000; energia = 0,5 kW × 2
 | Híbrido | R$ 7.858,40 | **R$ 2.141,60** | cerca de 2,8 meses |
 | Somente local | R$ 3.858,40 | **R$ 6.141,60** (61%) | cerca de 1 mês |
 
-A economia só se concretiza **caso seja possível substituir as ferramentas atuais**, o que depende dos testes de qualidade ([[90-historico/referencias/criterios-de-avaliacao]]).
+A economia só se concretiza **caso seja possível substituir as ferramentas atuais**, o que depende dos testes de qualidade ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
 
 ## Crescer com o uso
 

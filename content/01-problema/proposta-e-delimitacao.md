@@ -44,7 +44,7 @@ A substituição completa de todas as ferramentas atuais **não** é uma promess
 - ou até a inviabilidade da configuração testada.
 
 > [!important] Compromisso do grupo
-> Avaliar a solução com **critérios claros**, sem garantir de antemão uma economia que ainda não foi demonstrada. Os critérios estão em [[90-historico/referencias/criterios-de-avaliacao]].
+> Avaliar a solução com **critérios claros**, sem garantir de antemão uma economia que ainda não foi demonstrada. Os critérios estão em [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]].
 
 ## Como isso vira trabalho
 

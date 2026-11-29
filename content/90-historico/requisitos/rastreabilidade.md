@@ -10,7 +10,7 @@ tags:
 > Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Complementa [[90-historico/requisitos/index]]. Mostra como a [[90-historico/visao-do-produto/index|visão]] se desdobra em histórias e como cada uma será verificada.
+> Complementa [[90-historico/requisitos/index|Requisitos (primeira versão)]]. Mostra como a [[90-historico/visao-do-produto/index|visão]] se desdobra em histórias e como cada uma será verificada.
 
 ## Matriz épico → origem → verificação
 
@@ -22,7 +22,7 @@ tags:
 | **E4** Plataforma | Aproveitar o hardware existente com segurança | [[06-equipe/atividade-1-servidor-padrao\|1]] | Desempenho, segurança |
 | **E5** Segurança e privacidade | Código bancário fora da rede; LGPD | [[06-equipe/atividade-5-seguranca\|5]], [[06-equipe/atividade-1-servidor-padrao\|1]] | Segurança |
 | **E6** Operação | Servidor único precisa de contingência | [[06-equipe/atividade-1-servidor-padrao\|1]], [[06-equipe/atividade-3-infraestrutura-e-distribuicao\|3]] | Disponibilidade |
-| **E7** Medição | Provar a viabilidade, e não afirmá-la | [[90-historico/referencias/criterios-de-avaliacao]] | Todos |
+| **E7** Medição | Provar a viabilidade, e não afirmá-la | [[90-historico/referencias/criterios-de-avaliacao\|Critérios de avaliação do resultado]] | Todos |
 | **E8** Evolução | Governança e reuso de acervo | [[90-historico/visao-do-produto/escopo-e-fases\|Visão (Fase 2)]] | Custo total |
 
 ## Objetivos da visão e histórias

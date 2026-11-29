@@ -30,5 +30,5 @@ O trabalho fica mais consistente com **evidências de viabilidade**, e não apen
 ## Ligação com o restante do trabalho
 
 - Metas e premissas: [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Premissas a validar no piloto|premissas do piloto]].
-- Custos: [[90-historico/visao-do-produto/analise-economica]].
+- Custos: [[90-historico/visao-do-produto/analise-economica|Análise econômica]].
 - Histórias de medição: [[90-historico/requisitos/backlog-do-produto#Épico E7: Medição e validação do piloto|Épico E7]].

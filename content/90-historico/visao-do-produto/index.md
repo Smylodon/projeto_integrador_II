@@ -30,7 +30,7 @@ tags:
 | **Acervo técnico esquecido** | Padrões construídos em 20 anos não alimentam a IA usada hoje |
 | **Nenhuma visibilidade** | Não há painel de quanto cada equipe ou projeto consome |
 
-Origem: [[01-problema/empresa-e-problema]]. Os dois últimos pontos são tratados na evolução (Fase 2), não no núcleo inicial.
+Origem: [[01-problema/empresa-e-problema|Caracterização da empresa e do problema]]. Os dois últimos pontos são tratados na evolução (Fase 2), não no núcleo inicial.
 
 ## A solução proposta
 
@@ -45,10 +45,10 @@ Origem: [[01-problema/empresa-e-problema]]. Os dois últimos pontos são tratado
 
 | Página | Conteúdo |
 | --- | --- |
-| [[90-historico/visao-do-produto/proposta-de-valor]] | Para quem é, benefícios, diferenciais e segurança |
-| [[90-historico/visao-do-produto/escopo-e-fases]] | O que entra e não entra; Fase 1 e Fase 2; implantação |
-| [[90-historico/visao-do-produto/arquitetura-da-solucao]] | Como o pedido percorre o sistema; componentes |
-| [[90-historico/visao-do-produto/analise-economica]] | Custos, economia, retorno e premissas |
+| [[90-historico/visao-do-produto/proposta-de-valor\|Proposta de valor e diferenciais]] | Para quem é, benefícios, diferenciais e segurança |
+| [[90-historico/visao-do-produto/escopo-e-fases\|Escopo e fases]] | O que entra e não entra; Fase 1 e Fase 2; implantação |
+| [[90-historico/visao-do-produto/arquitetura-da-solucao\|Arquitetura da solução]] | Como o pedido percorre o sistema; componentes |
+| [[90-historico/visao-do-produto/analise-economica\|Análise econômica]] | Custos, economia, retorno e premissas |
 
 ## Documentos desta parte (anexos)
 
@@ -64,11 +64,11 @@ flowchart LR
   E --> H["44 histórias<br>com critérios de aceitação"]
 ```
 
-Detalhe em [[90-historico/requisitos/index]] e [[90-historico/requisitos/backlog-do-produto]].
+Detalhe em [[90-historico/requisitos/index|Requisitos (primeira versão)]] e [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário)]].
 
 ## Resultados esperados e honestidade do argumento
 
-A visão **não promete** substituir todas as ferramentas externas. Promete uma **avaliação com critérios claros** ([[90-historico/referencias/criterios-de-avaliacao]]) e uma decisão baseada em dados do piloto entre **local**, **híbrido** ou **inviável**.
+A visão **não promete** substituir todas as ferramentas externas. Promete uma **avaliação com critérios claros** ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]) e uma decisão baseada em dados do piloto entre **local**, **híbrido** ou **inviável**.
 
 ## Próximo passo comercial
 

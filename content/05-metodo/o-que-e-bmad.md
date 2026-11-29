@@ -7,7 +7,7 @@ tags:
 ---
 
 > [!info] Conexões
-> Parte da seção [[05-metodo/index|Documentação da técnica e do conteúdo]]. A aplicação ao projeto está em [[05-metodo/aplicacao-no-projeto]].
+> Parte da seção [[05-metodo/index|Documentação da técnica e do conteúdo]]. A aplicação ao projeto está em [[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]].
 
 > [!note] Sobre a precisão desta página
 > Descrição **geral** do método. Nomes de comandos e de agentes variam entre versões; confira o repositório oficial do BMAD-METHOD na versão que o grupo usou antes de citar detalhes específicos.
@@ -44,13 +44,13 @@ flowchart LR
 ## Por que o BMAD serve a este projeto
 
 - O projeto é **de viabilidade**: precisa registrar o raciocínio, e o BMAD é guiado por documentos encadeados.
-- O grupo tem **seis pessoas com papéis** definidos ([[06-equipe/papeis-e-atividades]]), que se mapeiam bem aos papéis do método.
+- O grupo tem **seis pessoas com papéis** definidos ([[06-equipe/papeis-e-atividades|Equipe, papéis e atividades]]), que se mapeiam bem aos papéis do método.
 - A saída pedida inclui **Visão do Produto** e **Backlog**, que são exatamente artefatos de brief e de histórias.
 - Como o projeto usa IA para pesquisar e redigir, o método dá **estrutura** e **rastreabilidade** ao uso dela.
 
 ## Limites do método a declarar
 
 - A IA **apoia**; as decisões (modelo, custo, escopo) são do grupo e foram **verificadas** com cálculos e fontes, não aceitas sem conferência.
-- Os números de desempenho só valem depois de medidos no servidor ([[90-historico/referencias/criterios-de-avaliacao]]).
+- Os números de desempenho só valem depois de medidos no servidor ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
 
-Próximo: [[05-metodo/aplicacao-no-projeto]].
+Próximo: [[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]].

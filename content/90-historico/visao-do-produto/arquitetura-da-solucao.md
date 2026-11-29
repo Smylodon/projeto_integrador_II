@@ -10,7 +10,7 @@ tags:
 > Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index]]. Origem: [[06-equipe/atividade-3-infraestrutura-e-distribuicao]] (arquitetura) e [[06-equipe/atividade-1-servidor-padrao]] (plataforma). Requisitos de acesso: [[90-historico/requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Origem: [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3: Infraestrutura e distribuição]] (arquitetura) e [[06-equipe/atividade-1-servidor-padrao|Atividade 1: Servidor padrão]] (plataforma). Requisitos de acesso: [[90-historico/requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]].
 
 ## Visão geral
 
