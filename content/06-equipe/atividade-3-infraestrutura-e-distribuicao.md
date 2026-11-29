@@ -1,41 +1,36 @@
 ---
 title: "Atividade 3: Infraestrutura e distribuição"
-description: Infraestrutura necessária, canais de distribuição, capacidade, diferenciais e limitações da IA local.
+description: Infraestrutura, distribuição aos desenvolvedores, capacidade, diferenciais e limitações da solução atual.
 tags:
   - atividade
   - infraestrutura
   - distribuicao
 ---
 
-> [!caution] Primeira versão
-> Canais, capacidade e custos desta atividade são da proposta anterior. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+**Responsáveis pela atividade:** Vitória e Félix · **Revisão para a solução atual:** 29/11/2026
 
-**Responsáveis:** Vitória e Félix · **Atualizado em:** 05/10/2026 · **Documento:** v1.0 (6 páginas), revisado pela Vitória
+> [!info] Sobre esta versão
+> Atualiza a entrega para a solução atual. A entrega original está em [[90-historico/atividades/atividade-3-primeira-versao|Atividade 3 (primeira versão)]].
 
-> [!success] Entrega concluída
-> Define a infraestrutura para a IA local atender as três equipes, como a solução chega aos desenvolvedores e o que ela tem de diferente das ferramentas externas pagas hoje.
-
-> [!info] Conexões
-> Usa a plataforma da [[06-equipe/atividade-1-servidor-padrao|Atividade 1]] e os números da [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]]. Deixa a política de registros para a [[06-equipe/atividade-5-seguranca|Atividade 5]]. Origem das histórias dos épicos [[90-historico/requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]], [[90-historico/requisitos/backlog-do-produto#Épico E6: Operação e monitoramento|E6]] e [[90-historico/requisitos/backlog-do-produto#Épico E8: Evolução|E8]].
+> [!warning] Situação
+> Desenho **pronto**; implantação **ainda não executada**; capacidade **estimada**.
 
 ## Resumo
 
 | Pergunta | Resposta curta |
 | --- | --- |
-| **Infraestrutura** | A máquina existente (24 GB de VRAM, 128 GB de RAM) é suficiente para o Qwen2.5-Coder 14B. **Compra a definir com o cliente:** nobreak e disco de dados. Acesso pela rede/VPN a configurar. Todo o software é gratuito e de código aberto. |
-| **Distribuição** | Em fases: piloto com uma equipe, depois as três pelo navegador, depois a IDE. Todo acesso passa por um gateway com login, nunca direto no modelo. |
-| **Diferencial** | O código dos clientes (incluindo bancos) não sai da empresa; custo fixo e previsível; sem limite por usuário nem cobrança por uso. |
-| **Principal risco** | Fila nos horários de pico e servidor único. Mitigação: ajustar as gerações simultâneas com base em medições e manter ferramentas externas como contingência. |
+| **Infraestrutura** | A máquina informada (24 GB de VRAM, 128 GB de RAM) comporta o Qwen3.8-27B **no limite**, por estimativa. Nobreak e disco de dados a definir com o cliente. |
+| **Distribuição** | Agente no VS Code de cada desenvolvedor, sempre através de um gateway. Piloto com uma equipe antes das demais. |
+| **Diferencial** | Código dentro da empresa, controle de acesso e auditoria de uso. |
+| **Principal risco** | Fila, reprocessamento do pedido pelo servidor e servidor único. |
 
 ## Arquitetura
 
-O desenvolvedor **nunca fala direto com o modelo**. Todo pedido passa pelo gateway (login, limites, registro) e pela aplicação (chat e fila). O Ollama só aceita conexões da própria máquina.
-
 ```mermaid
-flowchart LR
-  U["Desenvolvedores<br>3 equipes · 15 a 18 pessoas<br>navegador · IDE · VPN"] -->|HTTPS 443| G["Gateway (nginx)<br>login / token<br>limite por usuário"]
-  G --> A["Aplicação<br>chat + fila<br>Na fila → Em processamento → Concluído"]
-  A --> O["Ollama · 127.0.0.1:11434<br>Qwen2.5-Coder 14B<br>GPU 24 GB"]
+flowchart TB
+  U["Desenvolvedores<br>VS Code + Cline<br>rede interna ou VPN"] -->|HTTPS 443| G["Gateway<br>chave por usuário, fila, registro"]
+  G --> S["llama-server · 127.0.0.1:8080<br>Qwen3.8-27B · GPU 24 GB"]
+  G -.-> A["Auditoria de uso<br>categoria, sem o texto"]
 ```
 
 ## Infraestrutura necessária
@@ -44,108 +39,105 @@ flowchart LR
 
 | Item | Situação | Por que é necessário |
 | --- | --- | --- |
-| GPU com 24 GB de VRAM | Já existe | Executa o modelo (≈ 12,9 GiB com uma geração por vez), com folga para mais pessoas |
-| 128 GB de RAM | Já existe | Sistema, containers e cache do modelo; sobra para testar modelos maiores |
-| Disco NVMe (≥ 500 GB; 1 TB recomendado) | **Compra a definir com o cliente** | Modelos (7 a 19 GB cada), imagens Docker e backups |
-| Nobreak senoidal (1.200 W reais) | **Compra a definir com o cliente** | O sistema passa de 800 W sob carga; dimensionado em watts, não só em VA |
-| Rede cabeada gigabit e refrigeração | Confirmar | IP fixo e temperatura estável em uso contínuo |
+| GPU com 24 GB de VRAM | Informada; confirmar | Executa o modelo (15,4 GiB) e as sessões |
+| 128 GB de RAM | Informada; confirmar | Cache de pedidos do servidor e classificador de uso na CPU |
+| Disco NVMe (≥ 500 GB; 1 TB recomendado) | **Compra a definir com o cliente** | Modelo, imagens e backups |
+| Nobreak senoidal (1.200 W reais) | **Compra a definir com o cliente** | O sistema passa de 800 W no pico |
+| Rede cabeada gigabit e refrigeração | Confirmar | Uso contínuo |
+| GPU provisória de 24 GB | Alugar ou emprestar | Teste do maior risco no Sprint 1 |
 
-Nobreak e disco entram como **orçamento separado, a definir com o cliente**, assim como qualquer expansão futura.
+### Software
 
-### Software (sem custo de licença)
-
-Ubuntu Server 24.04 LTS · Docker + NVIDIA Container Toolkit · **Ollama (MIT)** + **Qwen2.5-Coder 14B (Apache 2.0)**, licenças conferidas e compatíveis com uso comercial · nginx com HTTPS · aplicação do grupo (chat + fila) · Prometheus, restic e NUT.
+| Componente | Função | Licença |
+| --- | --- | --- |
+| Ubuntu Server 24.04, Docker, NVIDIA Container Toolkit | Plataforma | Código aberto |
+| llama.cpp (`llama-server`) | Executa o modelo | MIT |
+| Qwen3.8-27B | Modelo | Apache 2.0 |
+| Cline | Agente no VS Code | Apache 2.0 |
+| LiteLLM (candidato) | Gateway com chaves | A conferir, incluindo recursos pagos |
+| Prometheus, restic, NUT | Monitoramento, backup, nobreak | Código aberto |
 
 ### Capacidade
 
-Cada geração simultânea extra, com contexto de 8.192 tokens, reserva ≈ 1,5 GiB de VRAM.
-
-| Gerações simultâneas | VRAM estimada | Situação |
+| Sessões | Contexto | Situação |
 | --- | --- | --- |
-| 1 (Atividade 2) | 12,9 GiB | Seguro; ponto de partida |
-| 2 | 14,4 GiB | Testar no piloto |
-| 4 | 17,4 GiB | Alvo para as 3 equipes, se os testes aprovarem |
-| 6 | 20,4 GiB | Limite teórico; folga pequena |
+| **3** | 32 mil | Perfil adotado; folga de 0,15 GiB; sem imagens |
+| 2 | 32 mil | Plano alternativo |
+| 1 | 64 mil | Perfil de qualidade |
+| 3 | 64 mil | Só com cache em 8 bits, **a testar** |
 
-> [!warning] Contexto maior reduz a capacidade
-> O alvo de 4 gerações vale para contexto de 8.192 tokens. Com 16.384 tokens, cada geração reserva ≈ 3 GiB e 4 simultâneas já não cabem nos 24 GB.
+Conta completa em [[03-escolhas-tecnicas/memoria-e-limites|Memória e limites]].
 
-### Tempo de espera (estimativa; medir no piloto)
+### Espera
 
-Premissa: resposta típica de ≈ 10 s.
+As 15 a 18 pessoas **dividem as vagas**. A duração de uma tarefa ainda não foi medida; os valores são hipóteses, no máximo teórico.
 
-| Situação | Ocupação da GPU | Espera média |
+| Duração da tarefa | Tarefas por hora, 3 vagas | Tarefas por hora, 2 vagas |
 | --- | --- | --- |
-| Uso normal (15 pessoas, 6 pedidos/h) | 25% | ≈ 2 s |
-| Pico (15 pessoas, 20 pedidos/h) | 83% | ≈ 25 s |
-| 15 pedidos no mesmo instante, 1 geração | 100% | último ≈ 2 min 20 s |
-| 15 pedidos no mesmo instante, 4 gerações | 100% | último ≈ 45 s |
-
-**Sensibilidade:** se a resposta média passar de ≈ 12 s, o pico leva uma geração por vez a 100% de ocupação e a fila acumula. Nesse caso usam-se mais gerações simultâneas, sem comprar hardware.
+| 5 minutos | 36 | 24 |
+| 10 minutos | 18 | 12 |
 
 ## Distribuição
 
 ### Canais
 
-| Canal | Como funciona | Fase |
-| --- | --- | --- |
-| **Navegador** | Endereço interno (ex.: `https://ia.empresa.local`) com login, chat e fila. Nenhuma instalação. | 1 e 2 |
-| **VPN** | Mesmo endereço, acessado de fora pela VPN. O servidor nunca fica exposto na internet. | 2 |
-| **IDE** | Extensão do VS Code ou JetBrains (ex.: Continue) usando a API compatível com OpenAI do Ollama, pelo gateway e com token individual. **Só chat**: o autocompletar geraria muitos pedidos por minuto. | 3 |
+| Canal | Como funciona |
+| --- | --- |
+| **VS Code** | Extensão Cline apontando para o gateway, com chave individual; sem autocompletar |
+| **VPN** | Mesmo endereço interno, para trabalho remoto; o servidor não fica exposto na internet |
 
 ### Regras de acesso
 
-- **Quem:** só integrantes das três equipes, com conta individual.
-- **Por onde:** só rede interna ou VPN, só pela porta 443 do gateway. A porta 11434 não é acessível pela rede.
-- **Quanto:** um pedido aberto por usuário.
-- **O que fica registrado:** quem pediu, quando e quanto tempo levou. **O conteúdo do código não é guardado**; gateway e aplicação não gravam o corpo das requisições nos logs. A política final fica com a [[06-equipe/atividade-5-seguranca|frente de segurança]].
-- **Desligamento de funcionário:** conta revogada (Atividade 1, Etapa 8).
+- **Quem:** integrantes das três equipes, com chave individual.
+- **Por onde:** rede interna ou VPN, pela porta 443 do gateway. A porta 8080 do servidor não é acessível pela rede.
+- **Quanto:** uma sessão aberta por usuário; as demais aguardam na fila.
+- **O que fica registrado:** usuário, equipe, horário, duração e categoria. **O texto não é guardado.**
+- **Agente:** provedor fixado, saída para IA externa bloqueada e aprovação de cada alteração e comando.
+- **Desligamento:** chave revogada.
 
-### Implantação em fases
+### Implantação
 
-| Fase | Duração | O que acontece | Critério para avançar |
-| --- | --- | --- | --- |
-| **0. Servidor pronto** | 8 dias úteis | Atividade 1 + instalação do Ollama | Checklist de entrega assinado |
-| **1. Piloto** | 2 semanas | Uma equipe (5–6 pessoas) pelo navegador; ferramentas externas continuam; testes com 1 e 2 gerações | Espera ≤ 30 s em 95% dos pedidos; ≥ 70% das respostas úteis; nenhum incidente de segurança |
-| **2. Três equipes** | 4 semanas | Todas as equipes, navegador e VPN; ajuste das gerações (alvo: 4) | Mesmos critérios com 15–18 pessoas; disponibilidade ≥ 98% no horário comercial |
-| **3. IDE e decisão** | contínua | Integração com a IDE; decisão entre cenário local ou híbrido | Relatório de uso e custo |
+| Sprint | O que acontece |
+| --- | --- |
+| 1 | Teste de risco em ambiente provisório e preparação do servidor |
+| 2 | Modelo, acesso e agente, só com código de exemplo |
+| 3 | Blindagem, fila e contingência |
+| 4 | Piloto de validação com uma equipe |
+| 5 | Auditoria e painel |
+
+Detalhe em [[04-planejamento/sprints-e-acompanhamento|Sprints e acompanhamento]]. A extensão às três equipes e o encerramento dos contratos externos só ocorrem se os [[02-solucao/criterios-e-conclusao|critérios]] forem atendidos.
 
 ### Continuidade
 
-Se o servidor parar, um alerta automático avisa a infraestrutura e os desenvolvedores usam as ferramentas externas mantidas no cenário híbrido. O nobreak cuida das quedas de energia; a reinstalação segue o roteiro e o backup da Atividade 1. Servidor único é aceitável **enquanto houver essa contingência**.
+Se o servidor parar, um alerta avisa a infraestrutura e as equipes, e o trabalho segue **sem o agente**: não há ferramenta externa de reserva. Recuperação por backup, com meta proposta de 1 dia útil.
 
 ## Diferenciais
 
-| Critério | Ferramentas externas (hoje) | IA local (proposta) |
+| Critério | Ferramentas externas (hoje) | Hub local (proposta) |
 | --- | --- | --- |
-| **Sigilo do código** | Enviado a servidores de terceiros | **Não sai da empresa** (bancos, contratos de sigilo, LGPD) |
-| **Custo** | ≈ R$ 10.000/mês, variável | R$ 3.858,40 (local) ou R$ 7.858,40 (híbrido), fixo. **Economia de R$ 6.141,60 ou R$ 2.141,60 por mês** |
-| **Limite de uso** | Cotas e cobrança por usuário ou uso | Sem cota e sem cobrança por pedido |
-| **Controle** | Fornecedor muda modelo, preço e termos | A empresa escolhe modelo, versão e configuração |
+| **Sigilo** | Código enviado a terceiros | **Fica na empresa**, com a blindagem aplicada |
+| **Custo mensal** | cerca de R$ 10.000 | R$ 3.858,40 de operação, mais o investimento |
+| **Controle de uso** | Depende do fornecedor | Chave por usuário e auditoria |
+| **Controle do modelo** | Fornecedor muda | A empresa escolhe modelo e versão |
 | **Internet** | Depende | Funciona na rede interna |
-| **Personalização** | Limitada ao produto | Padrões da empresa; no futuro, consulta à documentação interna |
-| **Hardware** | — | Aproveita equipamento existente |
 
 ### Limitações e tratamento
 
-- **Modelo de 14B inferior aos comerciais de ponta em tarefas complexas:** foco em explicar código, corrigir erros e criar testes; híbrido para tarefas difíceis; qualidade medida no piloto.
-- **Capacidade no pico:** fila com estados visíveis, um pedido por usuário, ajuste das gerações simultâneas.
-- **Manutenção interna:** roteiros, monitoramento e backup da Atividade 1; suporte já orçado na Atividade 2.
-- **Servidor único:** contingência com ferramentas externas.
+- **Modelo menor que os comerciais:** qualidade e produtividade comparadas no piloto.
+- **Poucas vagas:** fila visível e perfis de uso.
+- **Reprocessamento em modelos híbridos:** primeiro teste do projeto.
+- **Servidor único:** plano de contingência.
 
-> [!tip] Posicionamento
-> A proposta **não** promete substituir todas as ferramentas externas. O diferencial é oferecer uma IA **sigilosa, de custo previsível e sob controle da empresa** para as tarefas do dia a dia, e usar os dados do piloto para decidir, com números, quanto do gasto atual pode ser reduzido.
+## Premissas a validar
 
-## Premissas a validar no piloto
-
-| Premissa | Valor usado | Como será medida |
+| Premissa | Meta | Como será medida |
 | --- | --- | --- |
-| Tempo típico de resposta | ≈ 10 s (alerta acima de 12 s) | Duração de cada pedido no gateway |
-| Padrão de uso | 6 pedidos/h por pessoa (normal); 20 (pico) | Pedidos por hora no gateway |
-| VRAM por geração extra | ≈ 1,5 GiB (contexto 8.192) | `nvidia-smi` com 1, 2 e 4 gerações |
-| Qualidade | ≥ 70% das respostas úteis | Avaliação no chat pela equipe piloto |
-| Disponibilidade | ≥ 98% no horário comercial | Monitoramento da Atividade 1 |
+| Sessões estáveis | Pelo menos 2; alvo de 3 | Memória durante o teste |
+| Resposta da segunda mensagem em diante | Começa em até 30 s | Teste de risco |
+| Espera na fila | Até 2 minutos em 90% | Gateway |
+| Qualidade | 7 de 10 e no máximo 1 a menos que a ferramenta atual | Tarefas do piloto |
+| Disponibilidade | 98% no horário comercial | Monitoramento |
 
 ## Anexo
 
-*Infraestrutura e Distribuição da Solução de IA – v1.0 (6 páginas).* Arquivo em [[Anexos/index|Anexos]] (`Infraestrutura_e_Distribuicao_IA_v1.0.pdf`).
+*Infraestrutura e Distribuição da Solução de IA – v1.0 (6 páginas)*, em [[Anexos/index|Anexos]]. O PDF é o documento **anterior à revisão**; onde divergir, vale esta página.

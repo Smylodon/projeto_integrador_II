@@ -1,10 +1,13 @@
 ---
-title: Critérios de avaliação do resultado
+title: "Critérios de avaliação do resultado (primeira versão)"
 description: O que o grupo precisa demonstrar para provar (ou refutar) a viabilidade da solução.
 tags:
   - referencia
   - avaliacao
 ---
+
+> [!danger] Esta página é antiga. Os critérios atuais são outros
+> Valem os [[02-solucao/criterios-e-conclusao|Critérios e conclusão]]. Substituição parcial e híbrido foram descartados.
 
 O trabalho fica mais consistente com **evidências de viabilidade**, e não apenas com uma interface funcionando.
 
@@ -29,6 +32,6 @@ O trabalho fica mais consistente com **evidências de viabilidade**, e não apen
 
 ## Ligação com o restante do trabalho
 
-- Metas e premissas: [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Premissas a validar no piloto|premissas do piloto]].
-- Custos: [[90-historico/visao-do-produto/analise-economica|Análise econômica]].
+- Metas e premissas: [[90-historico/atividades/atividade-3-primeira-versao#Premissas a validar no piloto|premissas do piloto]].
+- Custos: [[90-historico/visao-do-produto/analise-economica|Análise econômica (primeira versão)]].
 - Histórias de medição: [[90-historico/requisitos/backlog-do-produto#Épico E7: Medição e validação do piloto|Épico E7]].

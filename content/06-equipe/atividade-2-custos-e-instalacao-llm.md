@@ -1,105 +1,128 @@
 ---
 title: "Atividade 2: Custo e instalação da LLM"
-description: Modelo escolhido, dimensionamento de memória, simulador de custos e roteiro de instalação.
+description: Modelo, memória, roteiro de instalação e custos da solução atual.
 tags:
   - atividade
   - custos
   - llm
 ---
 
-> [!caution] Primeira versão
-> Modelo, servidor e custos desta atividade são da proposta anterior. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+**Responsável pela atividade:** José · **Revisão para a solução atual:** 29/11/2026
 
-**Responsável:** José · **Atualizado em:** 05/10/2026
+> [!info] Sobre esta versão
+> Atualiza a entrega para a solução atual. A entrega original está em [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2 (primeira versão)]].
 
-> [!success] Entrega concluída
-> Levantamento dos custos, estudo do modelo e da memória necessária, simulador de custos e documentação da instalação.
-
-> [!info] Conexões
-> Roda sobre a plataforma da [[06-equipe/atividade-1-servidor-padrao|Atividade 1]]. Seus números de custo e capacidade são usados na [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]], no pitch da [[06-equipe/atividade-4-apresentacao-do-produto|Atividade 4]] e na [[90-historico/visao-do-produto/index|Visão do Produto]]. Histórias: [[90-historico/requisitos/backlog-do-produto#Épico E2: Chat com a IA|E2]] e [[90-historico/requisitos/backlog-do-produto#Épico E3: Fila de atendimento|E3]].
+> [!warning] Situação
+> Roteiro e cálculos **prontos**; instalação **ainda não executada**; memória **estimada** e desempenho **não medido**.
 
 ## Como a solução funciona
 
-Uma IA instalada no servidor da empresa para **explicar código, corrigir erros e criar testes**. O modelo estudado é o **Qwen2.5-Coder 14B**, executado pelo **Ollama**, programa que carrega e disponibiliza a IA.
+Cada desenvolvedor usa, no **VS Code**, um agente que lê o projeto e altera o código, atendido pela máquina da empresa.
 
 ```mermaid
-flowchart LR
-  P["Pessoa faz o pedido"] --> F["Pedido entra na fila"]
-  F --> I["IA processa"]
-  I --> R["Resposta aparece na aplicação"]
+flowchart TB
+  D["Desenvolvedor<br>VS Code + Cline"] --> G["Gateway<br>chave por usuário, fila e auditoria"]
+  G --> S["llama-server<br>só em 127.0.0.1"]
+  S --> M["Qwen3.8-27B 4 bits<br>RTX 4090 24 GB"]
 ```
 
-- Atende **15 usuários, com uma resposta sendo gerada por vez**.
-- Se todos enviarem pedidos juntos, um é atendido e até 14 aguardam.
-- Cada usuário tem uma solicitação aberta, com os estados **Na fila**, **Em processamento** e **Concluído**, e pode **cancelar enquanto aguarda**.
-- Limite de **8.192 tokens por conversa** (pergunta, histórico e resposta), com **prazo máximo** e aviso de falha ou indisponibilidade.
-- O tempo total inclui a espera na fila e a geração; picos de demanda aumentam a espera.
-- Equipamento considerado: **RTX 4090 (24 GB de VRAM) e 128 GB de RAM**.
-- Com limite inicial de **8.192 tokens** (unidades de texto), a VRAM projetada para uma geração é de **12,9 GiB**.
-- O equipamento e o tempo de resposta serão conferidos na implantação; ampliar o atendimento simultâneo depende desses testes.
+## Modelo e memória
+
+| Item | Valor |
+| --- | --- |
+| Modelo | [[03-escolhas-tecnicas/modelo-qwen\|Qwen3.8-27B]], Apache 2.0 |
+| Arquivo | `Qwen3.8-27B-UD-Q4_K_M.gguf` (Unsloth), 15,4 GiB |
+| Servidor | [[03-escolhas-tecnicas/llama-server\|llama-server]] (llama.cpp, MIT) |
+| Sessões | 3 de 32.768 tokens, sem leitura de imagens |
+| Memória | 15,4 GiB do modelo + 2 GiB de reserva assumida + 3 × 2,14 GiB |
+| Folga | 0,15 GiB: **cabe no limite**; plano com 2 sessões |
+
+Conta completa em [[03-escolhas-tecnicas/memoria-e-limites|Memória e limites]].
+
+## Instalação
+
+Parte do servidor entregue pela [[06-equipe/atividade-1-servidor-padrao|Atividade 1]].
+
+1. **Conferir o servidor:** GPU, memória, disco e rede.
+2. **Baixar o modelo** para `/srv/ia/modelos` e registrar o SHA-256.
+3. **Subir o `llama-server`** em contêiner, com versão fixada.
+4. **Instalar o gateway**, com uma chave por usuário e fila.
+5. **Configurar o agente** nas estações, apontando só para o gateway, e aplicar a blindagem.
+6. **Testar** antes de liberar: [[02-solucao/requisitos|R-12]].
+
+### Configuração de referência do servidor
+
+```yaml
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda   # fixar a versão testada
+    ports:
+      - "127.0.0.1:8080:8080"        # só a própria máquina
+    volumes:
+      - /srv/ia/modelos:/models:ro
+      - /srv/ia/chaves:/chaves:ro
+    command: >
+      -m /models/Qwen3.8-27B-UD-Q4_K_M.gguf
+      --alias qwen-codigo
+      --host 0.0.0.0 --port 8080
+      -ngl all
+      -c 98304 -np 3
+      --jinja
+      --api-key-file /chaves/gateway.txt
+      --metrics
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+```
+
+| Opção | Para quê |
+| --- | --- |
+| `-c 98304 -np 3` | 98.304 tokens divididos em 3 sessões de 32.768 |
+| `-ngl all` | Modelo inteiro na GPU |
+| `--jinja` | Chamadas de ferramenta usadas pelo agente |
+| `--api-key-file` | Só o gateway, que tem a chave, usa o servidor |
+| `--metrics` | Monitoramento |
+| `--host 0.0.0.0` | Vale dentro do contêiner; a publicação limita a `127.0.0.1` |
+
+> [!note]
+> Exemplo montado a partir da documentação oficial, **não executado**. Para testar o cache em 8 bits: `--cache-type-k q8_0 --cache-type-v q8_0`.
+
+### Agente no VS Code
+
+No Cline, escolher um provedor **compatível com a API da OpenAI**, informar o endereço interno do gateway, a chave individual e o modelo `qwen-codigo`, com contexto de 32.768. A aprovação automática fica desligada.
 
 ## Quanto custa
 
-Estimativas de planejamento, com reaproveitamento do equipamento e valores revisados em **29/09/2026**.
-
 | Despesa mensal | Valor |
 | --- | --- |
-| Suporte técnico | R$ 3.000,00 |
-| Energia e refrigeração | R$ 158,40 |
+| Suporte técnico (20 h × R$ 150) | R$ 3.000,00 |
 | Reserva de manutenção | R$ 500,00 |
 | Monitoramento | R$ 200,00 |
-| **Total local** | **R$ 3.858,40/mês** |
-| Ferramentas externas opcionais | + R$ 4.000,00 |
-| **Total híbrido (local + externas)** | **R$ 7.858,40/mês** |
+| Energia e refrigeração | R$ 158,40 |
+| **Total** | **R$ 3.858,40** |
 
-**Implantação-base: R$ 6.000,00**, estimados em 40 horas a R$ 150/h. Compra inicial de GPU: **R$ 0**.
-
-**Fora desse valor:** a **fila, o painel de status e a integração à API** são escopo adicional, **a orçar** (total inicial = R$ 6.000 + orçamento da fila); **nobreak e disco de dados** têm compra **a definir com o cliente**; qualquer expansão de hardware exige cotação.
-
-Detalhes de cálculo: suporte = 20 h × R$ 150 = R$ 3.000; energia = 0,5 kW × 220 h × R$ 1,20/kWh = R$ 132,00, mais 20% de refrigeração (R$ 26,40), totalizando R$ 158,40.
-
-### Comparação com o gasto atual
-
-| Cenário | Custo mensal | Diferença para R$ 10.000 | Retorno da implantação |
+| Desenvolvimento | Investimento (com base de R$ 6.000) | Retorno | Mensal com investimento em 12 meses |
 | --- | --- | --- | --- |
-| Situação atual | R$ 10.000,00 | — | — |
-| Híbrido | R$ 7.858,40 | **R$ 2.141,60** | cerca de 2,8 meses |
-| Somente local | R$ 3.858,40 | **R$ 6.141,60** (61%) | cerca de 1 mês |
+| 160 h | R$ 30.000 | 4,9 meses | R$ 6.358,40 |
+| 240 h | R$ 42.000 | 6,8 meses | R$ 7.358,40 |
+| 320 h | R$ 54.000 | 8,8 meses | R$ 8.358,40 |
 
-A economia só se concretiza **caso seja possível substituir as ferramentas atuais**, o que depende dos testes de qualidade ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
+Vale somente com **substituição total** das ferramentas externas (hoje, cerca de R$ 10.000). Horas não estimadas; nobreak, disco e GPU de teste não incluídos. Detalhes em [[02-solucao/custos|Custos]].
 
-## Crescer com o uso
+## O que mudou
 
-Hoje a RTX 4090 atende **1 geração ativa por vez** (≈ 12,9 GiB), com fila para os demais. Se a espera recorrente prejudicar o trabalho, primeiro se amplia o processamento **dentro da capacidade da RTX 4090** (2 ativos: 14,4 GiB; 4 ativos: 17,4 GiB). Se a demanda continuar acima disso, orça-se uma GPU com mais memória (**classe de 48 GB** comporta as 15 gerações simultâneas em 8 mil tokens, cerca de 32,9 a 34,9 GiB) ou outro servidor. A expansão é **investimento pontual em hardware**, e não nova assinatura por pessoa, e tem **orçamento próprio**.
+| | Primeira versão | Atual |
+| --- | --- | --- |
+| Uso | Perguntas em interface própria | Agente no VS Code |
+| Modelo | Qwen2.5-Coder 14B | Qwen3.8-27B |
+| Servidor | Ollama | llama-server |
+| Atendimento | 1 geração por vez | 3 sessões e fila |
+| Memória projetada | 12,9 GiB | cerca de 23,8 dos 24 GiB, com a reserva |
+| Custo | Local ou híbrido | Somente substituição total |
 
-## Como será a instalação
-
-1. **Conferir o servidor:** sistema, placa de vídeo, memória, armazenamento e rede.
-2. **Preparar a IA:** instalar Ollama, baixar o Qwen 14B e configurar uma geração por vez.
-3. **Liberar acesso protegido:** autenticação e restrição de rede (a API local do Ollama, sozinha, não exige senha).
-4. **Integrar a aplicação:** conectar chat, fila e estados de atendimento.
-5. **Testar e registrar:** qualidade das respostas, espera, uso de memória, consumo e recuperação em caso de falha.
-
-O roteiro está entregue. A execução no servidor é a etapa operacional do grupo, alinhada a infraestrutura e segurança ([[06-equipe/atividade-1-servidor-padrao|Atividade 1]] e [[06-equipe/atividade-5-seguranca|Atividade 5]]).
-
-## Evidências
-
-O simulador foi validado em **05/10/2026**: compilação e versão de produção aprovadas, **20 cenários de memória e 66 verificações de cálculo**. Isso comprova os **cálculos** do estudo; o **desempenho da IA** será medido no servidor.
-
-**Qual valor usar:** os desta página e da proposta de 29/09. O Word e os gráficos preservam estimativas anteriores.
-
-### Anexos
-
-Os arquivos estão em [[Anexos/index|Anexos]].
-
-| Arquivo | O que contém |
-| --- | --- |
-| `Proposta_IA_local_Qwen14B_com_fila.pdf` | Funcionamento (p. 1) e custos vigentes (p. 3) |
-| `IA_local_graficos_e_hardware_15_pessoas.pdf` | Dimensionamento e alternativas (pp. 4–6) |
-| `Custos_e_instalacao_da_solucao_LLM.docx` | Seção "Procedimentos de instalação e disponibilização", etapas 1–7 |
-| `Evidencias_entrega_Jose_custos_instalacao_LLM.pdf` | Entregas (p. 1), cálculos (p. 2), validações e fontes (p. 3) |
-| `registro-validacao-2026-10-05.txt` | Detalhe das verificações |
-
-## Observação sobre a escolha do modelo
-
-O Qwen2.5-Coder 14B **não consta** no quadro de [[90-historico/referencias/modelos-candidatos|modelos candidatos]] da proposta original. A justificativa (qualidade próxima à do 32B com muito menos memória, e licença Apache 2.0) está em [[90-historico/referencias/modelos-candidatos#Justificativa da escolha|Justificativa da escolha]].
+As 66 verificações do simulador, de 05/10/2026, referem-se à **primeira versão** e não validam estes números.

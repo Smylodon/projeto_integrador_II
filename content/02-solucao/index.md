@@ -47,4 +47,4 @@ Cada desenvolvedor usa, no VS Code, um agente que lê o projeto e altera o códi
 
 ## Decisões e situação
 
-As decisões D9 a D16 estão no [[05-metodo/aplicacao-no-projeto#Ciclo de revisão (29/11/2026)|ciclo de revisão]]. A resposta atual à questão central está em [[02-solucao/criterios-e-conclusao|Critérios e conclusão]]: **viável sob condições, ainda não comprovado**.
+As decisões D9 a D17 estão no [[05-metodo/aplicacao-no-projeto#Ciclo de revisão (29/11/2026)|ciclo de revisão]]. A resposta atual à questão central está em [[02-solucao/criterios-e-conclusao|Critérios e conclusão]]: **viável sob condições, ainda não comprovado**.

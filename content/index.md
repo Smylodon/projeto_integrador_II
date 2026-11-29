@@ -21,6 +21,14 @@ tags:
 > [!important] O gasto, sem exagero: 1% do faturamento mensal
 > R$ 10 mil em R$ 1 milhão por mês. **Não é uma ameaça à empresa.** É uma **oportunidade de otimização**, que traz também **sigilo e controle**.
 
+## Histórico: como o trabalho evoluiu
+
+> [!tip] Primeira versão → retorno → solução atual
+> **05/10:** chat no navegador, Ollama, Qwen2.5-Coder 14B.
+> **29/11:** agente no VS Code, llama-server, Qwen3.8-27B e auditoria de uso.
+>
+> **[[90-historico/index|Ver o histórico completo: linha do tempo, antes e depois e todos os registros]]**
+
 ## Hub de IA Local
 
 Um **agente de código no VS Code**, que lê o projeto e escreve o código, atendido **somente pela máquina da empresa** (RTX 4090, 24 GB), com **auditoria de uso**.
@@ -61,7 +69,7 @@ flowchart LR
 | [[05-metodo/index\|5. Método (BMAD)]] | Como o grupo chegou à solução |
 | [[06-equipe/index\|6. Equipe e atividades]] | Quem fez o quê |
 | [[Anexos/index\|7. Anexos]] | Documentos e slides |
-| [[90-historico/index\|8. Histórico]] | Primeira versão: visão do produto e 44 histórias |
+| [[90-historico/index\|8. Histórico e evolução]] | Linha do tempo, o que mudou e os registros da primeira versão |
 
 ## Números
 

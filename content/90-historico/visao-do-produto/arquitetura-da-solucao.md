@@ -1,16 +1,16 @@
 ---
-title: Arquitetura da solução
+title: "Arquitetura da solução (primeira versão)"
 description: Componentes do Hub de IA Local e o caminho de um pedido, do desenvolvedor ao modelo.
 tags:
   - visao
   - arquitetura
 ---
 
-> [!caution] Primeira versão
-> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Origem: [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3: Infraestrutura e distribuição]] (arquitetura) e [[06-equipe/atividade-1-servidor-padrao|Atividade 1: Servidor padrão]] (plataforma). Requisitos de acesso: [[90-historico/requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Origem: [[90-historico/atividades/atividade-3-primeira-versao|Atividade 3: Infraestrutura e distribuição (primeira versão)]] (arquitetura) e [[90-historico/atividades/atividade-1-primeira-versao|Atividade 1: Servidor padrão]] (plataforma). Requisitos de acesso: [[90-historico/requisitos/backlog-do-produto#Épico E1: Acesso e autenticação|E1]].
 
 ## Visão geral
 
@@ -73,4 +73,4 @@ Mais em [[05-metodo/aplicacao-no-projeto#Registro de decisões|registro de decis
 | 4 | 17,4 GiB | Alvo para as três equipes |
 | 6 | 20,4 GiB | Limite teórico |
 
-Valores para contexto de 8.192 tokens; ver o alerta sobre 16.384 tokens em [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Capacidade|Capacidade]].
+Valores para contexto de 8.192 tokens; ver o alerta sobre 16.384 tokens em [[90-historico/atividades/atividade-3-primeira-versao#Capacidade|Capacidade]].

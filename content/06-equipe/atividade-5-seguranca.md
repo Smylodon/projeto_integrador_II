@@ -1,158 +1,148 @@
 ---
 title: "Atividade 5: Segurança"
-description: Instruções de segurança do Hub de IA Local - controles de acesso, rede, dados, logs, IA, servidor, backup e prioridades do MVP.
+description: Controles de segurança do Hub de IA Local com agente de código - acesso, rede, agente, dados, registros, servidor e backup.
 tags:
   - atividade
   - seguranca
 ---
 
-> [!important] Complemento para o agente
-> Este documento é anterior ao agente de código. Os riscos de um agente que altera arquivos e executa comandos estão em [[02-solucao/riscos-e-contingencia|Riscos e contingência]] e nos requisitos [[02-solucao/requisitos|R-13 a R-15]].
+**Responsáveis pela atividade:** Matheus e Thiago · **Revisão para a solução atual:** 29/11/2026
 
-**Responsáveis:** Matheus e Thiago · **Documento-base:** *Instruções de Segurança, Hub de IA Local para Fábrica de Software* (3 páginas), em [[Anexos/index|Anexos]]
+> [!info] Sobre esta versão
+> Atualiza a entrega para a solução com **agente de código**. A entrega original está em [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5 (primeira versão)]].
 
-> [!info] Conexões
-> Define a política que a [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]] deixou em aberto (registros e conteúdo) e dá nome e prioridade aos controles técnicos da [[06-equipe/atividade-1-servidor-padrao|Atividade 1]]. Origem das histórias do [[90-historico/requisitos/backlog-do-produto#Épico E5: Segurança e privacidade|Épico E5]]. Argumento de sigilo da [[90-historico/visao-do-produto/proposta-de-valor|Proposta de valor]].
+> [!warning] Situação
+> Controles **definidos**; **ainda não aplicados** nem testados.
 
 ## Objetivo
 
-Estabelecer controles de segurança para o uso de uma IA local destinada às três equipes, com foco em **proteção de código, confidencialidade, controle de acesso, auditoria e redução da exposição de dados**.
+Proteger o código e controlar o uso de uma IA local destinada às três equipes: **confidencialidade, controle de acesso, auditoria e redução da exposição de dados**.
 
 > [!important] Princípio central: Security by Design
-> O fato de o processamento ser local **reduz a exposição a serviços externos, mas não torna o sistema automaticamente seguro**. A segurança depende da arquitetura, da configuração e dos controles implementados.
+> Processar localmente **reduz a exposição, mas não torna o sistema automaticamente seguro**. A segurança depende da arquitetura, da configuração e dos controles aplicados.
 
 ## 1. Controle de acesso
 
-- Conta **individual** para cada desenvolvedor; evitar contas compartilhadas.
-- **Autenticação** antes de qualquer acesso ao Hub.
-- **Menor privilégio:** cada usuário só tem os acessos necessários.
-- Controle por **equipe** e, quando necessário, por **projeto**.
+- **Chave individual** para cada desenvolvedor; sem contas compartilhadas.
+- **Autenticação** no gateway antes de qualquer pedido.
+- **Menor privilégio**, com controle por equipe.
 - **Revogação imediata** em desligamento ou mudança de função.
-- Sessões com **expiração** e proteção contra tentativas repetidas de autenticação.
+- Validade das chaves e bloqueio de tentativas repetidas.
 
-## 2. Isolamento e segurança da rede
+## 2. Rede e servidor do modelo
 
-- Servidor de IA **fora da exposição direta à internet**.
-- **Firewall** permitindo só as conexões necessárias; fechar portas e serviços sem uso.
-- **Não expor a API do Ollama** diretamente aos computadores dos usuários quando houver backend intermediário.
-- Acesso administrativo restrito a administradores autorizados.
+- Servidor **fora da exposição direta à internet**; trabalho remoto só por VPN.
+- **Firewall** permitindo apenas o necessário.
+- O **llama-server** escuta só na própria máquina (`127.0.0.1:8080`) e exige chave; ninguém o acessa direto.
+- Acesso administrativo restrito.
 
-## 3. Arquitetura de acesso à IA
+## 3. Arquitetura de acesso
 
 ```mermaid
-flowchart LR
-  D["Desenvolvedor"] --> I["Interface / Backend"]
-  I --> AU["Autenticação"]
-  AU --> AZ["Autorização"]
-  AZ --> V["Validação"]
-  V --> O["Ollama"]
-  O --> M["Modelo"]
+flowchart TB
+  D["Desenvolvedor<br>VS Code + Cline"] --> G["Gateway<br>autenticação e autorização"]
+  G --> F["Fila e limites"]
+  F --> S["llama-server"]
+  S --> M["Modelo"]
+  G -.-> A["Auditoria de uso"]
 ```
 
-Os controles ficam **antes do modelo**, e nenhum usuário acessa direto o serviço de inferência. É a mesma ideia do gateway com fila descrito em [[90-historico/visao-do-produto/arquitetura-da-solucao|Arquitetura da solução]].
+Os controles ficam **antes do modelo**.
 
-## 4. Proteção de prompts, código e histórico
+## 4. Segurança do agente de código
 
-- **Política clara** sobre o que pode ser enviado à IA.
-- **Evitar armazenar** o conteúdo completo de prompts e respostas quando não for necessário.
-- Definir **prazo de retenção** para o que precisar ser mantido.
-- Restringir o acesso a históricos e logs.
-- **Nunca registrar** senhas, tokens, chaves privadas ou outros segredos.
-- Avaliar com cuidado qualquer funcionalidade futura de histórico ou reutilização de conhecimento (relevante para a indexação do acervo, [[90-historico/requisitos/backlog-do-produto|US-35]]).
+O agente **lê o projeto, altera arquivos e executa comandos**. É o ponto de maior risco.
 
-## 5. DLP e dados sensíveis (evolução)
+| Risco | Controle |
+| --- | --- |
+| Ser apontado para um provedor externo | Provedor fixado no gateway e **saída de rede bloqueada** para IA externa |
+| Telemetria e outras extensões enviarem código | Telemetria desativada e lista de extensões permitidas |
+| Comando destrutivo | **Aprovação** de cada alteração e comando; aprovação automática desligada |
+| Instrução escondida em arquivo (prompt injection) | Tratar o conteúdo como **dado**, revisar antes de aprovar |
+| Perda de trabalho | Projeto versionado em Git |
+| Acesso a segredos locais | Menor privilégio; segredos fora das pastas do projeto |
 
-O Hub pode identificar dados potencialmente sensíveis **antes** do processamento:
+> [!warning]
+> Sem esses controles, **"100% local" não está garantido**. Teste obrigatório: apontar o agente para um provedor externo deve **falhar**.
+
+## 5. Proteção de código e histórico
+
+- **Política clara** do que pode ser enviado à IA.
+- **Não armazenar** o texto dos pedidos, inclusive em logs e no cache do servidor em disco.
+- Definir **prazo de retenção** e restringir o acesso aos registros.
+- **Nunca registrar** senhas, tokens, chaves ou outros segredos.
+
+## 6. Dados sensíveis (evolução)
 
 | Categoria | Exemplos | Ação sugerida |
 | --- | --- | --- |
 | Credenciais | senhas, API keys, tokens | alertar ou mascarar |
 | Chaves | chaves privadas, certificados | bloquear ou mascarar |
 | Dados pessoais | CPF, e-mail, identificadores | avaliar necessidade e mascarar |
-| Banco / infraestrutura | connection strings, credenciais de banco | alertar ou bloquear |
+| Banco / infraestrutura | strings de conexão, credenciais | alertar ou bloquear |
 
-## 6. Segurança específica da IA
+Ainda **sem história no plano atual**.
 
-- **Prompt injection:** tratar o conteúdo do usuário como **dado**, e não como autoridade para alterar as regras do sistema.
-- **Separar** instruções do sistema, regras de segurança, solicitação do usuário e dados/código fornecidos.
-- Evitar que o modelo tenha **acesso desnecessário** a sistemas, arquivos ou informações internas.
-- **Monitorar** comportamentos anômalos e tentativas de abuso.
-- **Revisar as respostas** antes de aplicar automaticamente alterações no código.
-
-## 7. Logs e auditoria
-
-O objetivo é registrar o suficiente para investigar **sem transformar os logs em cópia do código confidencial**.
+## 7. Registros e auditoria de uso
 
 | Evento | Recomendação |
 | --- | --- |
-| Login / logout | Registrar |
-| Usuário e equipe | Registrar |
-| Data e horário | Registrar |
-| Quantidade de solicitações | Registrar |
-| Tempo de processamento | Registrar |
+| Acesso, usuário e equipe | Registrar |
+| Data, horário, quantidade e duração | Registrar |
+| Categoria do pedido (trabalho, duvidoso, fora) | Registrar |
 | Erros e falhas | Registrar |
-| Tentativas de acesso indevido | **Registrar e alertar** |
-| Prompt / código completo | **Evitar** armazenamento desnecessário |
+| Tentativas de acesso indevido e de envio externo | **Registrar e alertar** |
+| Texto do pedido e código | **Não armazenar** |
+
+Regras da classificação em [[02-solucao/auditoria-de-uso|Auditoria de uso]].
 
 ## 8. Segurança do servidor
 
-- Sistema e componentes atualizados com patches de segurança.
-- Firewall e serviços expostos mínimos; SSH protegido e acesso administrativo limitado.
-- **Contas administrativas separadas** das comuns.
-- Considerar **criptografia do armazenamento**, conforme a infraestrutura.
-- Monitoramento e **EDR/antivírus** quando aplicável.
-- Documentar mudanças de configuração relevantes.
+- Atualizações de segurança, firewall e serviços mínimos.
+- SSH só por chave; **contas administrativas separadas**.
+- Considerar **criptografia do armazenamento**.
+- Monitoramento e antivírus quando aplicável.
+- Mudanças de configuração documentadas; versões fixadas.
 
-A implementação desses itens está no roteiro da [[06-equipe/atividade-1-servidor-padrao|Atividade 1]] (etapas 4 e 8).
+Aplicação no roteiro da [[06-equipe/atividade-1-servidor-padrao|Atividade 1]].
 
 ## 9. Backup e recuperação
 
-- Definir **o que** realmente precisa de backup.
-- Backups **separados do servidor principal**, com acesso restrito.
+- Definir o que precisa de backup e mantê-lo **fora do servidor**, com acesso restrito.
 - **Testar a restauração** periodicamente.
-- Procedimento de recuperação após falha, comprometimento ou indisponibilidade.
+- Meta proposta de recuperação: 1 dia útil. Não há ferramenta externa de reserva: ver [[02-solucao/riscos-e-contingencia|Riscos e contingência]].
 
 ## 10. LGPD e confidencialidade
 
-O contexto inclui clientes como bancos e universidades, em que código e prompts podem ter caráter confidencial. A arquitetura local **reduz** a necessidade de enviar esses dados a fornecedores externos, mas as **políticas internas, os contratos e os requisitos de cada cliente continuam valendo**.
+Há clientes como bancos e universidades, com código possivelmente confidencial. O processamento local reduz o envio a terceiros, mas **políticas internas, contratos e requisitos de cada cliente continuam valendo**. O monitoramento de funcionários exige comunicação prévia, base legal e retenção definidas com o jurídico.
 
-## 11. Controles prioritários para o MVP
+## 11. Controles prioritários
 
-| Prioridade | Controle | História |
+| Prioridade | Controle | Requisito |
 | --- | --- | --- |
-| **Alta** | Acesso autenticado e individual | US-01 |
-| **Alta** | Servidor não exposto à internet | US-02, US-22 |
-| **Alta** | Firewall e portas mínimas | US-22 |
-| **Alta** | Ollama protegido atrás do backend | US-21 |
-| **Alta** | Revogação de usuários desligados | US-03 |
-| **Alta** | Não registrar segredos em logs | US-39 |
-| Média | Auditoria de acessos e uso | US-20, US-38 |
-| Média | Detecção / mascaramento de dados sensíveis | US-40 |
-| Média | Backups e teste de restauração | US-17 |
-| Evolução | DLP mais avançado e métricas por equipe e projeto | US-34, US-40 |
-
-As histórias completas, com critérios de aceitação, estão no [[90-historico/requisitos/backlog-do-produto#Épico E5: Segurança e privacidade|Épico E5]].
-
-## Coerência com as outras atividades
-
-| Tema | Atividades 1 e 3 | Atividade 5 | Situação |
-| --- | --- | --- | --- |
-| Conteúdo do código nos logs | Não é guardado | Evitar armazenamento desnecessário | **Compatíveis**: manter a regra mais estrita |
-| API do Ollama | Só em `127.0.0.1` | Não expor diretamente | **Compatíveis** |
-| Quem acessa | Integrantes das três equipes | Por equipe e, se preciso, por projeto | A 5 **detalha** a regra |
-| Retenção de registros | Não definida | Definir prazo | **Em aberto**: falta o prazo |
-| Cenário híbrido | "Dado sensível fica local" | Política sobre o que pode ser enviado | **Em aberto**: falta a regra de classificação |
+| **Alta** | Servidor protegido: SSH, firewall e portas mínimas | [[02-solucao/requisitos\|R-01]] |
+| **Alta** | Modelo acessível só pela própria máquina | R-02 |
+| **Alta** | Chave individual e revogação | R-03 |
+| **Alta** | Registro sem conteúdo e sem segredos | R-04 |
+| **Alta** | Blindagem do agente | R-13 |
+| Média | Backup e restauração testada | R-14 |
+| Média | Classificador testado e auditoria | R-08 e R-15 |
+| Média | Painel de uso | R-11 |
+| Evolução | Detecção e mascaramento de dados sensíveis | Sem história |
 
 ## Pontos em aberto
 
-1. **Prazo de retenção** dos registros que precisarem ser mantidos.
-2. **Regra de classificação** do que é dado sensível, necessária para o cenário híbrido.
-3. **Política de uso**: o que pode e o que não pode ser enviado à IA.
-4. **Criptografia do armazenamento**, a decidir conforme a infraestrutura.
-5. **EDR/antivírus**: se haverá no servidor.
-6. **Tokens da IDE** (Fase 3): emissão, validade e revogação.
-7. **Contratos dos clientes**: verificar cláusulas sobre uso de IA, mesmo local.
+1. **Prazo de retenção** dos registros.
+2. **Política de uso:** o que pode e o que não pode ser enviado à IA.
+3. **Chaves:** emissão, validade e revogação.
+4. **Criptografia do armazenamento** e **antivírus**.
+5. **Contratos dos clientes:** cláusulas sobre uso de IA, mesmo local.
+6. **Base legal** do monitoramento.
 
 ## Critério do piloto
 
-**Nenhum incidente de segurança** é um dos critérios para avançar de fase ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
+**Nenhum incidente de segurança e nenhum código enviado para fora**. Ver [[02-solucao/criterios-e-conclusao|Critérios e conclusão]].
+
+## Anexo
+
+*Instruções de Segurança, Hub de IA Local para Fábrica de Software* (3 páginas), em [[Anexos/index|Anexos]]. O PDF é **anterior à revisão**; onde divergir, vale esta página.

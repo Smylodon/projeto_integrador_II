@@ -6,8 +6,8 @@ tags:
   - backlog
 ---
 
-> [!caution] Primeira versão
-> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!abstract] O que esta seção responde
 > **O que o sistema deve fazer** e **com que qualidade**, em forma de requisitos iniciais verificáveis.
@@ -28,9 +28,9 @@ Há dois formatos usuais: **Backlog do Produto (histórias)** ou **Requisitos Tr
 
 | Página | O que traz |
 | --- | --- |
-| [[90-historico/requisitos/backlog-do-produto\|Backlog do Produto (histórias de usuário)]] | 44 histórias em 8 épicos, com prioridade, fase, origem e critérios de aceitação |
-| [[90-historico/requisitos/requisitos-nao-funcionais\|Requisitos não funcionais]] | 21 requisitos de qualidade com meta e verificação |
-| [[90-historico/requisitos/rastreabilidade\|Rastreabilidade]] | Matrizes: épico → origem → critério; histórias por fase |
+| [[90-historico/requisitos/backlog-do-produto\|Backlog do Produto (histórias de usuário) (primeira versão)]] | 44 histórias em 8 épicos, com prioridade, fase, origem e critérios de aceitação |
+| [[90-historico/requisitos/requisitos-nao-funcionais\|Requisitos não funcionais (primeira versão)]] | 21 requisitos de qualidade com meta e verificação |
+| [[90-historico/requisitos/rastreabilidade\|Rastreabilidade (primeira versão)]] | Matrizes: épico → origem → critério; histórias por fase |
 
 ## Visão rápida dos épicos
 

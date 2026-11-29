@@ -51,6 +51,6 @@ flowchart LR
 ## Limites do método a declarar
 
 - A IA **apoia**; as decisões (modelo, custo, escopo) são do grupo e foram **verificadas** com cálculos e fontes, não aceitas sem conferência.
-- Os números de desempenho só valem depois de medidos no servidor ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
+- Os números de desempenho só valem depois de medidos no servidor ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado (primeira versão)]]).
 
 Próximo: [[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]].

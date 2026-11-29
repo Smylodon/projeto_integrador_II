@@ -1,5 +1,5 @@
 ---
-title: Escopo e fases
+title: "Escopo e fases (primeira versão)"
 description: O que entra no núcleo do produto, o que fica para a evolução e como a implantação acontece.
 tags:
   - visao
@@ -7,11 +7,11 @@ tags:
   - fases
 ---
 
-> [!caution] Primeira versão
-> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. As histórias de cada fase estão em [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário)]]. O plano de implantação vem da [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. As histórias de cada fase estão em [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário) (primeira versão)]]. O plano de implantação vem da [[90-historico/atividades/atividade-3-primeira-versao|Atividade 3]].
 
 ## Dentro e fora do escopo
 
@@ -51,7 +51,7 @@ A visão comercial e o plano de implantação usam numerações diferentes. Equi
 
 | Fase | Duração | O que acontece | Critério para avançar |
 | --- | --- | --- | --- |
-| **0. Servidor pronto** | 8 dias úteis | [[06-equipe/atividade-1-servidor-padrao\|Atividade 1]] + instalação do Ollama | Checklist de entrega assinado |
+| **0. Servidor pronto** | 8 dias úteis | [[90-historico/atividades/atividade-1-primeira-versao\|Atividade 1]] + instalação do Ollama | Checklist de entrega assinado |
 | **1. Piloto** | 2 semanas | Uma equipe (5–6 pessoas) pelo navegador | Espera ≤ 30 s em 95% dos pedidos; ≥ 70% de respostas úteis; sem incidente de segurança |
 | **2. Três equipes** | 4 semanas | Todas as equipes, navegador e VPN; ajuste das gerações | Mesmos critérios com 15–18 pessoas; disponibilidade ≥ 98% |
 | **3. IDE e decisão** | contínua | Integração com a IDE; decisão local ou híbrido | Relatório de uso e custo |

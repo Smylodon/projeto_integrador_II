@@ -1,18 +1,27 @@
 ---
-title: Modelos de IA locais candidatos
-description: Modelos avaliados para execução local via Ollama e o modelo efetivamente adotado.
+title: "Modelos candidatos (primeira versão)"
+description: Registro da primeira versão. O modelo atual é o Qwen3.8-27B.
 tags:
   - referencia
   - modelos
 ---
 
-> [!caution] Primeira versão
-> A comparação abaixo é anterior; o modelo atual é o Qwen3.8-27B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. O modelo atual é o Qwen3.8-27B
+> O conteúdo abaixo registra a **primeira versão**, recusada na revisão. A escolha atual está em [[03-escolhas-tecnicas/modelo-qwen|O modelo: Qwen3.8-27B]].
+
+## O que mudou
+
+| | Primeira versão | Versão atual |
+| --- | --- | --- |
+| Modelo | Qwen2.5-Coder 14B | **Qwen3.8-27B**, 4 bits |
+| Servidor | Ollama | **llama-server** |
+| Uso | Chat no navegador | **Agente no VS Code** |
+| Motivo da troca | — | Pedido de um modelo melhor e de um agente que escreva código |
 
 > [!note] Como ler os tamanhos
 > Os tamanhos são dos **arquivos disponibilizados no Ollama**, nas versões indicadas. **Não representam o consumo total de memória em uso**: é preciso reservar memória para processar as conversas e as solicitações simultâneas.
 
-## Quadro dos candidatos da proposta original
+## Candidatos avaliados na primeira versão
 
 | Modelo | Para que avaliar no projeto | Versão e tamanho aproximado |
 | --- | --- | --- |
@@ -22,9 +31,9 @@ tags:
 | **Qwen3.5 9B** | Alternativa leve para o primeiro protótipo: explicações, dúvidas técnicas e tarefas menores; aceita imagens | Q4_K_M: **6,6 GB**. Referência de menor consumo |
 | **gpt-oss-20b (OpenAI)** | Assistente geral para raciocínio, dúvidas técnicas e tarefas de desenvolvimento | MXFP4: **14 GB**. Pode operar com 16 GB de memória em configurações compatíveis |
 
-## Modelo adotado nos estudos
+## Modelo adotado na primeira versão (substituído)
 
-A [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]] e a [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]] trabalham com o **Qwen2.5-Coder 14B** (Apache 2.0), via Ollama:
+A [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2]] e a [[90-historico/atividades/atividade-3-primeira-versao|Atividade 3]] trabalham com o **Qwen2.5-Coder 14B** (Apache 2.0), via Ollama:
 
 - ≈ **12,9 GiB** de VRAM com uma geração e contexto de 8.192 tokens;
 - cerca de 1,5 GiB extras por geração simultânea.
@@ -44,10 +53,10 @@ A escolha foi pelo **equilíbrio entre qualidade e tamanho**. No teste público 
 | DeepSeek Coder V2 Lite | 36,8% |
 
 > [!warning] Leitura correta do resultado
-> Os números são dos **modelos originais**, e não da versão Q4 usada no projeto, que pode ter resultado diferente. Fonte: Qwen2.5-Coder Technical Report (2024), tabela 16. Isso **não** mede a qualidade no servidor da empresa: o piloto é que fará essa medição ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]).
+> Os números são dos **modelos originais**, e não da versão Q4 usada no projeto, que pode ter resultado diferente. Fonte: Qwen2.5-Coder Technical Report (2024), tabela 16. Isso **não** mede a qualidade no servidor da empresa: o piloto é que fará essa medição ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado (primeira versão)]]).
 
 Complementam a justificativa: a licença **Apache 2.0**, compatível com uso comercial, e o consumo de VRAM que deixa margem dentro dos 24 GB.
 
-## Critérios sugeridos para a comparação
+## Critérios sugeridos na primeira versão
 
-Alinhados a [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]: qualidade em tarefas de programação, consumo de VRAM (margem para paralelismo), tempo de resposta, licença para uso comercial e facilidade de operação.
+Alinhados a [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado (primeira versão)]]: qualidade em tarefas de programação, consumo de VRAM (margem para paralelismo), tempo de resposta, licença para uso comercial e facilidade de operação.

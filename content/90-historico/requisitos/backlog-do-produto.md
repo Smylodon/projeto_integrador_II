@@ -1,16 +1,16 @@
 ---
-title: Backlog do Produto (histórias de usuário)
+title: "Backlog do Produto (histórias de usuário) (primeira versão)"
 description: 44 histórias de usuário organizadas em 8 épicos, com prioridade, fase, origem e critérios de aceitação.
 tags:
   - requisitos
   - backlog
 ---
 
-> [!caution] Primeira versão
-> Estes requisitos são da proposta anterior e ainda não foram reescritos. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!info] Conexões
-> Faz parte de [[90-historico/requisitos/index|Requisitos (primeira versão)]]. Nasce da [[90-historico/visao-do-produto/index|Visão do Produto]]. Qualidade e restrições em [[90-historico/requisitos/requisitos-nao-funcionais|Requisitos não funcionais]]. Cadeia história → origem em [[90-historico/requisitos/rastreabilidade|Rastreabilidade]].
+> Faz parte de [[90-historico/requisitos/index|Requisitos (primeira versão)]]. Nasce da [[90-historico/visao-do-produto/index|Visão do Produto]]. Qualidade e restrições em [[90-historico/requisitos/requisitos-nao-funcionais|Requisitos não funcionais (primeira versão)]]. Cadeia história → origem em [[90-historico/requisitos/rastreabilidade|Rastreabilidade (primeira versão)]].
 
 ## Como ler
 
@@ -50,19 +50,19 @@ tags:
 > Como **desenvolvedor**, quero entrar com minha conta pelo navegador, para usar a IA sem instalar nada.
 
 - **Critérios:** só integrantes das três equipes entram; o acesso é por HTTPS na porta 443 do gateway; não há acesso anônimo; cada conta é individual.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Regras de acesso|Atividade 3]]
 
 #### US-02: Acessar de fora pela VPN
 > Como **desenvolvedor**, quero acessar o mesmo endereço pela VPN da empresa, para trabalhar remotamente sem expor o servidor.
 
 - **Critérios:** o endereço é o mesmo da rede interna; sem VPN, o servidor não responde; o servidor não fica exposto na internet.
-- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Canais|Atividade 3]]
+- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Canais|Atividade 3]]
 
 #### US-03: Revogar conta no desligamento
 > Como **administrador**, quero revogar o acesso de quem sai da empresa, para que nenhuma conta antiga continue válida.
 
 - **Critérios:** existe procedimento escrito; após a revogação a pessoa não consegue entrar no gateway nem por SSH; a ação fica registrada.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-1-servidor-padrao|Atividade 1]] (etapa 8) e pré-pitch
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao|Atividade 1]] (etapa 8) e pré-pitch
 
 ---
 
@@ -78,7 +78,7 @@ tags:
 > Como **desenvolvedor**, quero colar um trecho de código e receber uma explicação, para entender código que não escrevi.
 
 - **Critérios:** aceita trechos de código colados; a explicação é compreensível e correspondente ao trecho; respeita o limite de contexto de 8.192 tokens, com aviso se o texto for maior.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2]]
 
 #### US-06: Receber sugestão de correção de erro
 > Como **desenvolvedor**, quero enviar um erro ou um código com defeito e receber uma sugestão de correção, para resolver o problema com mais rapidez.
@@ -90,7 +90,7 @@ tags:
 > Como **desenvolvedor**, quero pedir testes para uma função, para aumentar a cobertura sem escrever tudo à mão.
 
 - **Critérios:** o teste retornado é executável no ambiente do desenvolvedor, ou aponta o que falta para isso; a qualidade entra na avaliação do piloto.
-- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]]
+- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2]]
 
 #### US-08: Ver código de forma legível
 > Como **desenvolvedor**, quero ver trechos de código formatados e poder copiá-los, para reaproveitar a resposta sem retrabalho.
@@ -102,7 +102,7 @@ tags:
 > Como **avaliador**, quero que o desenvolvedor marque cada resposta como útil ou não útil, para medir a qualidade com dados.
 
 - **Critérios:** cada resposta tem a marcação; o voto é gravado ligado ao pedido, **sem guardar o conteúdo**; é possível calcular o percentual de respostas úteis por período.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Premissas a validar no piloto|premissa de qualidade ≥ 70%]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Premissas a validar no piloto|premissa de qualidade ≥ 70%]]
 
 ---
 
@@ -112,19 +112,19 @@ tags:
 > Como **desenvolvedor**, quero ver se meu pedido está na fila, em processamento ou concluído, para saber se devo esperar.
 
 - **Critérios:** os três estados **Na fila**, **Em processamento** e **Concluído** aparecem na tela; o estado atualiza sem recarregar a página.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2]]
 
 #### US-11: Manter um pedido aberto por usuário
 > Como **administrador**, quero limitar cada usuário a um pedido aberto, para que ninguém monopolize a GPU.
 
 - **Critérios:** um segundo pedido enquanto há um aberto é recusado com mensagem clara; com 15 pedidos simultâneos, um é atendido e 14 aguardam.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]] e [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2]] e [[90-historico/atividades/atividade-3-primeira-versao#Regras de acesso|Atividade 3]]
 
 #### US-12: Ver posição e tempo estimado na fila *(proposta do grupo)*
 > Como **desenvolvedor**, quero saber minha posição na fila e uma estimativa de espera, para decidir se aguardo ou volto depois.
 
 - **Critérios:** a posição é exibida; a estimativa usa o tempo médio recente das respostas e é rotulada como estimativa.
-- **Prioridade:** Could · **Fase:** 2 · **Origem:** tabela de espera da [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Tempo de espera (estimativa; medir no piloto)|Atividade 3]]
+- **Prioridade:** Could · **Fase:** 2 · **Origem:** tabela de espera da [[90-historico/atividades/atividade-3-primeira-versao#Tempo de espera (estimativa; medir no piloto)|Atividade 3]]
 
 #### US-13: Receber mensagem clara em erro ou indisponibilidade
 > Como **desenvolvedor**, quero uma mensagem compreensível quando a IA estiver indisponível ou o pedido falhar, para saber o que fazer.
@@ -146,31 +146,31 @@ tags:
 > Como **administrador**, quero um servidor Ubuntu com a GPU acessível em containers, para que a equipe de LLM instale a IA sem mexer no sistema.
 
 - **Critérios:** `nvidia-smi` funciona dentro de um container, sem sudo, executado por integrante da equipe de LLM; `/srv/ia` é gravável pelo grupo `equipe-llm`, em disco de dados NVMe de pelo menos 500 GB (**compra a definir com o cliente**, se não houver); versões de Ubuntu, kernel, driver, CUDA, Docker e toolkit conferidas.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Checklist de entrega à equipe de LLM|checklist da Atividade 1]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Checklist de entrega à equipe de LLM|checklist da Atividade 1]]
 
 #### US-15: Aprovar o servidor em teste de 24 horas
 > Como **administrador**, quero comprovar que o servidor aguenta carga contínua, para não descobrir falhas em produção.
 
 - **Critérios:** 24 h combinadas de CPU, memória e GPU sem reinício, travamento ou erro; gpu-burn sem erros Xid; temperatura estável; volta sozinho após reinício e queda de energia simulada.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Testes e critérios de aprovação|Atividade 1]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Testes e critérios de aprovação|Atividade 1]]
 
 #### US-16: Executar o modelo com Ollama em container
 > Como **administrador**, quero o Ollama em container com o Qwen2.5-Coder 14B, uma geração por vez, para operar de forma isolada e previsível.
 
 - **Critérios:** modelo carregado em `/srv/ia`; `OLLAMA_NUM_PARALLEL=1`; uso de VRAM medido e próximo de 12,9 GiB com contexto 8.192; reinício automático do container.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Integração com a Atividade 2|Atividade 1]] e [[06-equipe/atividade-2-custos-e-instalacao-llm|2]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Integração com a Atividade 2|Atividade 1]] e [[90-historico/atividades/atividade-2-primeira-versao|2]]
 
 #### US-17: Ter backup com restauração testada
 > Como **administrador**, quero backup do ambiente e restauração comprovada, para recuperar o servidor após uma falha.
 
 - **Critérios:** backup com restic executado e mantido **em local separado do servidor principal, com acesso restrito**; restauração testada com sucesso (e repetida periodicamente); reinstalação segue o roteiro documentado.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao|Atividade 1]] (etapa 8)
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao|Atividade 1]] (etapa 8)
 
 #### US-18: Proteger contra queda de energia
 > Como **administrador**, quero nobreak com desligamento seguro, para evitar corromper dados.
 
 - **Critérios:** nobreak senoidal de 1.200 W reais (ou o que a medição indicar); desligamento seguro via NUT testado; religamento automático testado. **A compra do nobreak será definida com o cliente.**
-- **Prioridade:** Should · **Fase:** 0 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Hardware|Atividade 3]] *(compra a definir com o cliente)*
+- **Prioridade:** Should · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Hardware|Atividade 3]] *(compra a definir com o cliente)*
 
 ---
 
@@ -180,73 +180,73 @@ tags:
 > Como **responsável por segurança**, quero que gateway e aplicação não gravem o corpo das requisições, para que o código dos clientes não fique armazenado.
 
 - **Critérios:** inspeção dos logs mostra metadados, mas nenhum trecho de código ou resposta; vale também para os votos de utilidade (US-09).
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]; política final em [[06-equipe/atividade-5-seguranca|Atividade 5: Segurança]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Regras de acesso|Atividade 3]]; política final em [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5: Segurança]]
 
 #### US-20: Registrar quem pediu, quando e quanto tempo levou
 > Como **líder**, quero um registro de uso sem conteúdo, para medir o desempenho e acompanhar o piloto.
 
 - **Critérios:** cada pedido gera usuário, horário e duração; os dados alimentam as medições do Épico E7.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Regras de acesso|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Regras de acesso|Atividade 3]]
 
 #### US-21: Manter o Ollama inacessível pela rede
 > Como **responsável por segurança**, quero que a API do Ollama aceite apenas conexões locais, para que ninguém a use sem autenticação.
 
 - **Critérios:** porta 11434 publicada só em `127.0.0.1`; teste de outra máquina da rede não consegue conectar; o único caminho para o modelo é o gateway.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Segurança aplicada no servidor|Atividade 1]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Segurança aplicada no servidor|Atividade 1]]
 
 #### US-22: Restringir o acesso administrativo ao servidor
 > Como **administrador**, quero SSH só por chave, firewall fechado por padrão e bloqueio de tentativas repetidas, para reduzir o risco de invasão.
 
 - **Critérios:** login por senha desabilitado; root bloqueado; só o grupo `ssh-users` entra; ufw nega por padrão e libera SSH só na rede interna; fail2ban bloqueia o IP por 1 h após 5 erros; **contas administrativas separadas das contas comuns**; mudanças relevantes de configuração documentadas.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Segurança aplicada no servidor|Atividade 1]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Segurança aplicada no servidor|Atividade 1]]
 
 #### US-36: Proteger as sessões e as tentativas de login
 > Como **responsável por segurança**, quero sessões que expirem e bloqueio de tentativas repetidas, para reduzir o risco de uso indevido de uma conta.
 
 - **Critérios:** a sessão expira após inatividade (prazo a definir); após N tentativas falhas o acesso é temporariamente bloqueado; o bloqueio gera registro.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 1
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 1
 
 #### US-37: Controlar o acesso por equipe e por projeto
 > Como **responsável por segurança**, quero perfis por equipe e, quando necessário, por projeto, para aplicar o menor privilégio.
 
 - **Critérios:** cada usuário pertence a uma equipe; recursos de projeto restritos só aparecem a quem participa; mudança de função altera o acesso de imediato.
-- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 1
+- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 1
 
 #### US-38: Auditar acessos e falhas
 > Como **responsável por segurança**, quero registro de login e logout, de erros e de tentativas de acesso indevido, para investigar incidentes sem guardar o código.
 
 - **Critérios:** eventos de login e logout, usuário e equipe, horário, quantidade de solicitações, tempo de processamento e erros são registrados; **tentativa de acesso indevido gera alerta**; o log não contém prompt nem resposta.
-- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 7
+- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 7
 
 #### US-39: Não registrar segredos em logs
 > Como **responsável por segurança**, quero que senhas, tokens e chaves nunca apareçam em logs, para que os registros não vazem credenciais.
 
 - **Critérios:** inspeção dos logs do gateway, da aplicação e do servidor não encontra segredos; a configuração de log exclui cabeçalhos de autorização.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seções 4 e 11
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seções 4 e 11
 
 #### US-40: Detectar e mascarar dados sensíveis antes do processamento
 > Como **responsável por segurança**, quero que o Hub identifique credenciais, chaves, dados pessoais e strings de conexão no texto enviado, para alertar, mascarar ou bloquear antes de chegar ao modelo.
 
 - **Critérios:** categorias e ações conforme a tabela de DLP da Atividade 5; o usuário é avisado do que foi mascarado ou bloqueado; falsos positivos podem ser revisados.
-- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 5 (evolução)
+- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 5 (evolução)
 
 #### US-41: Reduzir o risco de prompt injection
 > Como **responsável por segurança**, quero separar as instruções do sistema do conteúdo do usuário e revisar as respostas antes de aplicá-las, para que o texto enviado não altere as regras do sistema.
 
 - **Critérios:** instruções do sistema, regras de segurança, solicitação e código ficam em partes separadas do pedido; o modelo não tem acesso a arquivos ou sistemas internos; nenhuma alteração de código é aplicada automaticamente; comportamentos anômalos são monitorados.
-- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 6
+- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 6
 
 #### US-42: Definir retenção e restringir o acesso aos registros
 > Como **responsável por segurança**, quero um prazo de retenção e acesso restrito aos logs e históricos, para não acumular dados além do necessário.
 
 - **Critérios:** prazo de retenção definido e aprovado; só pessoas autorizadas leem logs e históricos; descarte automático após o prazo.
-- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 4 *(prazo em aberto)*
+- **Prioridade:** Should · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 4 *(prazo em aberto)*
 
 #### US-43: Publicar a política de uso da IA
 > Como **responsável por segurança**, quero uma política clara do que pode ser enviado à IA, para que os desenvolvedores saibam o que é permitido, principalmente em projetos de bancos.
 
 - **Critérios:** política escrita e divulgada às três equipes; lista de exemplos do que não enviar (segredos, dados pessoais, dados de clientes específicos); aceite registrado de cada usuário antes do primeiro acesso.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-5-seguranca|Atividade 5]], seção 4 *(proposta do grupo quanto ao aceite)*
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]], seção 4 *(proposta do grupo quanto ao aceite)*
 
 ---
 
@@ -256,19 +256,19 @@ tags:
 > Como **administrador**, quero métricas de host e GPU com alertas, para agir antes que o serviço pare.
 
 - **Critérios:** métricas de CPU, RAM, disco e GPU; alerta de temperatura acima de 85 °C; alerta quando o serviço cai; alertas chegam à infraestrutura e aos desenvolvedores.
-- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao|Atividade 1]] (etapa 8) e [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Continuidade|Continuidade]]
+- **Prioridade:** Must · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao|Atividade 1]] (etapa 8) e [[90-historico/atividades/atividade-3-primeira-versao#Continuidade|Continuidade]]
 
 #### US-24: Manter contingência com ferramentas externas
 > Como **desenvolvedor**, quero continuar usando a ferramenta externa se o servidor parar, para não perder produtividade.
 
 - **Critérios:** ferramentas externas permanecem disponíveis durante o piloto; o procedimento de contingência está documentado; uma parada gera alerta automático.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Continuidade|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Continuidade|Atividade 3]]
 
 #### US-25: Atualizar o sistema sem quebrar driver nem Docker
 > Como **administrador**, quero atualizações automáticas de segurança que preservem driver e Docker, para não derrubar a GPU sem aviso.
 
 - **Critérios:** atualizações diárias ativas; driver NVIDIA e Docker com versão fixada; `dkms status` conferido antes de reinícios.
-- **Prioridade:** Should · **Fase:** 0 · **Origem:** [[06-equipe/atividade-1-servidor-padrao#Riscos principais|riscos da Atividade 1]]
+- **Prioridade:** Should · **Fase:** 0 · **Origem:** [[90-historico/atividades/atividade-1-primeira-versao#Riscos principais|riscos da Atividade 1]]
 
 ---
 
@@ -278,31 +278,31 @@ tags:
 > Como **avaliador**, quero medir a duração dos pedidos e a espera na fila, para verificar se atendem ao critério.
 
 - **Critérios:** espera ≤ 30 s em 95% dos pedidos; tempo médio de resposta comparado ao alerta de ≈ 12 s; resultados em uso normal e em pico.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Implantação em fases|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Implantação em fases|Atividade 3]]
 
 #### US-27: Medir VRAM e capacidade simultânea
 > Como **avaliador**, quero medir a memória de vídeo com 1, 2 e 4 gerações, para confirmar quantas cabem na GPU.
 
 - **Critérios:** `nvidia-smi` registrado em cada configuração; comparação com 12,9 / 14,4 / 17,4 GiB estimados; indicação do ponto em que o desempenho cai.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Capacidade|Atividade 3]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Capacidade|Atividade 3]]
 
 #### US-28: Avaliar a qualidade das respostas
 > Como **avaliador**, quero um conjunto fixo de tarefas de programação avaliadas, para comprovar se as respostas ajudam.
 
 - **Critérios:** conjunto de tarefas definido antes do teste; sugestões de código executadas e o resultado registrado; ≥ 70% de respostas úteis; lacunas em relação às ferramentas atuais listadas.
-- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]
+- **Prioridade:** Must · **Fase:** 1 · **Origem:** [[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado (primeira versão)]]
 
 #### US-29: Medir a disponibilidade
 > Como **líder**, quero acompanhar quanto tempo o serviço fica no ar, para decidir com segurança.
 
 - **Critérios:** disponibilidade ≥ 98% no horário comercial, medida pelo monitoramento, com 15 a 18 pessoas.
-- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Premissas a validar no piloto|Atividade 3]]
+- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Premissas a validar no piloto|Atividade 3]]
 
 #### US-30: Consolidar custo real e decidir (local, híbrido ou inviável)
 > Como **líder**, quero o custo real da operação comparado ao gasto atual, para decidir com números.
 
 - **Critérios:** relatório de uso e custo com energia, manutenção, administração e ferramentas externas remanescentes; recomendação entre local, híbrido e inviável; sem prometer economia não demonstrada.
-- **Prioridade:** Must · **Fase:** 3 · **Origem:** [[90-historico/visao-do-produto/analise-economica|Análise econômica]]
+- **Prioridade:** Must · **Fase:** 3 · **Origem:** [[90-historico/visao-do-produto/analise-economica|Análise econômica (primeira versão)]]
 
 ---
 
@@ -312,19 +312,19 @@ tags:
 > Como **administrador**, quero aumentar as gerações simultâneas se os testes permitirem, para reduzir a espera no pico.
 
 - **Critérios:** alvo de 4 gerações com contexto de 8.192 tokens; só avança se US-26 e US-27 aprovarem; com contexto de 16.384, a capacidade é reavaliada.
-- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Capacidade|Atividade 3]]
+- **Prioridade:** Should · **Fase:** 2 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Capacidade|Atividade 3]]
 
 #### US-32: Usar a IA pela IDE (somente chat)
 > Como **desenvolvedor**, quero usar a IA dentro do VS Code ou JetBrains, para não sair do editor.
 
 - **Critérios:** extensão (ex.: Continue) usando a API compatível com OpenAI, **pelo gateway**, com token individual; sem autocompletar; mesmas regras de fila e limite.
-- **Prioridade:** Could · **Fase:** 3 · **Origem:** [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Canais|Atividade 3]]
+- **Prioridade:** Could · **Fase:** 3 · **Origem:** [[90-historico/atividades/atividade-3-primeira-versao#Canais|Atividade 3]]
 
 #### US-33: Rotear demandas complexas e sem sigilo para ferramentas externas
 > Como **líder**, quero que demandas complexas sem dado sensível possam usar APIs externas, para manter qualidade onde o modelo local é fraco.
 
 - **Critérios:** existe regra escrita do que é sensível; dado sensível nunca sai; o roteamento é registrado.
-- **Prioridade:** Could · **Fase:** além da 3 · **Origem:** Fase 2 do [[90-historico/visao-do-produto/escopo-e-fases|pré-pitch]]; depende da [[06-equipe/atividade-5-seguranca|Atividade 5]]
+- **Prioridade:** Could · **Fase:** além da 3 · **Origem:** Fase 2 do [[90-historico/visao-do-produto/escopo-e-fases|pré-pitch]]; depende da [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5]]
 
 #### US-34: Ver cotas e métricas por equipe e por projeto
 > Como **líder**, quero um painel de uso por equipe e por projeto, para ter visibilidade e controle.

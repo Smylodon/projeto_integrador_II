@@ -6,8 +6,8 @@ tags:
   - produto
 ---
 
-> [!caution] Primeira versão
-> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!abstract] O que esta seção responde
 > **Qual é a solução inicial proposta.** Aqui está a visão geral; os detalhes estão nas páginas ligadas abaixo.
@@ -45,10 +45,10 @@ Origem: [[01-problema/empresa-e-problema|Caracterização da empresa e do proble
 
 | Página | Conteúdo |
 | --- | --- |
-| [[90-historico/visao-do-produto/proposta-de-valor\|Proposta de valor e diferenciais]] | Para quem é, benefícios, diferenciais e segurança |
-| [[90-historico/visao-do-produto/escopo-e-fases\|Escopo e fases]] | O que entra e não entra; Fase 1 e Fase 2; implantação |
-| [[90-historico/visao-do-produto/arquitetura-da-solucao\|Arquitetura da solução]] | Como o pedido percorre o sistema; componentes |
-| [[90-historico/visao-do-produto/analise-economica\|Análise econômica]] | Custos, economia, retorno e premissas |
+| [[90-historico/visao-do-produto/proposta-de-valor\|Proposta de valor e diferenciais (primeira versão)]] | Para quem é, benefícios, diferenciais e segurança |
+| [[90-historico/visao-do-produto/escopo-e-fases\|Escopo e fases (primeira versão)]] | O que entra e não entra; Fase 1 e Fase 2; implantação |
+| [[90-historico/visao-do-produto/arquitetura-da-solucao\|Arquitetura da solução (primeira versão)]] | Como o pedido percorre o sistema; componentes |
+| [[90-historico/visao-do-produto/analise-economica\|Análise econômica (primeira versão)]] | Custos, economia, retorno e premissas |
 
 ## Documentos desta parte (anexos)
 
@@ -64,11 +64,11 @@ flowchart LR
   E --> H["44 histórias<br>com critérios de aceitação"]
 ```
 
-Detalhe em [[90-historico/requisitos/index|Requisitos (primeira versão)]] e [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário)]].
+Detalhe em [[90-historico/requisitos/index|Requisitos (primeira versão)]] e [[90-historico/requisitos/backlog-do-produto|Backlog do Produto (histórias de usuário) (primeira versão)]].
 
 ## Resultados esperados e honestidade do argumento
 
-A visão **não promete** substituir todas as ferramentas externas. Promete uma **avaliação com critérios claros** ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado]]) e uma decisão baseada em dados do piloto entre **local**, **híbrido** ou **inviável**.
+A visão **não promete** substituir todas as ferramentas externas. Promete uma **avaliação com critérios claros** ([[90-historico/referencias/criterios-de-avaliacao|Critérios de avaliação do resultado (primeira versão)]]) e uma decisão baseada em dados do piloto entre **local**, **híbrido** ou **inviável**.
 
 ## Próximo passo comercial
 

@@ -1,16 +1,16 @@
 ---
-title: Análise econômica
+title: "Análise econômica (primeira versão)"
 description: Custos mensais, economia potencial, retorno da implantação e premissas do cálculo.
 tags:
   - visao
   - custos
 ---
 
-> [!caution] Primeira versão
-> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Fonte dos valores: [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2: Custo e instalação da LLM]] (revisão de 29/09/2026). Usada na [[06-equipe/atividade-4-apresentacao-do-produto|apresentação]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Fonte dos valores: [[90-historico/atividades/atividade-2-primeira-versao|Atividade 2: Custo e instalação (primeira versão)]] (revisão de 29/09/2026). Usada na [[06-equipe/atividade-4-apresentacao-do-produto|apresentação]].
 
 > [!warning] Estimativas de planejamento
 > Os valores são estimativas, **a confirmar no piloto**. Gasto atual e faturamento foram informados pela empresa.

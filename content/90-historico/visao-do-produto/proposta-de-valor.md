@@ -1,5 +1,5 @@
 ---
-title: Proposta de valor e diferenciais
+title: "Proposta de valor e diferenciais (primeira versão)"
 description: Para quem é o Hub de IA Local, quais benefícios entrega e como trata segurança e conformidade.
 tags:
   - visao
@@ -7,11 +7,11 @@ tags:
   - seguranca
 ---
 
-> [!caution] Primeira versão
-> Esta página descreve a proposta anterior, com chat no navegador, Ollama e Qwen2.5-Coder 14B. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+> [!danger] Esta página é antiga. Hoje usamos llama-server, não Ollama
+> Primeira versão, mantida como registro. A solução atual usa [[03-escolhas-tecnicas/llama-server|llama-server]] com [[03-escolhas-tecnicas/modelo-qwen|Qwen3.8-27B]] e um agente no VS Code: ver [[02-solucao/index|Solução]].
 
 > [!info] Conexões
-> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Segurança aprofundada em [[06-equipe/atividade-5-seguranca|Atividade 5: Segurança]]; comparação completa em [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Diferenciais|Diferenciais da Atividade 3]].
+> Detalha [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]]. Segurança aprofundada em [[90-historico/atividades/atividade-5-primeira-versao|Atividade 5: Segurança]]; comparação completa em [[90-historico/atividades/atividade-3-primeira-versao#Diferenciais|Diferenciais da Atividade 3]].
 
 ## Para quem é
 
@@ -25,7 +25,7 @@ tags:
 ## Benefícios
 
 1. **Sigilo.** Nenhum código enviado a servidores de terceiros no cenário local.
-2. **Custo previsível.** R$ 3.858,40/mês (local) ou R$ 7.858,40/mês (híbrido), contra ≈ R$ 10.000/mês variável ([[90-historico/visao-do-produto/analise-economica|Análise econômica]]).
+2. **Custo previsível.** R$ 3.858,40/mês (local) ou R$ 7.858,40/mês (híbrido), contra ≈ R$ 10.000/mês variável ([[90-historico/visao-do-produto/analise-economica|Análise econômica (primeira versão)]]).
 3. **Sem cota por pedido.** Não há cobrança por usuário nem por uso.
 4. **Controle.** A empresa escolhe modelo, versão e configuração, e o fornecedor não muda termos.
 5. **Aproveitamento.** Usa hardware que a empresa já tem.
@@ -40,7 +40,7 @@ tags:
 - Menos dados fora da empresa significa menos superfície de risco sob a **LGPD** nos contratos que exigem confidencialidade.
 
 > [!warning] Segurança não é garantia automática
-> "Código não sai da empresa" vale para o cenário **local**. No cenário **híbrido**, parte das demandas continua indo para ferramentas externas, e é preciso uma regra clara do que pode sair ([[06-equipe/atividade-5-seguranca#Pontos em aberto|pontos em aberto da Atividade 5]]).
+> "Código não sai da empresa" vale para o cenário **local**. No cenário **híbrido**, parte das demandas continua indo para ferramentas externas, e é preciso uma regra clara do que pode sair ([[90-historico/atividades/atividade-5-primeira-versao#Pontos em aberto|pontos em aberto da Atividade 5]]).
 
 ## Limites que fazem parte da proposta
 
@@ -48,4 +48,4 @@ tags:
 - Servidor único: a contingência são as ferramentas externas mantidas.
 - Fila nos horários de pico.
 
-Esses limites e seus tratamentos estão em [[06-equipe/atividade-3-infraestrutura-e-distribuicao#Limitações e tratamento|Limitações e tratamento]].
+Esses limites e seus tratamentos estão em [[90-historico/atividades/atividade-3-primeira-versao#Limitações e tratamento|Limitações e tratamento]].

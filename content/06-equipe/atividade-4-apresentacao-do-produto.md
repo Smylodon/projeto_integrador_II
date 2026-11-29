@@ -14,7 +14,7 @@ tags:
 ## Material
 
 - <a href="https://smylodon.github.io/projeto_integrador_II/static/slides.html">Slides no navegador</a>
-- [[Anexos/Slides_Solucao_Revisada.pdf|Slides em PDF]] (19 páginas)
+- [[Anexos/Slides_Solucao_Revisada.pdf|Slides em PDF]] (20 páginas)
 
 ## Roteiro
 
@@ -26,7 +26,3 @@ tags:
 | 4. Controle | Auditoria de uso | [[02-solucao/auditoria-de-uso\|Auditoria de uso]] |
 | 5. Planejamento | MoSCoW, estimativas, sprints e gráficos | [[04-planejamento/index\|Planejamento]] |
 | 6. Fechamento | Custos, critérios e conclusão | [[02-solucao/criterios-e-conclusao\|Critérios e conclusão]] |
-
-## Cuidado na fala
-
-Memória e capacidade são estimativas, e o desempenho ainda não foi medido. Defender **"viável sob condições, ainda não comprovado"**.

@@ -6,23 +6,23 @@ tags:
   - infraestrutura
 ---
 
-> [!caution] Primeira versão
-> O roteiro do servidor continua valendo; o servidor do modelo passa a ser o `llama-server`. A solução atual está em [[02-solucao/index|Solução revisada]] (29/11/2026).
+**Responsável:** Félix · **Revisão para a solução atual:** 29/11/2026 · **Documento-base:** v1.1 (17 páginas)
 
-**Responsável:** Félix · **Atualizado em:** 05/10/2026 · **Documento:** v1.1 (17 páginas)
+> [!info] Sobre esta versão
+> O roteiro do servidor continua o mesmo; muda o que roda sobre ele. A entrega original está em [[90-historico/atividades/atividade-1-primeira-versao|Atividade 1 (primeira versão)]].
 
-> [!success] Entrega concluída
+> [!success] Roteiro pronto · execução pendente
 > Roteiro completo para transformar a máquina (GPU de 24 GB + 128 GB de RAM) em um servidor **Ubuntu seguro**, com GPU utilizável em containers, pronto para a equipe de LLM instalar a IA.
 
 > [!info] Conexões
-> Fornece a plataforma para a [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]] e é a base da [[06-equipe/atividade-3-infraestrutura-e-distribuicao|Atividade 3]]. Seus controles de segurança alimentam a [[06-equipe/atividade-5-seguranca|Atividade 5]]. Histórias relacionadas: [[90-historico/requisitos/backlog-do-produto#Épico E4: Plataforma e infraestrutura|Épico E4]].
+> Fornece a plataforma para a [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]]. Os controles de segurança se completam na [[06-equipe/atividade-5-seguranca|Atividade 5]] e em [[02-solucao/riscos-e-contingencia|Riscos e contingência]]. Requisitos: [[02-solucao/requisitos|R-01, R-12, R-13 e R-14]].
 
 ## O que a entrega contém
 
 - **Roteiro em 9 etapas**, do pendrive de instalação à entrega formal à equipe de LLM, com comandos prontos.
 - **Critérios objetivos de aprovação:** 24 horas de estresse com CPU, memória e GPU em carga máxima antes de liberar o servidor.
 - **Segurança desde a instalação:** login só por chave SSH, firewall, proteção contra força bruta e atualizações automáticas que nunca quebram o driver da GPU.
-- **Integração com a Atividade 2:** o Ollama roda em container, com a API protegida.
+- **Integração com a Atividade 2:** o `llama-server` roda em container, acessível só pela própria máquina e com chave.
 - **Cronograma de 8 dias úteis** + 2 semanas de suporte, e tabela de riscos com mitigação.
 
 ## Divisão de responsabilidades
@@ -31,7 +31,7 @@ A infraestrutura cuida da **plataforma**; a equipe de LLM cuida do **serviço de
 
 | Camada (de cima para baixo) | Responsável | Etapa |
 | --- | --- | --- |
-| Servidor de inferência (Ollama), modelos, gateway e interface | Equipe de LLM | — |
+| `llama-server`, modelo, gateway, fila, auditoria e agente | Equipe de LLM | — |
 | **Entrega:** GPU em container, contas SSH, `/srv/ia`, portas liberadas | Ambas | 9 |
 | Monitoramento, contas e backup | Infraestrutura | 8 |
 | Docker + NVIDIA Container Toolkit | Infraestrutura | 6 |
@@ -40,13 +40,13 @@ A infraestrutura cuida da **plataforma**; a equipe de LLM cuida do **serviço de
 | Ubuntu Server 24.04 LTS, rede, disco de dados em `/srv` | Infraestrutura | 1 a 3 |
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["Máquina montada<br>GPU 24 GB · 128 GB RAM"] --> B["Etapas 1-3<br>Ubuntu, rede, /srv"]
   B --> C["Etapa 4<br>Segurança"]
   C --> D["Etapas 5-6<br>Driver + Docker com GPU"]
   D --> E["Etapas 7-8<br>Testes 24 h + monitoramento"]
   E --> F["Etapa 9<br>Entrega à equipe de LLM"]
-  F --> G["Ollama + Qwen 14B<br>(Atividade 2)"]
+  F --> G["llama-server + Qwen3.8-27B<br>(Atividade 2)"]
 ```
 
 ## As 9 etapas
@@ -65,33 +65,20 @@ flowchart LR
 
 ## Integração com a Atividade 2
 
-A [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]] adota **Ollama + Qwen2.5-Coder 14B**, uma geração por vez, cerca de 12,9 GiB de VRAM. No servidor, roda **em container**, seguindo as regras da infraestrutura: nada instalado direto no host, modelos em `/srv/ia`, portas só em `127.0.0.1`.
+A [[06-equipe/atividade-2-custos-e-instalacao-llm|Atividade 2]] usa o **llama-server** com o **Qwen3.8-27B** em 4 bits (15,4 GiB), em 3 sessões de 32 mil tokens, no limite dos 24 GB. No servidor, ele roda **em container**, seguindo as regras da infraestrutura: nada instalado direto no host, modelo em `/srv/ia`, porta só em `127.0.0.1`.
 
-> [!tip] Ponto de segurança resolvido
-> A API do Ollama não exige senha. Com a porta 11434 publicada só em `127.0.0.1`, ela **não fica acessível pela rede**. Os usuários chegam ao modelo apenas por um **gateway com autenticação**.
+> [!tip] Acesso protegido
+> A porta 8080 é publicada só em `127.0.0.1` e exige chave. Os usuários chegam ao modelo apenas pelo **gateway**, com chave individual.
 
-Exemplo de referência (a configuração final é da equipe de LLM):
+A configuração de referência está em [[06-equipe/atividade-2-custos-e-instalacao-llm#Configuração de referência do servidor|Atividade 2]].
 
-```yaml
-services:
-  ollama:
-    image: ollama/ollama:<versão>
-    ports:
-      - "127.0.0.1:11434:11434"     # só na máquina; acesso externo via gateway autenticado
-    volumes:
-      - /srv/ia/ollama:/root/.ollama  # modelos no disco de dados
-    environment:
-      - OLLAMA_NUM_PARALLEL=1         # uma geração por vez, como no estudo de custos
-      - OLLAMA_MAX_LOADED_MODELS=1
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    restart: unless-stopped
-```
+### O que a solução atual acrescenta ao servidor
+
+| Acréscimo | Para quê | Requisito |
+| --- | --- | --- |
+| Bloqueio de saída para provedores externos de IA nas estações | Código não sair | R-13 |
+| Ambiente provisório com GPU de 24 GB para o teste | Testar o maior risco em paralelo à preparação | R-12 |
+| Plano de parada e restauração testada, meta de 1 dia útil | Não há ferramenta de reserva | R-14 |
 
 ## Segurança aplicada no servidor
 
@@ -101,7 +88,7 @@ services:
 | Acesso de fora da empresa | Firewall nega tudo por padrão; SSH só para a rede interna |
 | Tentativas repetidas de login | fail2ban bloqueia o IP por 1 h após 5 erros |
 | Docker expondo portas por cima do firewall | `"ip": "127.0.0.1"` no Docker: serviços ficam só na máquina |
-| API do Ollama sem senha | Porta restrita a `127.0.0.1`; acesso apenas pelo gateway autenticado |
+| Acesso direto ao modelo | Porta restrita a `127.0.0.1` e com chave; acesso apenas pelo gateway |
 | Falhas de segurança no sistema | Atualizações automáticas diárias, sem mexer em driver e Docker |
 | Grupo `docker` = acesso de administrador | Concedido só a quem opera containers, com registro por escrito |
 
@@ -137,7 +124,7 @@ A tabela completa (11 riscos) e o gráfico do cronograma estão nas pp. 16–17 
 - [ ] O mesmo integrante roda um container com GPU (`docker run --gpus all ... nvidia-smi`) sem sudo
 - [ ] `/srv/ia` gravável pelo grupo `equipe-llm`, com espaço livre informado
 - [ ] Versões de Ubuntu, kernel, driver, CUDA, Docker e toolkit conferidas
-- [ ] Portas liberadas só para a rede interna; porta do Ollama restrita a `127.0.0.1`
+- [ ] Portas liberadas só para a rede interna; porta do `llama-server` (8080) restrita a `127.0.0.1`
 - [ ] Relatório de testes de 24 h aprovado
 - [ ] Alertas de hardware chegando à infraestrutura
 - [ ] Backup executado e restauração testada
@@ -149,15 +136,8 @@ A tabela completa (11 riscos) e o gráfico do cronograma estão nas pp. 16–17 
 - **Rede:** IPs, DNS e nomes (`ia-srv01`, `10.0.10.0/24`) são exemplos.
 - **Hardware:** GPU de 24 GB (RTX 4090 no estudo da Atividade 2) e **128 GB de RAM (informado; confirmar no levantamento)**.
 
-## Mudanças da v1.1
-
-- vLLM → servidor de inferência (Ollama ou vLLM), alinhado à Atividade 2.
-- Nova seção de integração com a Atividade 2 (Ollama em container, porta em `127.0.0.1`), novo risco e novo item de checklist.
-- Nota de escopo: o serviço do modelo fica com a equipe de LLM.
-- `linux-headers-generic` no lugar de `linux-headers-$(uname -r)`, com `dkms status` na verificação.
-- Discos incluídos no levantamento da Etapa 1, com alternativa para disco único.
-- Revisão de texto.
-
 ## Anexo
 
 *Preparação do Servidor de IA – v1.1 (17 páginas).* Arquivo em [[Anexos/index|Anexos]] (`Preparacao_Servidor_IA.pdf`).
+
+O PDF é o documento-base **anterior à revisão**: onde ele cita vLLM ou Ollama como servidor do modelo, vale o que está nesta página.
