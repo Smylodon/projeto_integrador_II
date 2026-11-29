@@ -34,15 +34,19 @@ Há cerca de um ano as equipes passaram a usar ferramentas de Inteligência Arti
 > [!question] Desafio do projeto
 > Analisar a **viabilidade técnica e econômica** de uma solução interna de IA, considerando a capacidade do equipamento, a qualidade das respostas, o atendimento a múltiplos usuários e os custos de implantação, operação e manutenção.
 
-O problema tem três dimensões, que reaparecem em todo o projeto:
+O problema tem três dimensões, que reaparecem em todo o projeto.
 
-1. **Custo.** Há uma despesa recorrente com ferramentas externas e uma infraestrutura própria parcialmente ociosa.
-2. **Sigilo.** Os clientes incluem bancos. Trechos de código enviados a ferramentas externas saem da rede da empresa (ver [[06-equipe/atividade-5-seguranca|segurança]]).
-3. **Capacidade e qualidade.** Não se sabe se uma única GPU atende 15 a 18 pessoas com respostas boas o suficiente (ver [[02-solucao/criterios-e-conclusao|critérios de viabilidade]]).
+> [!danger] 1 · CUSTO
+> **R$ 10 mil por mês** em ferramentas externas de IA, e uma máquina própria parcialmente ociosa.
 
-## Como dimensionar o gasto de forma honesta
+> [!warning] 2 · SIGILO
+> Os clientes incluem **bancos**. Trechos de código **saem da empresa** quando vão para ferramentas externas (ver [[06-equipe/atividade-5-seguranca|segurança]]).
 
-R$ 10 mil por mês correspondem a **1% do faturamento mensal** informado. Portanto o argumento do projeto **não** é que essa despesa ameace a empresa. O argumento é que existe uma **oportunidade de otimização** a investigar, com benefícios adicionais de sigilo e controle.
+> [!question] 3 · CAPACIDADE E QUALIDADE
+> **Uma única GPU** atende **15 a 18 pessoas** com respostas boas o suficiente? **Ainda não se sabe** (ver [[02-solucao/criterios-e-conclusao|critérios de viabilidade]]).
+
+> [!important] O gasto, sem exagero: 1% do faturamento mensal
+> R$ 10 mil em R$ 1 milhão por mês. **Não é uma ameaça à empresa.** É uma **oportunidade de otimização**, que traz também **sigilo e controle**.
 
 ## Texto original da Descrição do Cliente
 

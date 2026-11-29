@@ -7,6 +7,20 @@ tags:
 
 **UTFPR Francisco Beltrão · Sistemas de Informação · Projeto Integrador II · Prof. Dr. Adair Rohling · Atualizado em 29/11/2026**
 
+## O problema em três pontos
+
+> [!danger] 1 · CUSTO
+> **R$ 10 mil por mês** em ferramentas externas de IA, e uma máquina própria parcialmente ociosa.
+
+> [!warning] 2 · SIGILO
+> Os clientes incluem **bancos**. Trechos de código **saem da empresa** quando vão para ferramentas externas.
+
+> [!question] 3 · CAPACIDADE E QUALIDADE
+> **Uma única GPU** atende **15 a 18 pessoas** com respostas boas o suficiente? **Ainda não se sabe.**
+
+> [!important] O gasto, sem exagero: 1% do faturamento mensal
+> R$ 10 mil em R$ 1 milhão por mês. **Não é uma ameaça à empresa.** É uma **oportunidade de otimização**, que traz também **sigilo e controle**.
+
 ## Hub de IA Local
 
 Um **agente de código no VS Code**, que lê o projeto e escreve o código, atendido **somente pela máquina da empresa** (RTX 4090, 24 GB), com **auditoria de uso**.
