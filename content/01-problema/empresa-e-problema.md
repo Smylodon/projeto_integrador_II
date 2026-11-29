@@ -9,6 +9,9 @@ tags:
 > [!info] Onde esta página se encaixa
 > Ponto de partida de todo o trabalho. O problema descrito aqui alimenta a [[05-metodo/index|documentação BMAD]], que leva à [[02-solucao/visao-do-produto|Visão do Produto]] e aos [[02-solucao/requisitos|Requisitos]].
 
+> [!note]
+> Esta **Descrição do Cliente** é o enunciado do trabalho.
+
 ## A empresa
 
 Fábrica de software com cerca de **20 anos de mercado**. Desenvolve sistemas sob demanda para outras organizações e, ao final de cada projeto, **entrega o sistema e o código-fonte ao cliente**, que passa a ser responsável pela manutenção.

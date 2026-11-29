@@ -15,7 +15,7 @@ tags:
 | [[04-planejamento/sprints-e-acompanhamento\|Sprints e acompanhamento]] | Sprints, quadro Kanban, burn-down e burn-up |
 
 ```mermaid
-flowchart LR
+flowchart TB
   B["Backlog revisado<br>15 itens"] --> P["Priorizar<br>MoSCoW"] --> E["Estimar<br>Planning Poker"] --> O["Ordenar<br>dependências e VN/SP"] --> S["Sprints"] --> A["Acompanhar<br>Kanban e gráficos"]
 ```
 

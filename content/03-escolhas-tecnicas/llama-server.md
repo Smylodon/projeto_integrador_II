@@ -40,7 +40,7 @@ Modelos com parte da atenção linear guardam um estado que não pode ser "rebob
 | Registro | Situação em 29/11/2026 |
 | --- | --- |
 | [#22746](https://github.com/ggml-org/llama.cpp/issues/22746): Qwen3.6-27B reprocessando o pedido inteiro | Encerrado como resolvido (agosto de 2026) |
-| [#21831](https://github.com/ggml-org/llama.cpp/issues/21831): erro semelhante em conversas com várias etapas | Encerrado sem correção planejada |
+| [#21831](https://github.com/ggml-org/llama.cpp/issues/21831): erro semelhante em conversas com várias etapas | Encerrado por inatividade, sem confirmação do erro |
 | [#28194](https://github.com/ggml-org/llama.cpp/issues/28194): restauração de sessão sem reaproveitar o cache | Aberto |
 
 > [!warning] Risco principal desta escolha
@@ -51,10 +51,12 @@ Modelos com parte da atenção linear guardam um estado que não pode ser "rebob
 | Critério | llama-server | vLLM | Ollama |
 | --- | --- | --- | --- |
 | Arquivo em 4 bits | 15,4 GiB | 17,3 a 19,6 GiB (terceiros) | Também usa GGUF |
-| Sessões de 32 mil (estimativa) | 3 | 1 a 2 | Não calculado |
+| Sessões de 32 mil (estimativa) | 3 | 1 a 2 | Semelhante ao llama-server (mesmo tipo de arquivo); não medido |
 | Muitos usuários simultâneos | Intermediário | Ponto forte | Mais simples |
 | Controle de memória | Alto | Alto | Menor |
 | Facilidade | Média | Média a difícil | Alta |
+
+A saída do Ollama atende a uma **exigência recebida** sobre a primeira versão; não resulta de comparação medida pelo grupo.
 
 ## Quando mudar de escolha
 

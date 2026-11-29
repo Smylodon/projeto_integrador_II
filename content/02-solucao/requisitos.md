@@ -16,10 +16,12 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 ### R-12: Testar memória e reprocessamento
 > Como **líder**, quero testar cedo o maior risco, para não construir sobre uma base que não funciona.
 
-- 3 sessões de 32 mil tokens carregadas, com o uso de memória registrado.
-- Tempo da primeira e da segunda mensagem em diante registrado; há reprocessamento completo ou não.
-- Tokens consumidos pelo agente **antes de ler o primeiro arquivo** registrados.
-- Decisão escrita: manter, mudar de perfil ou trocar a escolha.
+Usa um **ambiente provisório** (sem o checklist completo do servidor), o servidor de modelo e o agente em **configuração mínima**, só com código de exemplo. Limites propostos:
+
+- pelo menos **2 sessões** de 32 mil tokens estáveis, sem falta de memória (3 é o alvo);
+- da segunda mensagem em diante, a resposta **começa em até 30 s** com 16 mil tokens de histórico, sem reprocessamento completo;
+- o agente consome **no máximo 8 mil tokens** antes de ler o primeiro arquivo;
+- decisão escrita: manter se os três limites forem atendidos; caso contrário, mudar de perfil ou trocar a escolha.
 
 ### R-01: Servidor com GPU pronto
 > Como **administrador**, quero o servidor com a GPU acessível em contêiner, para executar o modelo.
@@ -65,10 +67,12 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 ### R-07: Validação de carga e qualidade
 > Como **líder**, quero testar carga e qualidade, para decidir a viabilidade.
 
+- Piloto de 2 semanas com uma equipe de 5 a 6 pessoas.
 - 10 tarefas definidas **antes** do teste, a partir de trabalhos reais sem dados de clientes.
 - Avaliador que não executou a tarefa julga: concluída ou não.
-- As mesmas tarefas são feitas com a ferramenta externa atual, para comparação.
-- Resultados registrados contra os [[02-solucao/criterios-e-conclusao|critérios]].
+- As mesmas tarefas são feitas com a ferramenta externa atual.
+- Aprovação: pelo menos 7 de 10 **e** no máximo 1 a menos que a ferramenta atual.
+- Espera e disponibilidade medidas pelo monitoramento durante o piloto.
 
 ### R-14: Contingência e backup
 > Como **administrador**, quero um plano de parada, para a equipe continuar trabalhando.
@@ -76,16 +80,19 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 - Procedimento escrito, backup restaurado em teste e tempo de recuperação medido.
 
 ### R-08: Especificar e testar o classificador
-> Como **líder**, quero um classificador de uso testado, para não bloquear trabalho legítimo.
+> Como **líder**, quero um classificador de uso testado, para não bloquear trabalho legítimo nem deixar passar tudo.
 
-- Modelo escolhido e conjunto de exemplos rotulados montado.
-- Meta proposta: no máximo **5%** de pedidos de trabalho marcados como "fora".
+- Modelo escolhido e conjunto com pelo menos **200 exemplos** rotulados, metade de uso alheio ao trabalho.
+- Falso positivo (trabalho marcado como "fora") de no máximo **5%**.
+- Detecção (uso alheio marcado como "fora") de pelo menos **70%**.
+- "Duvidoso" não conta como detecção nem como falso positivo.
 - Tempo adicional por pedido medido.
 
 ### R-15: Implantar a auditoria
 > Como **líder**, quero identificar uso fora do trabalho, para coibir o uso indevido.
 
-- Só entra em operação se o R-08 atingir a meta; começa apenas **avisando**.
+- Começa apenas **avisando**; o bloqueio só é ligado se o R-08 atingir as duas metas.
+- Se não atingir, opera somente com registro por usuário, e a limitação é informada a quem pediu o controle.
 - Política comunicada aos funcionários antes da ativação, com prazo de retenção definido.
 - Há canal de contestação e revisão por uma pessoa.
 
@@ -110,13 +117,13 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 | --- | --- | --- | --- |
 | N-01 | Desempenho | Espera na fila de até 2 minutos em 90% dos pedidos | R-07 |
 | N-02 | Capacidade | 15 a 18 pessoas com acesso; 3 sessões de 32 mil (plano com 2) | R-12, R-07 |
-| N-03 | Qualidade | Pelo menos 70% das tarefas concluídas (7 de 10) | R-07 |
+| N-03 | Qualidade | 7 de 10 tarefas e no máximo 1 a menos que a ferramenta atual | R-07 |
 | N-04 | Disponibilidade | Pelo menos 98% no horário comercial | R-07, R-14 |
 | N-05 | Sigilo | Nenhum envio de código a provedor externo no cenário local | R-13 |
 | N-06 | Segurança | Nenhum incidente no piloto; comandos só com aprovação | R-13 |
 | N-07 | Privacidade | Texto dos pedidos não armazenado em disco | R-04 |
-| N-08 | Auditoria | Falso positivo de até 5% | R-08 |
-| N-09 | Custo | Custo mensal total, com desenvolvimento diluído em 12 meses, abaixo de R$ 10.000 | [[02-solucao/custos]] |
+| N-08 | Auditoria | Falso positivo ≤ 5% e detecção ≥ 70% | R-08 |
+| N-09 | Custo | Custo mensal total, com investimento diluído em 24 meses, abaixo de R$ 10.000 | [[02-solucao/custos]] |
 | N-10 | Licença | Componentes com licença que permita uso comercial | R-02 |
 | N-11 | Manutenção | Versões fixadas e instalação documentada | R-02, R-14 |
 
@@ -125,7 +132,7 @@ Formato: **Backlog do Produto em histórias**, com requisitos não funcionais à
 | Necessidade | Histórias | Requisitos | Como se comprova |
 | --- | --- | --- | --- |
 | Agente que escreve código | R-02, R-05 | N-03 | 10 tarefas |
-| Solução melhor que a anterior | R-12, R-07 | N-01, N-02 | Medição no piloto |
+| Substituir o Ollama (exigência recebida) | R-02, R-12 | N-02 | Servidor em execução; sem comparação medida com o Ollama |
 | Código dentro da empresa | R-13, R-04 | N-05, N-07 | Teste de envio externo e inspeção |
 | Controle de uso | R-03, R-08, R-15, R-11 | N-08 | Conjunto rotulado |
 | Continuidade | R-14 | N-04 | Restauração testada |

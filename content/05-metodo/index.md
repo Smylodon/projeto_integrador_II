@@ -12,6 +12,16 @@ tags:
 > [!important] Revisão de 29/11/2026
 > O método foi reaplicado após o retorno recebido: ver [[05-metodo/aplicacao-no-projeto#Ciclo de revisão (29/11/2026)|ciclo de revisão e decisões D9 a D16]]. O restante desta página registra o primeiro ciclo.
 
+## Ciclo atual em resumo
+
+| Fase | Documento atual |
+| --- | --- |
+| Análise | [[01-problema/index\|Problema]] e [[03-escolhas-tecnicas/index\|Escolhas técnicas]] |
+| Brief | [[02-solucao/visao-do-produto\|Visão do Produto]] |
+| Planejamento | [[02-solucao/requisitos\|Requisitos]] e [[04-planejamento/index\|Priorização e sprints]] |
+| Solução | [[02-solucao/arquitetura\|Arquitetura]] e [[02-solucao/custos\|Custos]] |
+| Validação | [[02-solucao/criterios-e-conclusao\|Critérios e conclusão]] |
+
 ## Como esta seção se liga ao resto
 
 ```mermaid

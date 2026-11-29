@@ -11,11 +11,11 @@ tags:
 
 ## Proposta
 
-**Implantação e avaliação de uma solução interna de Inteligência Artificial para apoio ao desenvolvimento de software.**
+**Projeto de uma solução interna de Inteligência Artificial para apoio ao desenvolvimento de software e do plano para avaliá-la.**
 
 ### Objetivo geral
 
-**Projetar e avaliar** um protótipo de solução interna de IA, usando a infraestrutura disponível na empresa, para verificar seu potencial de redução de custos e sua adequação às necessidades das equipes de desenvolvimento.
+**Projetar** uma solução interna de IA, usando a infraestrutura disponível na empresa, e o **plano para avaliar** seu potencial de redução de custos e sua adequação às necessidades das equipes de desenvolvimento.
 
 ### Questão central
 
@@ -42,7 +42,7 @@ Substitui o foco da primeira versão (perguntas e sugestões em uma interface de
 A substituição completa de todas as ferramentas atuais **não** é uma promessa. A conclusão pode apontar:
 
 - substituição parcial;
-- uso combinado de ferramentas internas e externas;
+- uso do Hub junto com ferramentas externas remanescentes (o roteamento híbrido dentro do Hub é só comparação);
 - ou até a inviabilidade da configuração testada.
 
 > [!important] Compromisso do grupo

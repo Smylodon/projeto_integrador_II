@@ -7,14 +7,14 @@ tags:
 ---
 
 > [!info] Conexões
-> Continua [[05-metodo/o-que-e-bmad|O que é o BMAD]]. Resume em [[05-metodo/index|Método (BMAD)]]. Alimenta [[90-historico/visao-do-produto/index|Visão do Produto (primeira versão)]] e [[90-historico/requisitos/index|Requisitos (primeira versão)]].
+> Continua [[05-metodo/o-que-e-bmad|O que é o BMAD]]. Resume em [[05-metodo/index|Método (BMAD)]]. Alimenta [[02-solucao/visao-do-produto|Visão do Produto]] e [[02-solucao/requisitos|Requisitos]].
 
 ## Ciclo de revisão (29/11/2026)
 
 O retorno recebido sobre a primeira versão reabriu as fases do método.
 
 ```mermaid
-flowchart LR
+flowchart TB
   F["Retorno recebido"] --> A["Análise<br>modelos, servidores, riscos"] --> V["Visão atual"] --> D["Decisões<br>D9 a D16"] --> R["Requisitos<br>R-01 a R-15"] --> P["Plano de sprints"] --> T["Validação<br>no piloto"]
 ```
 
@@ -30,7 +30,7 @@ flowchart LR
 | # | Decisão | Motivo | Substitui |
 | --- | --- | --- | --- |
 | D9 | Agente de código no editor | Escrever e alterar código sem copiar e colar | D2 e o chat no navegador |
-| D10 | `llama-server` | Mais sessões que o vLLM na memória disponível | Ollama (D3, D5) |
+| D10 | `llama-server` | Exigência recebida de substituir o Ollama; mais sessões que o vLLM | Ollama (D3, D5) |
 | D11 | Qwen3.8-27B em 4 bits | Cabe nos 24 GB | D3 |
 | D12 | Cenário principal 100% local | Código permanece na empresa | D7 |
 | D13 | Auditoria de uso por categoria | Coibir uso alheio ao trabalho | Registro só de metadados |
@@ -65,7 +65,7 @@ A revisão também foi feita com o **Claude** como assistente (pesquisa, cálcul
 Exemplo de cadeia completa:
 
 ```mermaid
-flowchart LR
+flowchart TB
   P["Problema<br>código bancário sai da rede"] --> V["Visão<br>IA local sigilosa"]
   V --> D["Decisão D5<br>Ollama só em 127.0.0.1"]
   D --> R["Requisito RNF-04<br>API não acessível na rede"]

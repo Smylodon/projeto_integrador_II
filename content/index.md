@@ -19,6 +19,8 @@ Um **agente de código no VS Code**, que lê o projeto e escreve o código, aten
 
 ## Guia de leitura da entrega
 
+O enunciado é a [[01-problema/empresa-e-problema|Descrição do Cliente]].
+
 | Ordem | Entrega | Onde está |
 | --- | --- | --- |
 | 1 | Problema e delimitação | [[01-problema/index\|1. Problema]] |
@@ -54,7 +56,7 @@ flowchart LR
 | Usuários | 15 a 18 desenvolvedores, 3 equipes |
 | Gasto atual com IA | ≈ R$ 10.000/mês (1% do faturamento mensal) |
 | Modelo | Qwen3.8-27B, 4 bits (15,4 GiB) |
-| Planejamento | 15 itens; cenário local com 79 pontos em 5 sprints |
-| Custos | R$ 3.858,40 por mês de operação; retorno de 5 a 25 meses conforme o [[02-solucao/custos\|cenário]] |
+| Planejamento | 15 itens; cenário local com 82 pontos em 5 sprints |
+| Custos | R$ 3.858,40 por mês de operação; retorno de 5 a 9 meses na substituição total e de 14 a 25 na parcial ([[02-solucao/custos\|cenários]]) |
 
 **Slides:** <a href="https://smylodon.github.io/projeto_integrador_II/static/slides.html">abrir a apresentação</a>

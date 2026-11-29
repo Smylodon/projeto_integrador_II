@@ -12,7 +12,7 @@ tags:
 ## Cenário principal: 100% local
 
 ```mermaid
-flowchart LR
+flowchart TB
   D["Desenvolvedor<br>VS Code + agente Cline"] -->|HTTPS| G["Gateway<br>chave por usuário<br>limites"]
   G --> F["Fila"]
   F --> S["llama-server<br>só em 127.0.0.1"]
@@ -45,7 +45,7 @@ Sem esses controles, **"100% local" não está garantido**.
 ## Cenário híbrido (apenas comparação)
 
 ```mermaid
-flowchart LR
+flowchart TB
   D["Desenvolvedor<br>VS Code + agente"] --> G["Gateway"]
   G --> R{"Regra de sigilo"}
   R -->|sigiloso| F["Fila"] --> S["llama-server<br>RTX 4090"]

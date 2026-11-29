@@ -33,6 +33,8 @@ Os cargos são **papéis de responsabilidade**: cada integrante responde por uma
 - Todos participam dos testes de uso e conhecem o funcionamento geral para a apresentação.
 - Entregas combinadas: quem pesquisa a IA trabalha com quem configura a infraestrutura; interface com integração; e o responsável pelos testes acompanha o projeto desde o início.
 
+A concentração de atividades em um integrante reflete a mudança na composição do grupo.
+
 ## As cinco atividades do grupo
 
 | Nº | Atividade | Responsável | Página | Situação |

@@ -18,7 +18,7 @@ tags:
 | Licença | Apache 2.0 |
 | Tamanho | 27 bilhões de parâmetros |
 | Contexto nativo | 262.144 tokens |
-| Versão usada | GGUF Q4_K_M (4 bits), 15,4 GiB, preparada pela Unsloth |
+| Versão usada | GGUF `UD-Q4_K_M` (4 bits), 15,4 GiB, preparada pela Unsloth |
 
 ## Prós
 
@@ -29,7 +29,7 @@ tags:
 | **Cabe em 24 GB** em 4 bits | Sobram cerca de 6,6 GiB para as sessões |
 | **Atenção híbrida** (16 camadas completas e 48 lineares) | Cada token de contexto ocupa pouca memória (≈ 64 KiB) |
 | **Raciocínio ajustável** | Pode ser reduzido ou desligado por pedido |
-| **Lê imagens** | Útil para telas e diagramas, ao custo de memória extra |
+| **Lê imagens** | Útil para telas e diagramas; fora do perfil de 3 sessões (cerca de 0,86 GiB a mais) |
 | **Evolução sobre o 3.6** | Terminal-Bench 2.1: 73,0 contra 63,4; SWE-bench Pro: 61,7 contra 53,5 |
 
 ## Contras

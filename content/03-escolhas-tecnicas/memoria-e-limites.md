@@ -31,6 +31,9 @@ Origem dos 0,15 GiB: 48 camadas lineares × 48 cabeças × 128 × 128 × 4 bytes
 > [!danger] Cabe no limite
 > Três sessões de 32 mil usam cerca de **6,42 dos 6,57 GiB** livres: folga de apenas **0,15 GiB**. A reserva de 2 GiB é **assumida**; se o servidor precisar de 0,2 GiB a mais, cabem **2 sessões**. O perfil de 3 sessões de 64 mil com cache em 8 bits tem folga igualmente pequena.
 
+> [!warning] Imagens ficam fora do perfil adotado
+> O componente de leitura de imagens publicado pela Unsloth ocupa cerca de **0,86 GiB**. Carregado na GPU, sobram cerca de 5,71 GiB: cabem **2 sessões** de 32 mil, não 3. O perfil de 3 sessões é **sem imagens**; mantê-lo na CPU é uma alternativa a testar.
+
 ### Plano com 2 sessões
 
 | Se cada tarefa ocupar a vaga por | Tarefas por hora (máximo teórico) | Por pessoa (15) |

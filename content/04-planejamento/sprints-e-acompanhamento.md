@@ -17,40 +17,41 @@ tags:
 ## Ciclo Scrum
 
 ```mermaid
-flowchart LR
+flowchart TB
   PB["Backlog do produto"] --> PL["Planejamento<br>do sprint"] --> SB["Backlog<br>do sprint"] --> EX["Execução<br>reunião diária"] --> RV["Revisão"] --> RT["Retrospectiva"] --> PL
 ```
 
 ## Plano de sprints
 
-### Local (79 pontos, 5 sprints)
+### Local (82 pontos, 5 sprints)
 
 | Sprint | Itens | Pontos | Meta |
 | --- | --- | --- | --- |
-| 1 | R-12, R-01, R-02 | 18 | Risco testado e modelo respondendo |
-| 2 | R-03, R-04, R-05, R-13 | 18 | Agente no VS Code com acesso controlado e blindado |
-| 3 | R-06, R-07, R-14 | 19 | Fila, validação e contingência |
-| 4 | R-08, R-15 | 16 | Classificador testado e auditoria |
-| 5 | R-11 | 8 | Painel |
+| 1 | R-12, R-01 | 13 | Ambiente do teste e maior risco decididos; servidor pronto |
+| 2 | R-02, R-05, R-13 | 18 | Modelo e agente blindado, só com código de exemplo |
+| 3 | R-03, R-04, R-06, R-14 | 19 | Acesso, registro, fila e contingência |
+| 4 | R-07, R-08 | 16 | Piloto de validação e classificador testado |
+| 5 | R-15, R-11 | 16 | Auditoria e painel |
 
 > [!important] Ponto de decisão
-> Ao fim do **Sprint 1**, o resultado do R-12 decide se o plano segue, muda de perfil ou troca a escolha técnica.
+> No **Sprint 1**, o R-12 roda em ambiente provisório, em paralelo à preparação do servidor. Os limites definidos nele decidem se o plano segue. O servidor leva 8 dos cerca de 10 dias úteis do sprint, então o teste não pode esperar por ele.
 
-### Híbrido (97 pontos, 5 sprints)
+### Híbrido (100 pontos, 6 sprints)
 
 | Sprint | Itens | Pontos |
 | --- | --- | --- |
-| 1 | R-12, R-01, R-02 | 18 |
-| 2 | R-03, R-04, R-05, R-13 | 18 |
-| 3 | R-06, R-07, R-14 | 19 |
-| 4 | R-08, R-15, R-09 | 21 |
-| 5 | R-10, R-11 | 21 |
+| 1 | R-12, R-01 | 13 |
+| 2 | R-02, R-05, R-13 | 18 |
+| 3 | R-03, R-04, R-06, R-14 | 19 |
+| 4 | R-07, R-08, R-09 | 21 |
+| 5 | R-15, R-10 | 21 |
+| 6 | R-11 | 8 |
 
 ## Quadro Kanban (situação inicial)
 
 | Backlog do produto | Sprint 1 (a fazer) | Em andamento | Concluído |
 | --- | --- | --- | --- |
-| R-03 a R-08, R-11, R-13 a R-15 | R-12, R-01, R-02 | — | — |
+| R-02 a R-08, R-11, R-13 a R-15 | R-12, R-01 | — | — |
 
 ## Burn-down planejado (trabalho restante)
 
@@ -62,12 +63,12 @@ Cenário local:
 
 ![[04-planejamento/burn-up.svg]]
 
-A linha tracejada é o **escopo** (79 pontos); a linha crescente é o **concluído**.
+A linha tracejada é o **escopo** (82 pontos); a linha crescente é o **concluído**.
 
 | Cenário | Restante ao fim de cada sprint |
 | --- | --- |
-| Local | 79 → 61 → 43 → 24 → 8 → 0 |
-| Híbrido | 97 → 79 → 61 → 42 → 21 → 0 |
+| Local | 82 → 69 → 51 → 32 → 16 → 0 |
+| Híbrido | 100 → 87 → 69 → 50 → 29 → 8 → 0 |
 
 > [!note]
 > Os gráficos mostram **apenas o planejado**. A linha de realizado será acrescentada a cada sprint executado.

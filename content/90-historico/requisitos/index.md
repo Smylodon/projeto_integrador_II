@@ -17,7 +17,7 @@ tags:
 
 ## Formato escolhido: Backlog do Produto (histórias)
 
-O enunciado permite **Backlog do Produto (histórias)** ou **Requisitos Tradicionais**. A escolha foi o **Backlog**, pelos motivos:
+Há dois formatos usuais: **Backlog do Produto (histórias)** ou **Requisitos Tradicionais**. A escolha foi o **Backlog**, pelos motivos:
 
 1. O **BMAD** é um método ágil que produz épicos e histórias, e o backlog se encaixa direto no fluxo ([[05-metodo/aplicacao-no-projeto|Aplicação do BMAD no projeto]]).
 2. O produto será entregue **em fases** (piloto, três equipes, IDE). O backlog permite priorizar e cortar por fase, o que requisitos tradicionais fazem com menos clareza.

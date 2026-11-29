@@ -147,7 +147,7 @@ A tabela completa (11 riscos) e o gráfico do cronograma estão nas pp. 16–17 
 
 - **Discos:** um para o sistema e um NVMe de dados (mín. 500 GB para `/srv`). Com disco único, a Etapa 3 traz alternativa com LVM. A compra do disco de dados e do nobreak será **definida com o cliente**.
 - **Rede:** IPs, DNS e nomes (`ia-srv01`, `10.0.10.0/24`) são exemplos.
-- **Hardware:** GPU de 24 GB (RTX 4090 no estudo da Atividade 2) e **128 GB de RAM (confirmado)**.
+- **Hardware:** GPU de 24 GB (RTX 4090 no estudo da Atividade 2) e **128 GB de RAM (informado; confirmar no levantamento)**.
 
 ## Mudanças da v1.1
 

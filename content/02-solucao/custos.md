@@ -25,32 +25,52 @@ tags:
 
 ## Retorno
 
-Investimento: implantação-base de R$ 6.000 (40 h) mais desenvolvimento a R$ 150/h.
+Investimento: implantação-base de R$ 6.000 (40 h) **mais** o desenvolvimento a R$ 150/h. Assume-se que não há sobreposição entre os dois. As horas **não foram derivadas** dos story points do [[04-planejamento/index|planejamento]].
 
-| Desenvolvimento | Investimento total | Substituição total: economia de R$ 6.141,60 | Substituição parcial: economia de R$ 2.141,60 |
+| Desenvolvimento | Investimento | Substituição parcial (economia R$ 2.141,60) | Substituição total (economia R$ 6.141,60) |
 | --- | --- | --- | --- |
-| 160 h | R$ 30.000 | 4,9 meses | 14,0 meses |
-| 240 h | R$ 42.000 | 6,8 meses | 19,6 meses |
-| 320 h | R$ 54.000 | 8,8 meses | 25,2 meses |
+| 160 h | R$ 30.000 | 14,0 meses | 4,9 meses |
+| 240 h | R$ 42.000 | 19,6 meses | 6,8 meses |
+| 320 h | R$ 54.000 | 25,2 meses | 8,8 meses |
 
+- **Parcial:** parte do trabalho continua em ferramentas externas, usadas fora do Hub, ao custo assumido de R$ 4.000 por mês. A Descrição do Cliente pede **reduzir a dependência**, e não eliminá-la.
 - **Total:** todas as ferramentas externas são canceladas.
-- **Parcial:** continuam R$ 4.000 por mês em ferramentas externas (valor assumido).
 
-## Custo mensal com o investimento diluído em 12 meses
+## Custo mensal com o investimento diluído
 
-| Desenvolvimento | Total | Parcial |
+### Em 24 meses (horizonte do critério)
+
+| Desenvolvimento | Parcial | Total |
 | --- | --- | --- |
-| 160 h | R$ 6.358,40 | R$ 10.358,40 |
-| 240 h | R$ 7.358,40 | R$ 11.358,40 |
-| 320 h | R$ 8.358,40 | R$ 12.358,40 |
+| 160 h | R$ 9.108,40 | R$ 5.108,40 |
+| 240 h | R$ 9.608,40 | R$ 5.608,40 |
+| 320 h | R$ 10.108,40 | R$ 6.108,40 |
 
-Com substituição **total**, os três cenários ficam abaixo de R$ 10.000. Com substituição **parcial**, no primeiro ano **nenhum** fica.
+### Em 12 meses
+
+| Desenvolvimento | Parcial | Total |
+| --- | --- | --- |
+| 160 h | R$ 10.358,40 | R$ 6.358,40 |
+| 240 h | R$ 11.358,40 | R$ 7.358,40 |
+| 320 h | R$ 12.358,40 | R$ 8.358,40 |
+
+> [!warning] Escolha do horizonte
+> O critério usa **24 meses**, período em que se espera aproveitar o investimento no mesmo equipamento. A escolha foi feita **depois** de conhecidos os cenários: em **12 meses**, nenhum cenário parcial fica abaixo de R$ 10.000. É uma proposta a validar com quem decide.
+
+## Pontos de equilíbrio
+
+| Limite | Parcial | Total |
+| --- | --- | --- |
+| Horas de desenvolvimento, em 12 meses | cerca de 131 h | cerca de 451 h |
+| Horas de desenvolvimento, em 24 meses | cerca de 302 h | cerca de 942 h |
+| Suporte mensal, sem investimento | cerca de 34 h | cerca de 60 h |
+| Suporte mensal, com 240 h diluídas em 24 meses | cerca de 22 h | cerca de 49 h |
 
 ## O que pode inverter o resultado
 
 | Fator | Efeito |
 | --- | --- |
-| Suporte acima de cerca de 60 h por mês | A operação local deixa de ser mais barata, mesmo sem contar o investimento |
+| Suporte acima dos pontos de equilíbrio | A solução fica mais cara que a situação atual |
 | Agente não substituir as ferramentas | Vale a coluna parcial, ou não há economia |
 | Período de piloto | Paga-se o atual e o local ao mesmo tempo: cerca de R$ 13.858 por mês |
 | Compra de nobreak, disco ou GPU | **Não incluídos** |

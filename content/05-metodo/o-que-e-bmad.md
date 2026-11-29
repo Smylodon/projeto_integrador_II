@@ -44,7 +44,7 @@ flowchart LR
 ## Por que o BMAD serve a este projeto
 
 - O projeto é **de viabilidade**: precisa registrar o raciocínio, e o BMAD é guiado por documentos encadeados.
-- O grupo tem **seis pessoas com papéis** definidos ([[06-equipe/papeis-e-atividades|Equipe, papéis e atividades]]), que se mapeiam bem aos papéis do método.
+- O grupo trabalha com **papéis** definidos ([[06-equipe/papeis-e-atividades|Equipe, papéis e atividades]]), que se mapeiam bem aos papéis do método.
 - A saída pedida inclui **Visão do Produto** e **Backlog**, que são exatamente artefatos de brief e de histórias.
 - Como o projeto usa IA para pesquisar e redigir, o método dá **estrutura** e **rastreabilidade** ao uso dela.
 

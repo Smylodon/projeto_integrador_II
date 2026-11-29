@@ -23,19 +23,19 @@ Descrições completas e critérios de aceitação em [[02-solucao/requisitos|Re
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R-12 | Risco | Testar memória e reprocessamento | Must | 400 | 5 | 80 | 1 | 1 |
 | R-01 | Plataforma | Servidor com GPU pronto | Must | 400 | 8 | 50 | 1 | 1 |
-| R-02 | Modelo | Modelo em execução no llama-server | Must | 400 | 5 | 80 | 1 | 1 |
-| R-03 | Acesso | Chave por usuário no gateway | Must | 300 | 5 | 60 | 2 | 2 |
-| R-04 | Registro | Registro de uso sem conteúdo | Must | 200 | 3 | 67 | 2 | 2 |
+| R-02 | Modelo | Modelo em execução | Must | 400 | 5 | 80 | 2 | 2 |
 | R-05 | Agente | Agente no VS Code | Must | 400 | 5 | 80 | 2 | 2 |
-| R-13 | Blindagem | Agente travado no servidor interno | Must | 400 | 5 | 80 | 2 | 2 |
+| R-13 | Blindagem | Blindagem do agente | Must | 400 | 8 | 50 | 2 | 2 |
+| R-03 | Acesso | Chave por usuário | Must | 300 | 5 | 60 | 3 | 3 |
+| R-04 | Registro | Registro sem conteúdo | Must | 200 | 3 | 67 | 3 | 3 |
 | R-06 | Fila | Fila e limite de sessões | Must | 300 | 8 | 38 | 3 | 3 |
-| R-07 | Validação | Teste de carga e qualidade | Must | 300 | 8 | 38 | 3 | 3 |
-| R-14 | Contingência | Plano de parada e backup | Should | 200 | 3 | 67 | 3 | 3 |
-| R-08 | Classificador | Especificar e testar o classificador | Must | 200 | 8 | 25 | 4 | 4 |
-| R-15 | Auditoria | Implantar a auditoria de uso | Must | 300 | 8 | 38 | 4 | 4 |
-| R-09 | Sigilo (híbrido) | Regra de dado sensível por projeto | Must | 300 | 5 | 60 | — | 4 |
+| R-14 | Contingência | Contingência e backup | Must | 200 | 3 | 67 | 3 | 3 |
+| R-07 | Validação | Validação de carga e qualidade | Must | 300 | 8 | 38 | 4 | 4 |
+| R-08 | Classificador | Especificar e testar classificador | Must | 300 | 8 | 38 | 4 | 4 |
+| R-09 | Sigilo (híbrido) | Regra de dado sensível | Must | 300 | 5 | 60 | — | 4 |
+| R-15 | Auditoria | Implantar auditoria | Must | 300 | 8 | 38 | 5 | 5 |
 | R-10 | Rota (híbrido) | Rota para API externa | Should | 300 | 13 | 23 | — | 5 |
-| R-11 | Painel | Painel de uso por equipe | Could | 100 | 8 | 13 | 5 | 5 |
+| R-11 | Painel | Painel por equipe | Could | 100 | 8 | 13 | 5 | 6 |
 
 **Won't (nesta etapa):** autocompletar no editor; treinar ou ajustar um modelo próprio.
 
@@ -52,10 +52,10 @@ Descrições completas e critérios de aceitação em [[02-solucao/requisitos|Re
 
 | Must | Should | Could | Won't |
 | --- | --- | --- | --- |
-| R-01 a R-08, R-12, R-13, R-15 | R-14 | R-11 | Autocompletar; treino de modelo |
+| R-01 a R-08, R-12 a R-15 | — | R-11 | Autocompletar; treino de modelo |
 
 > [!warning] Concentração de Must
-> Os itens *Must* somam **68 de 79 pontos (86%)**, acima da referência usual de cerca de 60% do esforço. Há pouca folga para cortes.
+> Os itens *Must* somam **74 de 82 pontos (90%)**, acima da referência usual de cerca de 60% do esforço. Há pouca folga para cortes.
 
 ## Como a ordem foi definida
 
