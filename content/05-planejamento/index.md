@@ -11,8 +11,8 @@ tags:
 
 | Página | Conteúdo |
 | --- | --- |
-| [[05-planejamento/priorizacao-e-estimativa]] | MoSCoW, valor de negócio, story points e ordem |
-| [[05-planejamento/sprints-e-acompanhamento]] | Sprints, quadro Kanban, burn-down e burn-up |
+| [[05-planejamento/priorizacao-e-estimativa\|Priorização e estimativa]] | MoSCoW, valor de negócio, story points e ordem |
+| [[05-planejamento/sprints-e-acompanhamento\|Sprints e acompanhamento]] | Sprints, quadro Kanban, burn-down e burn-up |
 
 ```mermaid
 flowchart LR

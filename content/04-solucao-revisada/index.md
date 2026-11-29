@@ -31,9 +31,9 @@ Cada desenvolvedor usa, no VS Code, um agente que lê o projeto e altera o códi
 
 | Página | Conteúdo |
 | --- | --- |
-| [[04-solucao-revisada/arquitetura]] | Desenho local e desenho híbrido para comparação |
-| [[04-solucao-revisada/modelo-e-limites]] | Escolha do modelo, memória, perfis e critérios de aceite |
-| [[04-solucao-revisada/auditoria-de-uso]] | Como identificar uso fora do trabalho sem guardar o código |
+| [[04-solucao-revisada/arquitetura\|Arquitetura revisada]] | Desenho local e desenho híbrido para comparação |
+| [[04-solucao-revisada/modelo-e-limites\|Modelo, memória e limites]] | Escolha do modelo, memória, perfis e critérios de aceite |
+| [[04-solucao-revisada/auditoria-de-uso\|Auditoria de uso]] | Como identificar uso fora do trabalho sem guardar o código |
 | [[05-planejamento/index\|Planejamento]] | MoSCoW, estimativas, sprints, Kanban e gráficos |
 
 **Slides da apresentação:** <a href="https://smylodon.github.io/projeto_integrador_II/static/slides.html">abrir no navegador</a>.

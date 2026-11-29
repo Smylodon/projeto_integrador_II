@@ -7,7 +7,7 @@ tags:
 ---
 
 > [!info] Conexões
-> Parte de [[05-planejamento/index|Planejamento]]. Itens em [[05-planejamento/priorizacao-e-estimativa]].
+> Parte de [[05-planejamento/index|Planejamento]]. Itens em [[05-planejamento/priorizacao-e-estimativa|Priorização e estimativa]].
 
 ## Premissas
 
@@ -50,26 +50,13 @@ flowchart LR
 
 Cenário local:
 
-```mermaid
-xychart-beta
-  title "Pontos restantes (planejado)"
-  x-axis ["Início", "Sprint 1", "Sprint 2", "Sprint 3"]
-  y-axis "Pontos" 0 --> 70
-  line [63, 42, 21, 0]
-```
+![[05-planejamento/burn-down.svg]]
 
 ## Burn-up planejado (trabalho concluído)
 
-```mermaid
-xychart-beta
-  title "Pontos concluídos x escopo (planejado)"
-  x-axis ["Início", "Sprint 1", "Sprint 2", "Sprint 3"]
-  y-axis "Pontos" 0 --> 70
-  line [63, 63, 63, 63]
-  line [0, 21, 42, 63]
-```
+![[05-planejamento/burn-up.svg]]
 
-A linha horizontal é o **escopo** (63 pontos); a linha crescente é o **concluído**.
+A linha tracejada é o **escopo** (63 pontos); a linha crescente é o **concluído**.
 
 | Cenário | Restante ao fim de cada sprint |
 | --- | --- |
