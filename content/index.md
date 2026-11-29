@@ -21,7 +21,7 @@ Um **agente de código no VS Code**, que lê o projeto e escreve o código, aten
 
 ```mermaid
 flowchart LR
-  P["1. Problema"] --> S["2. Solução"] --> T["3. Escolhas<br>técnicas"] --> L["4. Planejamento"]
+  P["1 · Problema"] --> S["2 · Solução"] --> T["3 · Escolhas<br>técnicas"] --> L["4 · Planejamento"]
 ```
 
 | Seção | O que responde |
